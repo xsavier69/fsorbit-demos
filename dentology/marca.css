@@ -1,0 +1,32 @@
+/* MARCA — Dentology Odontología Premium */
+
+:root {
+  --c-acento:        #000000;
+  --c-acento-hover:  #2a2a2a;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #ffffff;
+  --c-fondo-alt:     #f3f2f5;
+  --c-superficie:    #ffffff;
+  --c-texto:         #161616;
+  --c-texto-suave:   #5b5866;
+  --c-borde:         #e2e0e7;
+
+  --c-detalle:       #9a96aa;   /* solo filetes finos */
+  --c-borde-sobre-oscuro: #6f6b7e;   /* borde de botón sobre el azul */
+  --c-suave-sobre-oscuro: #bdbac8;   /* texto secundario sobre el azul */
+
+  --c-aviso:         #fff3c4;
+  --c-aviso-texto:   #5b4600;
+
+  --f-titulo: "Marcellus", Georgia, serif;
+  --f-cuerpo: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  500;
+  --peso-titulo: 400;
+
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 6px;
+}

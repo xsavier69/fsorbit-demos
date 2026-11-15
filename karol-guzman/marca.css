@@ -1,0 +1,33 @@
+/* MARCA — Dra. Karol Guzmán, Cardiología */
+
+:root {
+  --c-traza: #fa031e;
+  --c-acento:        #c8102e;
+  --c-acento-hover:  #a50d26;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #fffafa;
+  --c-fondo-alt:     #fdeceb;
+  --c-superficie:    #ffffff;
+  --c-texto:         #17203a;
+  --c-texto-suave:   #4e5a70;
+  --c-borde:         #f1d3d0;
+
+  /* Papel de electrocardiograma: cuadrícula fina y gruesa */
+  --c-cuadricula:        rgb(250 3 30 / 0.07);
+  --c-cuadricula-mayor:  rgb(250 3 30 / 0.15);
+
+  --c-aviso:         #fff3c4;
+  --c-aviso-texto:   #5b4600;
+
+  --f-titulo: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-cuerpo: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  500;
+  --peso-titulo: 500;
+
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 10px;
+}

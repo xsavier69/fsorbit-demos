@@ -1,0 +1,31 @@
+/* MARCA — MEDIFIT Fisioterapia y Salud Integral
+   Verde salvia de su logo (#5ba18f) en un tono más profundo para el contraste, con el menta del logo como acento; Barlow Condensed para titulares de gimnasio,
+   Barlow para leer. */
+
+:root {
+  --c-acento:        #2f6b5c;
+  --c-acento-hover:  #24564a;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #f4f8f6;
+  --c-fondo-alt:     #e3f0eb;
+  --c-superficie:    #ffffff;
+  --c-texto:         #10241f;
+  --c-texto-suave:   #46605a;
+  --c-borde:         #cfe2db;
+
+  --c-sobre-acento-suave: #d3ece3;   /* texto secundario sobre el verde */
+  --c-sector:        rgb(255 255 255 / 0.16);
+  --c-energia:       #b0ecdb;        /* solo el brazo del goniómetro y su lectura */
+
+  --f-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-cuerpo: "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  600;
+  --peso-titulo: 800;
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+}

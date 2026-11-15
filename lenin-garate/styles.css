@@ -1,0 +1,82 @@
+/* Layout — Lenin Garate
+   Concepto: una guía para el paciente que llega con miedo. La lámina del
+   diente queda fija mientras se lee; tocar cada parte la explica. */
+
+.tope { border-bottom: 1px solid var(--c-borde); }
+.tope-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding-block: var(--e-2); }
+.marca-nombre { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: var(--peso-titulo); }
+.tel { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-sm); color: var(--c-texto-suave); }
+
+/* Hero: la pregunta que trae al paciente */
+.hero { padding-block: var(--e-16) var(--e-12); }
+.hero h1 { font-size: clamp(2.5rem, 0.9rem + 5.6vw, 5.5rem); line-height: 1; letter-spacing: -0.035em; max-width: 14ch; overflow-wrap: normal; }
+.bajada { margin-top: var(--e-6); max-width: 48ch; font-size: var(--t-lg); color: var(--c-texto-suave); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-6); margin-top: var(--e-8); }
+.valoracion { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-sm); color: var(--c-texto-suave); }
+
+/* Guía */
+.guia { padding-block: var(--e-seccion); background: var(--c-fondo-alt); }
+.guia-grilla { display: grid; gap: var(--e-10); align-items: start; }
+@media (min-width: 900px) {
+  .guia-grilla { grid-template-columns: 1fr 1fr; }
+  .lamina { position: sticky; top: var(--e-6); }
+}
+.lamina { margin: 0; padding: var(--e-6); background: var(--c-lamina); border: 1px solid var(--c-borde); border-radius: var(--r-lg); }
+.lamina figcaption { margin-top: var(--e-3); font-size: var(--t-sm); color: var(--c-texto-suave); text-align: center; }
+.diagrama { width: 100%; max-width: 420px; margin-inline: auto; }
+.diagrama .parte { fill: var(--c-tejido); stroke: var(--c-texto); stroke-width: 2; stroke-linejoin: round; transition: fill var(--dur-media) var(--curva-suave), stroke var(--dur-media) var(--curva-suave); }
+.diagrama .conductos { fill: none; stroke: var(--c-texto-suave); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
+.diagrama[data-parte="esmalte"] .esmalte,
+.diagrama[data-parte="dentina"] .dentina,
+.diagrama[data-parte="pulpa"] .pulpa { fill: var(--c-acento); }
+.diagrama[data-parte="conductos"] .conductos { stroke: var(--c-acento); stroke-dasharray: none; stroke-width: 6; }
+.diagrama[data-parte="conductos"] .pulpa { fill: var(--c-fondo-alt); }
+
+.explicacion h2 { font-size: var(--t-3xl); }
+.explicacion h3 { margin-top: var(--e-12); font-size: var(--t-xl); }
+.partes { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-6); }
+.partes button {
+  min-height: 44px; padding: var(--e-2) var(--e-4);
+  background: var(--c-superficie); color: var(--c-texto);
+  border: 1px solid var(--c-borde); border-radius: var(--r-full);
+  font-weight: var(--peso-medio); cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--curva-suave), color var(--dur-rapida) var(--curva-suave), transform var(--dur-rapida) var(--curva-salida);
+}
+.partes button:active { transform: scale(0.97); }
+.partes button[aria-pressed="true"] { background: var(--c-acento); color: var(--c-acento-texto); border-color: var(--c-acento); }
+.definicion { margin-top: var(--e-5); font-size: var(--t-lg); max-width: 46ch; min-height: 5.5em; }
+
+.pasos { margin-top: var(--e-4); padding-left: var(--e-6); }
+.pasos li { padding-block: var(--e-2); padding-left: var(--e-2); }
+.pasos li::marker { font-weight: var(--peso-titulo); color: var(--c-acento); }
+.senales { list-style: none; padding: 0; margin-top: var(--e-4); border-top: 1px solid var(--c-borde); }
+.senales li { padding-block: var(--e-3); border-bottom: 1px solid var(--c-borde); }
+.validar { margin-top: var(--e-4); font-size: var(--t-sm); color: var(--c-texto-suave); }
+
+/* Contacto sobre verde */
+.contacto { background: var(--c-acento); color: var(--c-acento-texto); padding-block: var(--e-seccion); }
+.contacto-grilla { display: grid; gap: var(--e-8); align-items: start; }
+@media (min-width: 860px) { .contacto-grilla { grid-template-columns: 1fr 1.3fr; } }
+.contacto h2 { font-size: var(--t-3xl); max-width: 12ch; }
+.calle { margin-top: var(--e-2); font-size: var(--t-lg); }
+.contacto dl { margin-block: var(--e-6); }
+.contacto dt { font-weight: var(--peso-medio); margin-top: var(--e-4); }
+.contacto dd { margin: 0; }
+.contacto dd a { display: inline-flex; align-items: center; min-height: 44px; }
+.contacto .pendiente { color: inherit; }
+.contacto .boton--principal { background: var(--c-acento-texto); color: var(--c-acento); }
+.contacto :focus-visible { outline-color: var(--c-acento-texto); }
+.mapa { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: var(--r-lg); }
+
+.pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; }
+.pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); }
+.pie a { color: inherit; }
+
+.credencial { margin-top: var(--e-4); max-width: 52ch; padding-left: var(--e-4); border-left: 3px solid var(--c-cian); }
+.contacto .boton--principal:hover { background: var(--c-fondo-alt); }
+
+/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
+.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
+body { padding-bottom: var(--e-20); }
+@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
+.tel, .tope a[href^="tel:"] { white-space: nowrap; }

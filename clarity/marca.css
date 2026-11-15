@@ -1,0 +1,29 @@
+/* MARCA — Clarity Ortodoncia Estética y Salud Oral
+   Azul pizarra de su logo (#2d4551) con el rosa de su portada; Bricolage Grotesque da carácter sin perder legibilidad. */
+
+:root {
+  --c-acento:        #2d4551;
+  --c-acento-hover:  #1f323b;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #f4f7f8;
+  --c-fondo-alt:     #e3eaed;
+  --c-superficie:    #ffffff;
+  --c-texto:         #15242b;
+  --c-texto-suave:   #4b5d66;
+  --c-borde:         #cdd8dc;
+
+  --c-diente:        #ffffff;
+  --c-encia:         #d89988;
+
+  --f-titulo: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --f-cuerpo: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  600;
+  --peso-titulo: 700;
+
+  --r-sm:  8px;
+  --r-md: 14px;
+  --r-lg: 28px;
+}

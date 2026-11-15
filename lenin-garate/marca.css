@@ -1,0 +1,30 @@
+/* MARCA — Lenin Garate Endodoncia Especializada
+   Azul y turquesa de su logo (#0595e4 a #32e8ee), en azul profundo para que el texto sea legible; Instrument Sans, de dibujo técnico pero cálida. */
+
+:root {
+  --c-cian: #32e8ee;
+  --c-acento:        #045090;
+  --c-acento-hover:  #033f72;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #f6fafd;
+  --c-fondo-alt:     #e2f2fb;
+  --c-superficie:    #ffffff;
+  --c-texto:         #0b2233;
+  --c-texto-suave:   #43596a;
+  --c-borde:         #cde3ef;
+
+  --c-lamina:        #ffffff;
+  --c-tejido:        #eef6fa;   /* partes del diente sin resaltar */
+
+  --f-titulo: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --f-cuerpo: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  600;
+  --peso-titulo: 600;
+
+  --r-sm:  6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+}

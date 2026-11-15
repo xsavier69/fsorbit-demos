@@ -1,0 +1,359 @@
+/* ==========================================================================
+   BASE — Arquitectura de tokens
+   ==========================================================================
+
+   Esta capa NO tiene identidad visual. Define la estructura: qué variables
+   existen, cómo se llaman y qué escalas se usan.
+
+   La marca de cada negocio se define en su propio `marca.css`, que se carga
+   DESPUÉS de este archivo y sobrescribe solo lo necesario.
+
+   Orden de carga en el HTML:
+     <link rel="stylesheet" href="../_base/base.css">
+     <link rel="stylesheet" href="marca.css">
+     <link rel="stylesheet" href="styles.css">
+
+   POR QUÉ ESTÁ PARTIDO ASÍ:
+   Lo que cambia entre negocios es color, tipografía y densidad. Lo que NO
+   debe cambiar es la escala de espaciado, los nombres de variables y la
+   arquitectura — eso es convención de código, y mantenerlo constante hace
+   que cualquier demo sea legible y que el código sea reutilizable.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VALORES NEUTROS POR DEFECTO
+   Grises y sans del sistema. Una demo que no defina marca.css se ve sobria
+   y correcta, nunca rota. Todo esto está pensado para ser sobrescrito.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Color — la marca redefine estos seis */
+  --c-fondo:        #ffffff;
+  --c-fondo-alt:    #f5f5f5;
+  --c-superficie:   #ffffff;
+  --c-texto:        #16181d;
+  --c-texto-suave:  #5f6672;
+  --c-borde:        #e2e4e8;
+
+  --c-acento:        #1a1a1a;
+  --c-acento-hover:  #000000;
+  --c-acento-texto:  #ffffff;   /* texto sobre el acento */
+
+  /* Estados */
+  --c-exito:  #0f7b45;
+  --c-error:  #b3261e;
+
+  /* Tipografía — la marca redefine las dos familias y los pesos */
+  --f-titulo: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-cuerpo: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --peso-cuerpo:  400;
+  --peso-medio:   500;
+  --peso-titulo:  700;
+
+  /* --------------------------------------------------------------------
+     2. ESCALAS FIJAS
+     Estas NO se sobrescriben por demo. Son la convención de código.
+     -------------------------------------------------------------------- */
+
+  /* Escala tipográfica fluida, razón 1.25.
+     clamp() adapta al viewport sin media queries. */
+  --t-xs:   0.8125rem;
+  --t-sm:   0.9375rem;
+  --t-md:   1rem;
+  --t-lg:   clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --t-xl:   clamp(1.375rem, 1.2rem  + 0.9vw,  1.75rem);
+  --t-2xl:  clamp(1.75rem,  1.4rem  + 1.75vw, 2.5rem);
+  --t-3xl:  clamp(2.25rem,  1.6rem  + 3.2vw,  3.5rem);
+  --t-4xl:  clamp(2.75rem,  1.8rem  + 4.8vw,  4.5rem);
+
+  --lh-titulo:  1.12;
+  --lh-cuerpo:  1.65;
+  --lh-compacto: 1.35;
+
+  /* El tracking negativo en titulares grandes es lo que separa
+     "texto grande" de "tipografía intencional". */
+  --track-titulo: -0.022em;
+  --track-normal:  0;
+  --track-amplio:  0.06em;   /* etiquetas en mayúsculas */
+
+  /* Espaciado — escala de 4px */
+  --e-1:   0.25rem;
+  --e-2:   0.5rem;
+  --e-3:   0.75rem;
+  --e-4:   1rem;
+  --e-5:   1.25rem;
+  --e-6:   1.5rem;
+  --e-8:   2rem;
+  --e-10:  2.5rem;
+  --e-12:  3rem;
+  --e-16:  4rem;
+  --e-20:  5rem;
+  --e-24:  6rem;
+
+  --e-seccion: clamp(3rem, 7vw, 6rem);   /* padding vertical de sección */
+  --e-borde:   clamp(1rem, 5vw, 2rem);   /* margen lateral en móvil */
+
+  /* Medidas */
+  --ancho-max:   1140px;
+  --ancho-texto:   65ch;   /* medida legible para párrafos */
+  --ancho-estrecho: 720px;
+
+  /* Forma — la marca puede redefinir los radios */
+  --r-sm:    6px;
+  --r-md:   12px;
+  --r-lg:   20px;
+  --r-full: 999px;
+
+  --sombra-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --sombra-md: 0 4px 16px rgb(0 0 0 / 0.08);
+  --sombra-lg: 0 16px 48px rgb(0 0 0 / 0.12);
+
+  /* Movimiento
+     Duraciones cortas: si se nota que algo "está animando", es muy largo.
+     --curva-salida arranca rápido y desacelera — se siente natural
+     para elementos que entran. */
+  --dur-rapida: 120ms;
+  --dur-media:  220ms;
+  --dur-lenta:  380ms;
+
+  /* Las curvas nativas de CSS (ease, ease-out) son demasiado débiles:
+     les falta el golpe que hace que una animación se sienta intencional.
+     Estas son variantes más fuertes.
+
+     NUNCA uses ease-in en UI. Arranca lento justo en el instante que el
+     usuario más está mirando, y hace que la interfaz se sienta pesada:
+     un menú con ease-in a 300ms SE SIENTE más lento que uno con ease-out
+     a los mismos 300ms. */
+  --curva-salida:    cubic-bezier(0.23, 1, 0.32, 1);      /* entradas */
+  --curva-estandar:  cubic-bezier(0.77, 0, 0.175, 1);     /* movimiento en pantalla */
+  --curva-suave:     cubic-bezier(0.4, 0, 0.2, 1);        /* color y hover */
+
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-overlay: 200;
+}
+
+/* --------------------------------------------------------------------------
+   3. RESET
+   Mínimo, no agresivo. Mantiene comportamientos útiles del navegador.
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Compensa el header sticky al saltar a un ancla */
+  scroll-padding-top: var(--e-16);
+}
+
+body {
+  font-family: var(--f-cuerpo);
+  font-size: var(--t-md);
+  font-weight: var(--peso-cuerpo);
+  line-height: var(--lh-cuerpo);
+  color: var(--c-texto);
+  background: var(--c-fondo);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+}
+
+img, picture, svg, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+/* Evita que una palabra larga rompa el layout en móvil */
+p, li, h1, h2, h3, h4 { overflow-wrap: break-word; }
+
+h1, h2, h3, h4 {
+  font-family: var(--f-titulo);
+  font-weight: var(--peso-titulo);
+  line-height: var(--lh-titulo);
+  letter-spacing: var(--track-titulo);
+  /* Evita títulos con una sola palabra huérfana en la última línea */
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--t-4xl); }
+h2 { font-size: var(--t-2xl); }
+h3 { font-size: var(--t-xl); }
+h4 { font-size: var(--t-lg); }
+
+p { text-wrap: pretty; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+ul, ol { padding-inline-start: var(--e-5); }
+
+/* Foco visible y consistente. No lo quites. */
+:focus-visible {
+  outline: 2px solid var(--c-acento);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* --------------------------------------------------------------------------
+   4. PRIMITIVAS DE LAYOUT
+   Las cuatro que resuelven el 90% de una landing.
+   -------------------------------------------------------------------------- */
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--e-borde);
+}
+
+.seccion { padding-block: var(--e-seccion); }
+.seccion--alt { background: var(--c-fondo-alt); }
+
+/* Apila hijos con separación uniforme. Se ajusta con --flujo. */
+.flujo > * + * { margin-block-start: var(--flujo, var(--e-4)); }
+
+/* Grilla responsiva sin media queries: las columnas se acomodan solas
+   según el ancho mínimo que definas en --col-min. */
+.grilla {
+  display: grid;
+  gap: var(--gap, var(--e-6));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--col-min, 260px), 100%), 1fr));
+}
+
+.centrado { display: flex; align-items: center; justify-content: center; }
+
+/* Visible para lectores de pantalla, oculto visualmente */
+.solo-lectores {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Salto al contenido — accesibilidad de teclado */
+.saltar-contenido {
+  position: absolute;
+  top: var(--e-2); left: var(--e-2);
+  z-index: var(--z-overlay);
+  padding: var(--e-2) var(--e-4);
+  background: var(--c-acento);
+  color: var(--c-acento-texto);
+  border-radius: var(--r-sm);
+  transform: translateY(-200%);
+  transition: transform var(--dur-rapida) var(--curva-estandar);
+}
+.saltar-contenido:focus { transform: translateY(0); }
+
+/* --------------------------------------------------------------------------
+   5. COMPONENTES BASE
+   -------------------------------------------------------------------------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  /* 44px de alto mínimo: área táctil accesible */
+  min-height: 44px;
+  padding: var(--e-3) var(--e-6);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  font-weight: var(--peso-medio);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  /* Propiedades explícitas, nunca `all`: `all` anima cosas que no querés
+     y cuesta rendimiento. */
+  transition: background-color var(--dur-rapida) var(--curva-suave),
+              border-color     var(--dur-rapida) var(--curva-suave),
+              transform        var(--dur-rapida) var(--curva-salida);
+}
+
+.boton--principal {
+  background: var(--c-acento);
+  color: var(--c-acento-texto);
+}
+.boton--principal:hover { background: var(--c-acento-hover); }
+
+.boton--secundario {
+  background: transparent;
+  color: var(--c-texto);
+  border-color: var(--c-borde);
+}
+.boton--secundario:hover { border-color: var(--c-texto); }
+
+/* scale(0.97) al presionar: feedback instantáneo, la interfaz "escucha".
+   Sutil a propósito — entre 0.95 y 0.98. Va en todo elemento presionable. */
+.boton:active { transform: scale(0.97); }
+
+.tarjeta {
+  padding: var(--e-6);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-lg);
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: var(--t-xs);
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--track-amplio);
+  text-transform: uppercase;
+  color: var(--c-texto-suave);
+}
+
+/* --------------------------------------------------------------------------
+   6. REVELADO AL SCROLL — USAR CON MUCHA MODERACIÓN
+
+   ADVERTENCIA: revelar cada sección al hacer scroll es EL default genérico
+   y se lee como página generada automáticamente. Un solo momento orquestado
+   aterriza mejor que efectos dispersos.
+
+   Regla: máximo UN uso de .revelar por página, en la sección que más
+   importa. Si estás poniendo .revelar en cuatro secciones, sacalo de todas.
+
+   El JS agrega .visible al entrar en viewport. Sin JS el contenido igual
+   se ve, porque el estado inicial depende de la clase .js en <html>.
+   -------------------------------------------------------------------------- */
+
+.js .revelar {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity   var(--dur-lenta) var(--curva-salida),
+              transform var(--dur-lenta) var(--curva-salida);
+}
+.js .revelar.visible { opacity: 1; transform: none; }
+
+/* --------------------------------------------------------------------------
+   7. ACCESIBILIDAD DE MOVIMIENTO
+   No es opcional.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .revelar { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   8. IMPRESIÓN
+   Algunos dueños imprimen la propuesta para mostrarla a su socio.
+   -------------------------------------------------------------------------- */
+
+@media print {
+  .no-imprimir { display: none !important; }
+  body { background: #fff; color: #000; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+}

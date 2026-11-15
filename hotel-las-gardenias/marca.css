@@ -1,0 +1,30 @@
+/* MARCA — Hotel Las Gardenias */
+
+:root {
+  --c-acento:        #1f4a36;
+  --c-acento-hover:  #173a2a;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #faf8f3;
+  --c-fondo-alt:     #e8efe9;
+  --c-superficie:    #ffffff;
+  --c-texto:         #1c2f25;
+  --c-texto-suave:   #51635a;
+  --c-borde:         #dde4dc;
+
+  --c-detalle:       #9c7f3f;   /* solo filetes finos */
+
+  --c-aviso:         #fff3c4;
+  --c-aviso-texto:   #5b4600;
+
+  --f-titulo: "Young Serif", Georgia, serif;
+  --f-cuerpo: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  500;
+  --peso-titulo: 400;
+
+  --r-sm:  8px;
+  --r-md: 18px;
+  --r-lg: 28px;
+}

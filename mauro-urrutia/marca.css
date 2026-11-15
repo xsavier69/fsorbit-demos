@@ -1,0 +1,30 @@
+/* MARCA — SunDent Cuenca (Dr. Mauro Urrutia)
+   Su logo es un sol dorado (#d5be8d) con texto gris carbón. El dorado queda
+   para el sol y los filetes; el inglés va en un dorado oscuro legible. */
+
+:root {
+  --c-acento:        #2b2b2b;
+  --c-acento-hover:  #000000;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #fbfaf7;
+  --c-fondo-alt:     #f3eee3;
+  --c-superficie:    #ffffff;
+  --c-texto:         #2b2b2b;
+  --c-texto-suave:   #5e5a52;
+  --c-borde:         #e4dccb;
+
+  --c-oro:            #d5be8d;
+  --c-segunda-lengua: #7a6230;
+
+  --f-titulo: "Literata", Georgia, serif;
+  --f-cuerpo: "Literata", Georgia, serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  600;
+  --peso-titulo: 600;
+
+  --r-sm:  4px;
+  --r-md:  6px;
+  --r-lg: 10px;
+}

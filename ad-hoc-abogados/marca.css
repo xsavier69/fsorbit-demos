@@ -1,0 +1,28 @@
+/* MARCA — Ad Hoc Abogados Estudio Jurídico */
+
+:root {
+  --c-acento:        #283151;
+  --c-acento-hover:  #1c223b;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #1c223b;   /* el "escritorio" donde se apoya la hoja */
+  --c-fondo-alt:     #eef0f4;
+  --c-superficie:    #fdfdfb;   /* la hoja */
+  --c-texto:         #151b2b;
+  --c-texto-suave:   #4f5668;
+  --c-borde:         #cfd4df;
+
+  --c-aviso:         #fff3c4;
+  --c-aviso-texto:   #5b4600;
+
+  --f-titulo: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-cuerpo: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  600;
+  --peso-titulo: 600;
+
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 4px;
+}

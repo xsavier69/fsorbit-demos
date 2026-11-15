@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>atyco Asesores Tributarios y Contables | Cuenca</title>
+  <meta name="description" content="Propuesta de diseño para atyco Asesores Tributarios y Contables, Cuenca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="marca.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <div class="libro">
+    <header class="tope">
+      <a class="marca-nombre" href="#">atyco</a>
+      <a class="tel" href="tel:+593987227359">098 722 7359</a>
+    </header>
+
+    <main id="contenido">
+      <section class="hero">
+        <h1>Sus impuestos y su contabilidad, en orden y a tiempo.</h1>
+        <p class="bajada">atyco asesora en temas tributarios, contables, societarios y laborales a personas naturales y empresas de Cuenca.</p>
+        <a class="boton boton--principal" href="https://wa.me/593999099342?text=Hola%2C%20quisiera%20una%20asesor%C3%ADa%20tributaria." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </section>
+
+      <section class="vencimiento" aria-labelledby="t-venc">
+        <h2 id="t-venc">¿Qué día vence su declaración?</h2>
+        <p>En Ecuador depende del noveno dígito de su RUC o cédula. Elíjalo:</p>
+        <div class="digitos" role="group" aria-label="Noveno dígito del RUC">
+          <button type="button" data-dia="10">1</button>
+          <button type="button" data-dia="12">2</button>
+          <button type="button" data-dia="14">3</button>
+          <button type="button" data-dia="16">4</button>
+          <button type="button" data-dia="18">5</button>
+          <button type="button" data-dia="20">6</button>
+          <button type="button" data-dia="22">7</button>
+          <button type="button" data-dia="24">8</button>
+          <button type="button" data-dia="26">9</button>
+          <button type="button" data-dia="28">0</button>
+        </div>
+        <p class="resultado" aria-live="polite"><span id="dia">—</span><span id="dia-texto">Toque su dígito para ver el día.</span></p>
+        <p class="aclara">Fechas generales del SRI para declaraciones mensuales. Si cae en feriado o fin de semana, pasa al siguiente día hábil. atyco le confirma su caso.</p>
+      </section>
+
+      <section class="mayor" aria-labelledby="t-mayor">
+        <h2 id="t-mayor">Lo que llevamos</h2>
+        <table>
+          <thead><tr><th scope="col">Área</th><th scope="col">En pocas palabras</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tributaria</th><td>Sus obligaciones y declaraciones con el SRI.</td></tr>
+            <tr><th scope="row">Contable</th><td>Los libros de su negocio, al día.</td></tr>
+            <tr><th scope="row">Societaria</th><td>Trámites de su compañía.</td></tr>
+            <tr><th scope="row">Laboral</th><td>Obligaciones con sus trabajadores.</td></tr>
+            <tr><th scope="row">Firma electrónica</th><td>Emisión, en alianza con Uanataca.</td></tr>
+          </tbody>
+        </table>
+        <p class="aclara">Para personas naturales y empresas.</p>
+      </section>
+
+      <section class="recibo" aria-labelledby="t-recibo">
+        <h2 id="t-recibo">Oficina</h2>
+        <dl>
+          <div><dt>Dirección</dt><dd>Víctor G. Aguilar 2-91 y Hernán Cordero</dd></div>
+          <div><dt>Horario</dt><dd>Lunes a viernes, 8:00 a 17:30</dd></div>
+          <div><dt>Teléfono</dt><dd><a href="tel:+593987227359">098 722 7359</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/593999099342?text=Hola%2C%20quisiera%20una%20asesor%C3%ADa%20tributaria." target="_blank" rel="noopener">099 909 9342</a></dd></div>
+          <div><dt>Correo</dt><dd><a href="mailto:atyco.ec@gmail.com">atyco.ec@gmail.com</a></dd></div>
+        </dl>
+        <iframe class="mapa" title="Mapa de la oficina de atyco" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=-2.8959557,-78.9789921&z=17&output=embed"></iframe>
+      </section>
+    </main>
+
+    <footer class="pie">
+      Propuesta de diseño preparada por <a href="https://fsorbit.com">FS Orbit</a> para atyco. No es el sitio oficial de la empresa.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var dia = document.getElementById('dia'), texto = document.getElementById('dia-texto');
+      var bs = document.querySelectorAll('.digitos button');
+      bs.forEach(function (b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          dia.textContent = b.getAttribute('data-dia');
+          texto.textContent = 'de cada mes, si su noveno dígito es ' + b.textContent + '.';
+          bs.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        });
+      });
+    })();
+  </script>
+  <a class="cta-fija boton boton--principal" href="https://wa.me/593999099342?text=Hola%2C%20quisiera%20una%20asesor%C3%ADa%20tributaria." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* MARCA — atyco Asesores Tributarios y Contables */
+
+:root {
+  --c-acento:        #2e3289;
+  --c-acento-hover:  #24276b;
+  --c-acento-texto:  #ffffff;
+
+  --c-fondo:         #f8fafc;
+  --c-fondo-alt:     #eaf0f6;
+  --c-superficie:    #ffffff;
+  --c-texto:         #1b1d3a;
+  --c-texto-suave:   #4f5c6b;
+  --c-borde:         #c9d5e3;
+
+  /* Hoja de libro contable */
+  --c-linea:         #dde3f2;
+  --c-margen:        #f19135;
+
+  --c-aviso:         #fff3c4;
+  --c-aviso-texto:   #5b4600;
+
+  --f-titulo: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --f-cuerpo: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --f-cifras: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  500;
+  --peso-titulo: 700;
+
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 10px;
+}

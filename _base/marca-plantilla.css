@@ -1,0 +1,112 @@
+/* ==========================================================================
+   MARCA — [NOMBRE DEL NEGOCIO]
+   ==========================================================================
+
+   Copiá este archivo a `/<slug-negocio>/marca.css` y definí acá — y SOLO
+   acá — la identidad visual del negocio.
+
+   Se carga después de base.css y sobrescribe lo necesario. No repitas las
+   escalas de espaciado ni de tipografía: esas son convención compartida
+   y no cambian entre demos.
+
+   CÓMO ELEGIR:
+   - Color: tomalo de su logo, su fachada o su Instagram. Si no tienen
+     identidad definida, elegí según el rubro (ver notas abajo).
+   - Tipografía: dos familias como máximo. Una sola también es válida
+     y muchas veces se ve mejor.
+   ========================================================================== */
+
+/* Fuentes. Si usás Google Fonts, cargalas en el <head> con preconnect,
+   no con @import — @import bloquea el render.
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=...&display=swap">
+
+   Cargá solo los pesos que realmente usás. Cada peso extra es una
+   descarga más en un celular con datos móviles. */
+
+:root {
+  /* --- Color ------------------------------------------------------------
+     Verificá el contraste antes de cerrar la paleta. Texto normal
+     necesita 4.5:1 contra su fondo; texto grande, 3:1.
+     Herramienta: webaim.org/resources/contrastchecker */
+
+  --c-acento:        #000000;   /* color de marca */
+  --c-acento-hover:  #000000;   /* ~10% más oscuro */
+  --c-acento-texto:  #ffffff;   /* texto sobre el acento */
+
+  --c-fondo:         #ffffff;
+  --c-fondo-alt:     #f5f5f5;   /* secciones alternadas */
+  --c-superficie:    #ffffff;   /* tarjetas */
+  --c-texto:         #16181d;
+  --c-texto-suave:   #5f6672;
+  --c-borde:         #e2e4e8;
+
+  /* --- Tipografía -------------------------------------------------------
+     El fallback del sistema evita el salto de layout mientras carga
+     la webfont. No lo quites. */
+
+  --f-titulo: "REEMPLAZAR", ui-sans-serif, system-ui, sans-serif;
+  --f-cuerpo: "REEMPLAZAR", ui-sans-serif, system-ui, sans-serif;
+
+  --peso-cuerpo: 400;
+  --peso-medio:  500;
+  --peso-titulo: 700;
+
+  /* --- Forma ------------------------------------------------------------
+     Los radios comunican tono: 0px se lee formal e institucional,
+     20px se lee cercano y contemporáneo. Elegí a conciencia. */
+
+  --r-sm:  6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   NOTAS POR RUBRO — orientación, no regla
+
+   Salud y dental      Azules o verdes fríos, radios medios, mucho blanco.
+                       Transmitir limpieza y calma.
+   Legal y contable    Azul oscuro, gris pizarra o verde inglés. Radios
+                       chicos o nulos. Serif en titulares si querés peso
+                       institucional.
+   Hotelería           Tierras, verdes profundos, dorados apagados. Radios
+                       generosos. Es el único rubro donde la fotografía
+                       manda; si no hay fotos buenas, compensá con
+                       tipografía grande.
+   Gastronomía         Cálidos y saturados. Tipografía con carácter.
+                       Puede permitirse ser el más expresivo.
+   Estética y spa      Rosados apagados, nudes, lavanda. Radios grandes,
+                       tipografía liviana, mucho aire.
+   Veterinaria         Cálidos amigables sin caer en infantil. Verdes o
+                       naranjas medios.
+   Gimnasio            Alto contraste, negro con un acento saturado.
+                       Tipografía condensada y pesada.
+   Ferretería y taller Industriales: naranja, amarillo, gris. Radios
+                       chicos. Prioridad a legibilidad sobre elegancia.
+   Inmobiliaria        Neutros sobrios con un acento único. Se parece
+                       más a legal que a gastronomía.
+
+   Si el negocio ya tiene identidad, la identidad manda sobre esta tabla.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   MODO OSCURO
+   Opcional. Solo si la marca lo justifica y podés verificar contraste
+   en ambos modos. Una demo con modo oscuro mal resuelto se ve peor que
+   una sin él. Borrá este bloque si no lo vas a revisar.
+   -------------------------------------------------------------------------- */
+
+/*
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-fondo:        #0d0f12;
+    --c-fondo-alt:    #14171c;
+    --c-superficie:   #181c22;
+    --c-texto:        #f2f4f7;
+    --c-texto-suave:  #98a2b0;
+    --c-borde:        #262b33;
+  }
+}
+*/

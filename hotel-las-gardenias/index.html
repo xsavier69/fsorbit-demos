@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hotel Las Gardenias | Centro histórico de Cuenca</title>
+  <meta name="description" content="Propuesta de diseño para Hotel Las Gardenias, Cuenca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="../_base/base.css">
+  <link rel="stylesheet" href="marca.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="contenedor tope">
+    <a class="marca-nombre" href="#">Las Gardenias</a>
+    <a class="tel" href="tel:+593987132380">098 713 2380</a>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <svg class="gardenia" viewBox="-250 -250 500 500" aria-hidden="true">
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-118" rx="52" ry="112" transform="rotate(315)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(22.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(67.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(112.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(157.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(202.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(247.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(292.5)"/>
+        <ellipse cx="0" cy="-66" rx="30" ry="62" transform="rotate(337.5)"/>
+        <circle cx="0" cy="0" r="16"/>
+      </svg>
+      <div class="contenedor">
+        <h1><span>Hotel</span><span>Las Gardenias</span></h1>
+        <p class="datos-hero">Hotel de tres estrellas en el centro histórico de Cuenca, con desayuno y parqueadero incluidos.</p>
+        <a class="valoracion" href="https://www.booking.com/searchresults.es.html?ss=Hotel+Las+Gardenias+Cuenca" target="_blank" rel="noopener">8,9 en Booking, 148 opiniones</a>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#registro">Consultar disponibilidad</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="horas" aria-label="Horarios de entrada y salida">
+      <div class="contenedor">
+        <dl>
+          <div><dt>Entrada</dt><dd>2:00&nbsp;p.&nbsp;m.</dd></div>
+          <div><dt>Salida</dt><dd>12:00&nbsp;p.&nbsp;m.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="servicios" aria-labelledby="t-servicios">
+      <div class="contenedor servicios-grilla">
+        <h2 id="t-servicios">Incluido en tu estadía</h2>
+        <ul class="lista-servicios">
+          <li>Desayuno</li>
+          <li>Parqueadero</li>
+          <li>Wi-Fi</li>
+          <li>Lavandería</li>
+          <li>Jardín y terraza</li>
+          <li>Se aceptan mascotas</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="registro" aria-labelledby="t-registro">
+      <div class="contenedor">
+        <form class="tarjeta-registro" id="registro" onsubmit="return false" aria-labelledby="t-registro">
+          <h2 id="t-registro">Consulta de disponibilidad</h2>
+          <p>Completa tus fechas y te respondemos por WhatsApp, directo con el hotel.</p>
+          <div class="campos">
+            <label>Llegada<input type="date" id="llegada"></label>
+            <label>Salida<input type="date" id="salida"></label>
+            <label>Personas
+              <select id="personas">
+                <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 o más</option>
+              </select>
+            </label>
+          </div>
+          <a id="consultar" class="boton boton--principal" href="https://wa.me/593987132380?text=Hola%2C%20quisiera%20consultar%20disponibilidad%20en%20el%20Hotel%20Las%20Gardenias." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <p class="nota">Habitaciones, tarifas y política de cancelación: <span class="pendiente">[por confirmar con el hotel]</span></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="a-pie" aria-labelledby="t-a-pie">
+      <div class="contenedor a-pie-grilla">
+        <div>
+          <h2 id="t-a-pie">A pie desde el hotel</h2>
+          <p>Juan Montalvo 10-44, entre Lamar y Gran Colombia.</p>
+        </div>
+        <ol class="recorrido">
+          <li><span class="lugar">Parque Calderón y la Catedral Vieja</span><span class="tiempo">unos 400 m</span></li>
+          <li><span class="lugar">Mercado 10 de Agosto</span><span class="tiempo">unos 11 min</span></li>
+        </ol>
+        <p class="nota">Distancias publicadas en guías de hoteles de Cuenca.</p>
+      </div>
+    </section>
+
+    <section class="llegar" aria-labelledby="t-llegar">
+      <div class="contenedor llegar-grilla">
+        <div>
+          <h2 id="t-llegar">Juan Montalvo 10-44</h2>
+          <p class="sub">Entre Lamar y Gran Colombia, centro histórico de Cuenca</p>
+          <dl>
+            <dt>Recepción</dt><dd><span class="pendiente">[horario de recepción por confirmar]</span></dd>
+            <dt>Teléfono y WhatsApp</dt><dd><a href="tel:+593987132380">098 713 2380</a></dd>
+          </dl>
+        </div>
+        <iframe class="mapa" title="Mapa del Hotel Las Gardenias" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=-2.8943169,-79.0083911&z=16&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie contenedor">
+    Propuesta de diseño preparada por <a href="https://fsorbit.com">FS Orbit</a> para Hotel Las Gardenias. No es el sitio oficial del hotel.
+  </footer>
+
+  <script>
+    (function () {
+      var l = document.getElementById('llegada'), s = document.getElementById('salida'), p = document.getElementById('personas'), a = document.getElementById('consultar');
+      function fecha(v) { if (!v) return ''; var d = v.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
+      function armar() {
+        var t = 'Hola, quisiera consultar disponibilidad en el Hotel Las Gardenias';
+        if (l.value) t += ' del ' + fecha(l.value);
+        if (s.value) t += ' al ' + fecha(s.value);
+        t += ' para ' + p.value + (p.value === '1' ? ' persona.' : ' personas.');
+        a.href = 'https://wa.me/593987132380?text=' + encodeURIComponent(t);
+      }
+      [l, s, p].forEach(function (c) { c.addEventListener('change', armar); });
+      var hoy = new Date().toISOString().slice(0, 10); l.min = hoy; s.min = hoy;
+    })();
+  </script>
+  <a class="cta-fija boton boton--principal" href="#registro">Consultar disponibilidad</a>
+</body>
+</html>

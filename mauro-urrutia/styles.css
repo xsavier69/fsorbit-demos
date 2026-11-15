@@ -1,0 +1,48 @@
+/* Layout — Dr. Mauro Urrutia
+   Concepto: texto paralelo, como un libro bilingüe. Cada fila tiene la misma
+   frase en español (redonda) y en inglés (cursiva petróleo), alineadas.
+   En móvil la traducción queda justo debajo de su original. */
+
+.portada { padding-block: var(--e-16) var(--e-10); text-align: center; border-bottom: 1px solid var(--c-texto); }
+.portada h1 { font-size: clamp(2.5rem, 0.8rem + 6.4vw, 6rem); font-weight: var(--peso-cuerpo); letter-spacing: -0.03em; line-height: 1; overflow-wrap: normal; }
+.sub { margin-top: var(--e-4); font-size: var(--t-lg); }
+.sub [lang="en"] { font-style: italic; color: var(--c-segunda-lengua); }
+.separa { color: var(--c-texto-suave); margin-inline: var(--e-2); }
+
+.paralelo { position: relative; padding-block: var(--e-6) var(--e-12); }
+.fila { display: grid; gap: var(--e-1); padding-block: var(--e-2); }
+.fila > [lang="en"] { font-style: italic; color: var(--c-segunda-lengua); }
+.fila h2 { font-size: var(--t-3xl); font-weight: var(--peso-cuerpo); line-height: 1.1; margin-top: var(--e-6); }
+.fila h3 { font-size: var(--t-xl); margin-top: var(--e-8); padding-top: var(--e-4); border-top: 1px solid var(--c-borde); }
+.fila h3[lang="en"] { font-weight: var(--peso-cuerpo); }
+.fila p { font-size: var(--t-lg); line-height: 1.6; max-width: 40ch; }
+.fila a:not(.boton) { display: inline-flex; align-items: center; min-height: 44px; }
+.cabecera { display: none; }
+.acciones { gap: var(--e-3); margin-top: var(--e-4); justify-items: start; }
+.acciones .boton--secundario { color: var(--c-segunda-lengua); border-color: var(--c-segunda-lengua); font-style: italic; }
+
+@media (min-width: 760px) {
+  .fila { grid-template-columns: 1fr 1fr; column-gap: var(--e-16); }
+  .fila h3[lang="en"] { margin-top: var(--e-8); }
+  .cabecera { display: grid; font-size: var(--t-sm); color: var(--c-texto-suave); padding-bottom: var(--e-2); }
+  .cabecera [lang="en"] { font-style: italic; }
+  /* El filete central que separa las dos lenguas */
+  .paralelo::before { content: ""; position: absolute; top: var(--e-6); bottom: var(--e-12); left: 50%; width: 1px; background: var(--c-borde); }
+}
+
+.mapa { display: block; width: 100%; aspect-ratio: 16 / 7; min-height: 280px; border: 1px solid var(--c-borde); border-radius: var(--r-md); }
+
+.pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; font-size: var(--t-md); }
+.pie { padding-block: var(--e-10); font-size: var(--t-xs); color: var(--c-texto-suave); }
+.pie a { color: inherit; }
+
+/* SunDent: el sol del logo sobre el nombre */
+.sol { width: 160px; margin: 0 auto var(--e-4); }
+.sol path { fill: none; stroke: var(--c-oro); stroke-width: 3; stroke-linecap: round; }
+.portada { border-bottom-color: var(--c-oro); }
+.destacado p { font-weight: var(--peso-medio); }
+
+.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
+body { padding-bottom: var(--e-20); }
+@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
+.tel, .tope a[href^="tel:"] { white-space: nowrap; }

@@ -1,0 +1,78 @@
+/* Layout — Dra. Karol Guzmán
+   Concepto: el hero es una tira de papel de electrocardiograma con una
+   "orden de cita" apoyada encima. Después, un artículo largo en serif. */
+
+/* Papel de ECG */
+.papel {
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--c-cuadricula-mayor);
+  background-color: var(--c-fondo);
+  background-image:
+    linear-gradient(var(--c-cuadricula-mayor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-cuadricula-mayor) 1px, transparent 1px),
+    linear-gradient(var(--c-cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-cuadricula) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+  background-position: -1px -1px;
+}
+.papel-grilla { display: grid; gap: var(--e-10); padding-block: var(--e-12) var(--e-6); align-items: end; }
+@media (min-width: 900px) { .papel-grilla { grid-template-columns: 1.5fr 1fr; padding-top: var(--e-20); } }
+
+.presentacion > * { background: var(--c-fondo); width: fit-content; }
+.centro { font-size: var(--t-sm); color: var(--c-texto-suave); padding-right: var(--e-2); }
+.presentacion h1 { margin-top: var(--e-3); font-size: clamp(2.75rem, 1rem + 6.4vw, 6.25rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 400; overflow-wrap: normal; padding-right: var(--e-2); }
+.bajada { margin-top: var(--e-5); max-width: 40ch; font-size: var(--t-lg); padding: var(--e-1) var(--e-2) var(--e-1) 0; }
+.valoracion { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--e-2); font-size: var(--t-sm); color: var(--c-texto-suave); padding-right: var(--e-2); }
+
+/* La orden de cita: hoja blanca con el borde superior en rojo cardio */
+.orden { display: grid; gap: var(--e-3); padding: var(--e-6); background: var(--c-superficie); border: 1px solid var(--c-borde); border-top: 4px solid var(--c-acento); border-radius: var(--r-md); box-shadow: var(--sombra-md); }
+.orden h2 { font-size: var(--t-xl); }
+.orden label { font-weight: var(--peso-medio); margin-top: var(--e-2); }
+.orden select { width: 100%; min-height: 44px; padding: var(--e-3) var(--e-4); background: var(--c-superficie); border: 1px solid var(--c-texto); border-radius: var(--r-sm); }
+.orden .boton { width: 100%; margin-top: var(--e-2); }
+.o-llama { font-size: var(--t-sm); color: var(--c-texto-suave); text-align: center; }
+.o-llama a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-texto); }
+
+.traza { display: block; width: 100%; height: clamp(80px, 12vw, 150px); color: var(--c-traza); }
+
+/* Artículo */
+.articulo { display: grid; gap: var(--e-8); padding-block: var(--e-seccion); }
+.articulo h2 { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.75rem); line-height: 1.05; font-weight: 400; max-width: 16ch; }
+.cuerpo { max-width: 60ch; font-family: var(--f-titulo); font-size: var(--t-lg); line-height: 1.7; }
+.cuerpo > * + * { margin-top: var(--e-5); }
+.entrada { font-size: var(--t-xl); line-height: 1.5; }
+.factores { list-style: none; padding: 0; }
+.factores li { display: flex; gap: var(--e-4); align-items: baseline; padding-block: var(--e-3); border-bottom: 1px solid var(--c-borde); }
+.factores li::before { content: ""; flex: none; width: var(--e-5); height: 2px; background: var(--c-acento); transform: translateY(-0.3em); }
+.validar { font-family: var(--f-cuerpo); font-size: var(--t-sm); color: var(--c-texto-suave); }
+@media (min-width: 900px) { .articulo { grid-template-columns: 1fr 1.3fr; } .articulo h2 { position: sticky; top: var(--e-8); align-self: start; } }
+
+/* Servicios como definiciones */
+.servicios { background: var(--c-fondo-alt); padding-block: var(--e-seccion); }
+.servicios h2 { font-size: var(--t-2xl); font-weight: 400; }
+.servicios dl { margin-top: var(--e-6); }
+.servicios dl > div { display: grid; gap: var(--e-1); padding-block: var(--e-5); border-top: 1px solid var(--c-borde); }
+.servicios dt { font-family: var(--f-titulo); font-size: var(--t-xl); }
+.servicios dd { margin: 0; color: var(--c-texto-suave); max-width: 52ch; }
+@media (min-width: 760px) { .servicios dl > div { grid-template-columns: 1fr 1.4fr; align-items: baseline; } }
+.nota { margin-top: var(--e-4); font-size: var(--t-sm); color: var(--c-texto-suave); }
+
+/* Ubicación */
+.donde { display: grid; gap: var(--e-8); padding-block: var(--e-seccion); align-items: start; }
+.donde h2 { font-size: var(--t-3xl); font-weight: 400; max-width: 12ch; }
+.donde dl { margin-top: var(--e-6); }
+.donde dt { font-weight: var(--peso-medio); margin-top: var(--e-4); }
+.donde dd { margin: 0; color: var(--c-texto-suave); }
+.donde dd a { display: inline-flex; align-items: center; min-height: 44px; }
+.mapa { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--c-borde); border-radius: var(--r-md); }
+@media (min-width: 860px) { .donde { grid-template-columns: 1fr 1.4fr; } }
+
+.pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; }
+.pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); border-top: 1px solid var(--c-borde); }
+.pie a { color: inherit; }
+
+/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
+.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
+body { padding-bottom: var(--e-20); }
+@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
+.tel, .tope a[href^="tel:"] { white-space: nowrap; }
