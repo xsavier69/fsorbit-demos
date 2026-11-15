@@ -1,7 +1,7 @@
 /* Layout — Hotel Las Gardenias
    Concepto: una gardenia en línea fina, enorme y recortada, detrás del nombre del hotel. */
 
-.tope { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); min-height: var(--e-20); }
+.tope { display: flex; align-items: center; justify-content: flex-start; gap: var(--e-4); min-height: var(--e-20); border-bottom: 1px solid var(--c-borde); }
 .marca-nombre { text-decoration: none; font-family: var(--f-titulo); font-size: var(--t-lg); }
 .tope a.tel { font-size: var(--t-sm); color: var(--c-texto-suave); }
 
@@ -76,10 +76,24 @@
 .pie a { color: inherit; }
 .tel, .marca-nombre { display: inline-flex; align-items: center; min-height: 44px; }
 
-.hero .valoracion { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--e-3); font-size: var(--t-sm); color: var(--c-texto-suave); }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Botón propio: esquinas en ángulo, como una placa de recepción */
+.boton { border-radius: 0; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); min-height: 52px; padding-inline: var(--e-8); font-family: var(--f-titulo); font-size: var(--t-lg); }
+.boton--secundario { box-shadow: inset 0 0 0 1px var(--c-texto); border: 0; }
+.boton:focus-visible { clip-path: none; }
+.recepcion { margin-top: var(--e-6); }
+.recepcion a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+
+/* Acción siempre visible: un llavero de habitación que cuelga del borde superior izquierdo */
+.llavero {
+  position: fixed; z-index: var(--z-sticky); top: 0; right: var(--e-3);
+  display: grid; justify-items: center; gap: var(--e-1); width: 84px; padding: var(--e-8) var(--e-2) var(--e-4);
+  background: radial-gradient(circle at 50% 14px, transparent 6px, var(--c-acento) 7px);
+  color: var(--c-acento-texto); text-decoration: none; text-align: center; font-size: var(--t-xs); line-height: 1.2;
+  border-radius: 0 0 48px 48px; box-shadow: var(--sombra-md);
+  transform-origin: 50% 0; transition: transform var(--dur-rapida) var(--curva-salida);
+}
+.llavero-num { font-family: var(--f-titulo); font-size: var(--t-lg); }
+.llavero:hover { transform: rotate(4deg); }
+.llavero:focus-visible { outline: 3px solid var(--c-texto); outline-offset: 3px; }
+.tel, a[href^="tel:"] { white-space: nowrap; }

@@ -2,17 +2,11 @@
    Concepto: una guía para el paciente que llega con miedo. La lámina del
    diente queda fija mientras se lee; tocar cada parte la explica. */
 
-.tope { border-bottom: 1px solid var(--c-borde); }
-.tope-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding-block: var(--e-2); }
-.marca-nombre { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: var(--peso-titulo); }
-.tel { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-sm); color: var(--c-texto-suave); }
-
 /* Hero: la pregunta que trae al paciente */
-.hero { padding-block: var(--e-16) var(--e-12); }
+.hero { padding-block: var(--e-10) var(--e-12); }
+.quien { font-weight: var(--peso-titulo); color: var(--c-acento); margin-bottom: var(--e-8); padding-bottom: var(--e-3); border-bottom: 3px solid var(--c-cian); width: fit-content; }
 .hero h1 { font-size: clamp(2.5rem, 0.9rem + 5.6vw, 5.5rem); line-height: 1; letter-spacing: -0.035em; max-width: 14ch; overflow-wrap: normal; }
 .bajada { margin-top: var(--e-6); max-width: 48ch; font-size: var(--t-lg); color: var(--c-texto-suave); }
-.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-6); margin-top: var(--e-8); }
-.valoracion { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-sm); color: var(--c-texto-suave); }
 
 /* Guía */
 .guia { padding-block: var(--e-seccion); background: var(--c-fondo-alt); }
@@ -75,8 +69,27 @@
 .credencial { margin-top: var(--e-4); max-width: 52ch; padding-left: var(--e-4); border-left: 3px solid var(--c-cian); }
 .contacto .boton--principal:hover { background: var(--c-fondo-alt); }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Firma del especialista: credencial y acción juntas */
+.firma { display: grid; gap: var(--e-6); margin-top: var(--e-8); max-width: 52ch; }
+.firma .credencial { margin-top: 0; }
+.credencial a { color: var(--c-acento); }
+
+/* Botón propio: rectangular, con el "conducto" cian a la izquierda y dos líneas */
+.boton { border-radius: 0 var(--r-md) var(--r-md) 0; border-left: 6px solid var(--c-cian); }
+.boton--dos { flex-direction: column; align-items: flex-start; gap: var(--e-1); padding: var(--e-4) var(--e-8) var(--e-4) var(--e-5); width: fit-content; line-height: 1.2; }
+.boton--dos span:first-child { font-size: var(--t-lg); }
+.boton--dos small { font-weight: var(--peso-cuerpo); opacity: .85; font-size: var(--t-sm); }
+
+/* Acción siempre visible: burbuja redonda abajo a la derecha */
+.burbuja {
+  position: fixed; z-index: var(--z-sticky); right: var(--e-4); bottom: var(--e-4);
+  display: grid; place-items: center; align-content: center; gap: 2px;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--c-cian); color: var(--c-acento); text-decoration: none;
+  font-size: var(--t-xs); font-weight: var(--peso-titulo); box-shadow: var(--sombra-lg);
+  transition: transform var(--dur-rapida) var(--curva-salida);
+}
+.burbuja svg { width: 22px; height: 22px; fill: currentColor; }
+.burbuja:active { transform: scale(0.95); }
+.burbuja:focus-visible { outline: 3px solid var(--c-acento); outline-offset: 3px; }
+.tel, a[href^="tel:"] { white-space: nowrap; }

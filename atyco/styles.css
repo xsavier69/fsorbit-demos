@@ -68,8 +68,23 @@
 .vencimiento { border-top-color: var(--c-acento); }
 .digitos button[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--c-margen); }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Botón propio: papel de oficina con sombra dura en el naranja del margen */
+.boton { border-radius: 0; border: 2px solid var(--c-acento); box-shadow: 5px 5px 0 var(--c-margen); min-height: 52px; transition: transform var(--dur-rapida) var(--curva-salida), box-shadow var(--dur-rapida) var(--curva-salida); }
+.boton:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--c-margen); }
+.boton:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--c-margen); }
+
+/* Acción siempre visible: una nota adhesiva abajo a la izquierda, sobre el margen */
+.postit {
+  position: fixed; z-index: var(--z-sticky); left: var(--e-3); bottom: var(--e-3);
+  display: grid; gap: var(--e-1); width: 150px; padding: var(--e-3) var(--e-3) var(--e-4); font-size: var(--t-sm);
+  background: linear-gradient(135deg, var(--c-postit) 0 calc(100% - 16px), var(--c-postit-doblez) calc(100% - 16px));
+  color: var(--c-texto); text-decoration: none; font-weight: var(--peso-titulo); line-height: 1.2;
+  box-shadow: 0 6px 14px rgb(0 0 0 / .18);
+  transition: transform var(--dur-rapida) var(--curva-salida);
+}
+.postit span { font-weight: var(--peso-cuerpo); font-size: var(--t-xs); }
+.postit:hover { transform: translateY(-3px); }
+.postit:focus-visible { outline: 3px solid var(--c-acento); outline-offset: 3px; }
+body { padding-bottom: 7rem; }
+@media (min-width: 900px) { body { padding-bottom: 0; } }
+.tel, a[href^="tel:"] { white-space: nowrap; }

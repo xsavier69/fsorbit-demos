@@ -22,7 +22,8 @@
 .centro { font-size: var(--t-sm); color: var(--c-texto-suave); padding-right: var(--e-2); }
 .presentacion h1 { margin-top: var(--e-3); font-size: clamp(2.75rem, 1rem + 6.4vw, 6.25rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 400; overflow-wrap: normal; padding-right: var(--e-2); }
 .bajada { margin-top: var(--e-5); max-width: 40ch; font-size: var(--t-lg); padding: var(--e-1) var(--e-2) var(--e-1) 0; }
-.valoracion { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--e-2); font-size: var(--t-sm); color: var(--c-texto-suave); padding-right: var(--e-2); }
+.valoracion { font-size: var(--t-sm); color: var(--c-texto-suave); margin-top: calc(var(--e-2) * -1); }
+.valoracion a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-texto); }
 
 /* La orden de cita: hoja blanca con el borde superior en rojo cardio */
 .orden { display: grid; gap: var(--e-3); padding: var(--e-6); background: var(--c-superficie); border: 1px solid var(--c-borde); border-top: 4px solid var(--c-acento); border-radius: var(--r-md); box-shadow: var(--sombra-md); }
@@ -71,8 +72,24 @@
 .pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); border-top: 1px solid var(--c-borde); }
 .pie a { color: inherit; }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Botón propio: rectangular, casi sin radio, con el trazo del pulso */
+.boton { border-radius: 2px; gap: var(--e-3); min-height: 52px; letter-spacing: 0.01em; }
+.pulso { width: 32px; height: 14px; flex: none; }
+.pulso path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Acción siempre visible: una pestaña vertical pegada al borde derecho, como el
+   separador de una historia clínica. No tapa contenido en el celular. */
+.pestana {
+  position: fixed; z-index: var(--z-sticky); right: 0; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: var(--e-3);
+  padding: var(--e-4) var(--e-2); min-width: 44px;
+  background: var(--c-acento); color: var(--c-acento-texto); text-decoration: none;
+  border-radius: var(--r-sm) 0 0 var(--r-sm); box-shadow: var(--sombra-md);
+  font-weight: var(--peso-medio); font-size: var(--t-sm);
+  transition: background-color var(--dur-rapida) var(--curva-suave), padding var(--dur-rapida) var(--curva-salida);
+}
+.pestana span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.pestana .pulso { width: 22px; transform: rotate(90deg); }
+.pestana:hover { background: var(--c-acento-hover); padding-right: var(--e-3); }
+.pestana:focus-visible { outline: 2px solid var(--c-texto); outline-offset: 2px; }
+.tel, a[href^="tel:"] { white-space: nowrap; }

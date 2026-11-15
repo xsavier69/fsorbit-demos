@@ -10,7 +10,7 @@
 .kadira { font-size: var(--t-sm); font-weight: var(--peso-medio); letter-spacing: 0.3em; color: var(--c-acento); padding-left: 0.3em; }
 .portal h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.25rem); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: normal; }
 .rubro { color: var(--c-texto-suave); font-size: var(--t-lg); }
-.portal .boton { margin-top: var(--e-4); border-radius: var(--r-full); }
+.portal .boton { margin-top: var(--e-4); }
 
 /* Primera valoración: secuencia real, centrada */
 .primera { padding-block: var(--e-seccion); text-align: center; max-width: 760px; }
@@ -34,7 +34,7 @@
 .visita dt { font-weight: var(--peso-medio); margin-top: var(--e-4); }
 .visita dd { margin: 0; color: var(--c-texto-suave); }
 .visita dd a { display: inline-flex; align-items: center; min-height: 44px; }
-.visita .boton { border-radius: var(--r-full); }
+
 
 .pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; }
 .pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); text-align: center; }
@@ -45,10 +45,23 @@
 .lista-trat li { padding: var(--e-3) var(--e-6); border: 1px solid var(--c-borde); border-radius: var(--r-full) var(--r-full) var(--r-sm) var(--r-sm); background: var(--c-superficie); font-size: var(--t-lg); }
 .credencial { margin-top: var(--e-6); color: var(--c-texto-suave); }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.cta-fija { border-radius: var(--r-full); }
 @media (max-width: 759px) { .portal { min-height: 36rem; padding-top: var(--e-12); } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+
+/* Botón propio: con la forma del arco del portal */
+.boton { border-radius: 0; background: transparent; color: var(--c-acento); border: 1px solid var(--c-acento); font-weight: var(--peso-cuerpo); letter-spacing: 0.04em; }
+.boton:hover { background: var(--c-fondo-alt); }
+.boton--arco { background: var(--c-acento); color: var(--c-acento-texto); border-radius: 999px 999px 0 0; padding: var(--e-8) var(--e-8) var(--e-4); }
+.boton--arco:hover { background: var(--c-acento-hover); }
+
+/* Acción siempre visible: un arquito centrado que asoma desde el borde inferior */
+.arco-fijo {
+  position: fixed; z-index: var(--z-sticky); left: 50%; bottom: 0; transform: translateX(-50%);
+  display: grid; place-items: end center; width: 124px; height: 62px; padding-bottom: var(--e-3);
+  background: var(--c-acento); color: var(--c-acento-texto); text-decoration: none; text-align: center;
+  border-radius: 999px 999px 0 0; font-size: var(--t-xs); line-height: 1.2; letter-spacing: 0.03em;
+  box-shadow: var(--sombra-lg); transition: height var(--dur-rapida) var(--curva-salida);
+}
+.arco-fijo:hover { height: 70px; }
+.arco-fijo:focus-visible { outline: 3px solid var(--c-texto); outline-offset: 3px; }
+body { padding-bottom: 6rem; }
+.tel, a[href^="tel:"] { white-space: nowrap; }

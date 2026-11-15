@@ -2,20 +2,29 @@
    Concepto: una fila de dientes que el visitante alinea con un deslizador.
    Es la única pieza gráfica; lo demás es tipografía y una tabla honesta. */
 
-.tope { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding-block: var(--e-4); }
+/* Barra superior fija: la marca y la acción, siempre a mano (sin teléfono: va en contacto) */
+.tope { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--c-fondo); border-bottom: 1px solid var(--c-borde); }
+.tope-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding-block: var(--e-2); }
 .marca-nombre { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: var(--peso-titulo); font-size: var(--t-xl); letter-spacing: var(--track-titulo); color: var(--c-acento); }
-.tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-texto-suave); font-size: var(--t-sm); }
+.solo-escritorio { display: none; }
+@media (min-width: 600px) { .solo-escritorio { display: inline; } }
 
-/* Hero: titular grande a la izquierda, texto y acción a la derecha */
-.hero { display: grid; gap: var(--e-8); padding-block: var(--e-12) var(--e-8); align-items: end; }
-.hero h1 { font-size: clamp(3rem, 1.2rem + 7.5vw, 7.5rem); line-height: 0.92; letter-spacing: -0.045em; max-width: 9ch; overflow-wrap: normal; }
-.hero-texto { display: grid; gap: var(--e-4); justify-items: start; max-width: 38ch; }
+/* Botón propio: una píldora con dos "brackets" en el alambre */
+.boton { border-radius: var(--r-full); padding-inline: var(--e-5); gap: var(--e-3); }
+.boton--principal::before, .boton--principal::after { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--c-encia); flex: none; }
+.boton--tope { min-height: 44px; font-size: var(--t-sm); }
+
+/* Hero: después de la arcada, titular y texto lado a lado */
+.hero { display: grid; gap: var(--e-6); padding-block: var(--e-10) var(--e-12); align-items: end; border-bottom: 1px solid var(--c-borde); }
+.hero h1 { font-size: clamp(2.75rem, 1.2rem + 6.5vw, 6.5rem); line-height: 0.92; letter-spacing: -0.045em; max-width: 9ch; overflow-wrap: normal; }
+.hero-texto { display: grid; gap: var(--e-5); justify-items: start; max-width: 38ch; }
 .hero-texto p { font-size: var(--t-lg); color: var(--c-texto-suave); }
-.valoracion { font-size: var(--t-sm); color: var(--c-texto-suave); display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 900px) { .hero { grid-template-columns: 1.4fr 1fr; } }
+.valoracion { margin-top: var(--e-3); font-size: var(--t-lg); opacity: .9; }
+.valoracion a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
 
 /* La arcada */
-.arcada { padding-block: var(--e-8) var(--e-12); background: var(--c-fondo-alt); }
+.arcada { padding-block: var(--e-10) var(--e-8); background: var(--c-fondo-alt); }
 .dientes { --k: 1; width: 100%; max-width: 1100px; margin-inline: auto; height: auto; }
 .dientes .encia { fill: var(--c-encia); }
 .dientes rect:not(.encia) {
@@ -66,8 +75,4 @@ tbody th { font-weight: var(--peso-medio); color: var(--c-texto-suave); width: 2
 .pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); border-top: 1px solid var(--c-borde); }
 .pie a { color: inherit; }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+.contacto dd a[href^="tel:"] { white-space: nowrap; }

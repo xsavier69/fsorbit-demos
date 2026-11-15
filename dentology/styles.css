@@ -11,7 +11,6 @@
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-6); margin-top: var(--e-8); }
 .boton--claro { background: var(--c-acento-texto); color: var(--c-acento); border-radius: var(--r-sm); }
 .boton--claro:hover { background: var(--c-fondo-alt); }
-.hero .tel { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-acento-texto); }
 .hero :focus-visible { outline-color: var(--c-acento-texto); }
 
 /* El plano */
@@ -56,9 +55,23 @@
 .pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); }
 .pie a { color: inherit; }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.cta-fija { border: 1px solid var(--c-detalle); }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Botón propio: solo un filete fino y una línea que se alarga, nada de relleno */
+.boton { border-radius: 0; font-family: var(--f-titulo); font-weight: 400; letter-spacing: 0.08em; }
+.boton--linea { background: transparent; color: var(--c-acento-texto); border: 1px solid var(--c-detalle); padding-inline: var(--e-6) var(--e-4); gap: var(--e-4); }
+.boton--linea::after { content: ""; width: 28px; height: 1px; background: currentColor; transition: width var(--dur-rapida) var(--curva-salida); }
+.boton--linea:hover { border-color: var(--c-acento-texto); }
+.boton--linea:hover::after { width: 48px; }
+.boton--principal { border-radius: 0; }
+
+/* Acción siempre visible: texto suelto arriba a la derecha, sin caja, que se
+   invierte sobre lo que tenga debajo (blanco sobre negro, negro sobre blanco) */
+.flotante {
+  position: fixed; z-index: var(--z-sticky); top: var(--e-3); right: var(--e-4);
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--e-2);
+  color: #fff; mix-blend-mode: difference; text-decoration: none;
+  font-family: var(--f-titulo); font-size: var(--t-lg); letter-spacing: 0.06em;
+  border-bottom: 1px solid currentColor;
+}
+.flotante:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.hero { padding-top: calc(var(--e-16) + var(--e-4)); }
+.tel, a[href^="tel:"] { white-space: nowrap; }

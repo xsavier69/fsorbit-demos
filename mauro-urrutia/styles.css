@@ -18,8 +18,6 @@
 .fila p { font-size: var(--t-lg); line-height: 1.6; max-width: 40ch; }
 .fila a:not(.boton) { display: inline-flex; align-items: center; min-height: 44px; }
 .cabecera { display: none; }
-.acciones { gap: var(--e-3); margin-top: var(--e-4); justify-items: start; }
-.acciones .boton--secundario { color: var(--c-segunda-lengua); border-color: var(--c-segunda-lengua); font-style: italic; }
 
 @media (min-width: 760px) {
   .fila { grid-template-columns: 1fr 1fr; column-gap: var(--e-16); }
@@ -42,7 +40,18 @@
 .portada { border-bottom-color: var(--c-oro); }
 .destacado p { font-weight: var(--peso-medio); }
 
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Botón propio: una sola pieza partida en dos idiomas, como el texto paralelo */
+.doble { display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; margin: var(--e-6) auto var(--e-2); border: 1px solid var(--c-acento); border-radius: var(--r-sm); overflow: hidden; }
+.doble a { display: grid; place-items: center; min-height: 56px; padding: var(--e-3); text-decoration: none; font-size: var(--t-lg); transition: background-color var(--dur-rapida) var(--curva-suave); }
+.doble a[lang="es"] { background: var(--c-acento); color: var(--c-acento-texto); }
+.doble a[lang="en"] { background: var(--c-fondo); color: var(--c-segunda-lengua); font-style: italic; border-left: 1px solid var(--c-oro); }
+.doble a[lang="es"]:hover { background: var(--c-acento-hover); }
+.doble a[lang="en"]:hover { background: var(--c-fondo-alt); }
+.doble a:focus-visible { outline: 2px solid var(--c-oro); outline-offset: -4px; }
+
+/* Acción siempre visible: una franja fija arriba, también bilingüe */
+.franja { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; justify-content: center; gap: var(--e-6); padding-inline: var(--e-4); background: var(--c-acento); border-bottom: 2px solid var(--c-oro); }
+.franja a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-acento-texto); font-size: var(--t-sm); text-decoration: none; }
+.franja a[lang="en"] { font-style: italic; color: var(--c-oro); }
+.franja a:hover { text-decoration: underline; }
+.tel, a[href^="tel:"] { white-space: nowrap; }

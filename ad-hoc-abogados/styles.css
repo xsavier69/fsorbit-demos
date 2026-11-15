@@ -43,7 +43,7 @@
 /* Firma */
 .firma { margin-top: var(--e-12); }
 .rubrica { margin-top: var(--e-12); padding-top: var(--e-2); width: min(260px, 100%); border-top: 1px solid var(--c-texto); font-variant: small-caps; letter-spacing: 0.05em; }
-.firma .boton { margin-top: var(--e-8); }
+
 
 /* Anexo */
 .anexo h2 { font-size: var(--t-lg); font-variant: small-caps; letter-spacing: 0.05em; }
@@ -57,7 +57,28 @@
 @media (max-width: 600px) { .texto p { text-align: left; hyphens: manual; } }
 
 /* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Firma con sello: la acción principal es un sello circular junto a la rúbrica */
+.firma { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-8); }
+.sello {
+  flex-direction: column; gap: 0; width: 132px; height: 132px; padding: 0; border-radius: 50%;
+  background: var(--c-acento); color: var(--c-acento-texto);
+  box-shadow: 0 0 0 4px var(--c-superficie), 0 0 0 5px var(--c-acento);
+  font-variant: small-caps; letter-spacing: 0.06em; font-size: var(--t-lg); line-height: 1.1; transform: rotate(-6deg);
+  transition: transform var(--dur-rapida) var(--curva-salida), background-color var(--dur-rapida) var(--curva-suave);
+}
+.sello small { margin-top: var(--e-2); font-size: var(--t-xs); font-variant: normal; letter-spacing: 0.04em; opacity: .8; }
+.sello:hover { background: var(--c-acento-hover); transform: rotate(0deg); }
+.sello:active { transform: rotate(0deg) scale(0.97); }
+
+/* Acción siempre visible: una cinta de marcapáginas que cuelga del borde superior */
+.cinta {
+  position: fixed; z-index: var(--z-sticky); top: 0; right: var(--e-4);
+  display: grid; place-items: center; width: 92px; padding: var(--e-3) var(--e-2) var(--e-6);
+  background: var(--c-acento); color: var(--c-acento-texto); text-decoration: none; text-align: center;
+  font-size: var(--t-sm); line-height: 1.15; font-variant: small-caps; letter-spacing: 0.04em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%);
+  box-shadow: var(--sombra-md); transition: padding var(--dur-rapida) var(--curva-salida);
+}
+.cinta:hover { padding-bottom: var(--e-8); }
+.cinta:focus-visible { outline: 3px solid var(--c-superficie); outline-offset: -6px; }
+.tel, a[href^="tel:"] { white-space: nowrap; }

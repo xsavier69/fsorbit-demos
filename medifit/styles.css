@@ -82,10 +82,18 @@
 .tambien li { padding: var(--e-2) var(--e-4); background: var(--c-fondo-alt); border-radius: var(--r-full); }
 .donde dd a + a { margin-left: var(--e-4); }
 
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-.cta-fija { position: fixed; z-index: var(--z-sticky); left: var(--e-3); right: var(--e-3); bottom: var(--e-3); box-shadow: var(--sombra-lg); }
-body { padding-bottom: var(--e-20); }
-@media (min-width: 900px) { .cta-fija { left: auto; right: var(--e-6); bottom: var(--e-6); } body { padding-bottom: 0; } }
-.cta-fija { background: var(--c-energia); color: var(--c-texto); }
-.cta-fija:hover { background: var(--c-acento-texto); }
-.tel, .tope a[href^="tel:"] { white-space: nowrap; }
+/* Botón propio: en bisel, condensado y en mayúsculas, como la señalética de un gimnasio */
+.boton { border-radius: 0; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); padding-inline: var(--e-8); min-height: 56px; font-family: var(--f-titulo); font-size: var(--t-xl); text-transform: uppercase; letter-spacing: 0.02em; }
+.boton:focus-visible { clip-path: none; }
+.llamar { display: grid; margin-top: var(--e-6); width: fit-content; color: var(--c-acento-texto); text-decoration: none; font-family: var(--f-titulo); font-weight: var(--peso-titulo); font-size: clamp(2rem, 1.2rem + 3vw, 3rem); line-height: 1; white-space: nowrap; }
+.llamar small { font-family: var(--f-cuerpo); font-weight: var(--peso-cuerpo); font-size: var(--t-sm); color: var(--c-sobre-acento-suave); margin-bottom: var(--e-1); }
+.llamar:hover { color: var(--c-energia); }
+
+/* Acción siempre visible: un marcador pegado al borde inferior, de lado a lado */
+.marcador { position: fixed; z-index: var(--z-sticky); left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: var(--e-4); min-height: 56px; padding: 0 var(--e-borde); background: var(--c-energia); color: var(--c-texto); text-decoration: none; border-top: 3px solid var(--c-texto); font-family: var(--f-titulo); font-weight: var(--peso-titulo); font-size: var(--t-xl); text-transform: uppercase; }
+.marcador-num { font-size: var(--t-lg); white-space: nowrap; }
+.marcador:hover { background: var(--c-acento-texto); }
+.marcador:focus-visible { outline: 3px solid var(--c-texto); outline-offset: -6px; }
+body { padding-bottom: 56px; }
+@media (min-width: 900px) { .marcador { left: auto; width: 420px; border-left: 3px solid var(--c-texto); } body { padding-bottom: 0; } }
+.tel, a[href^="tel:"] { white-space: nowrap; }
