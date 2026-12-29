@@ -55,3 +55,8 @@ footer { padding: var(--e-8) var(--e-borde) calc(var(--e-24) + var(--e-4)); font
 /* Logo del negocio */
 .leyenda h1 { display: flex; align-items: center; justify-content: center; gap: var(--e-3); text-align: left; color: var(--c-acento); font-weight: var(--peso-cuerpo); font-size: var(--t-2xl); line-height: 0.95; letter-spacing: -0.01em; } .leyenda h1 svg { flex: none; width: 3.5rem; height: auto; } .leyenda h1 small { display: block; margin-top: var(--e-2); font-size: var(--t-md); line-height: 1.25; letter-spacing: 0; color: var(--c-texto); max-width: 15rem; }
 @media (min-width: 48rem) { .leyenda > * { bottom: var(--e-20); } }
+
+/* Lo que ofrece el consultorio, antes de comparar opciones */
+.integral { background: var(--c-acento); color: var(--c-acento-texto); padding: var(--e-20) var(--e-borde); display: grid; gap: var(--e-5); }
+.integral h2 { font-size: var(--t-cita); line-height: 1.05; max-width: 20ch; } .integral p { font-size: var(--t-xl); line-height: 1.35; max-width: 30rem; }
+@media (min-width: 60rem) { .integral { grid-template-columns: 1.6fr 1fr; align-items: end; } }
