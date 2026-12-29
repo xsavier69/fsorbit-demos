@@ -99,7 +99,7 @@
       ['', '0', '1'].forEach(function (s) { activos[z + s] = on; });
       var l = zonas.filter(function (q) { return q.getAttribute('aria-pressed') === 'true'; }).map(function (q) { return nombre[q.dataset.j]; });
       var lista = l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0], tx = l.length ? 'Hola, me ' + (l.length > 1 ? 'duelen ' : 'duele ') + lista + '. Quisiera agendar una valoración de fisioterapia.' : 'Hola, quisiera agendar una valoración de fisioterapia.';
-      dice.textContent = l.length ? tx : 'Toca donde te duele, o escríbenos directo.'; msg.href = 'https://wa.me/593999095651?text=' + encodeURIComponent(tx); e.pedir();
+      dice.textContent = l.length ? tx : 'Señale la zona de dolor o escríbanos directamente.'; msg.href = 'https://wa.me/593999095651?text=' + encodeURIComponent(tx); e.pedir();
     });
   });
 })();

@@ -1,20 +1,28 @@
-/* Una sola gota acompaña toda la página. El texto respira a su alrededor. */
-body { background: linear-gradient(var(--c-fondo), var(--c-fondo-alt)) fixed; }
-#gota { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
-main, footer { position: relative; }
-.inicio { min-height: 100svh; display: grid; align-content: space-between; padding: var(--e-8) var(--e-borde) var(--e-10); }
-.rotulo { font-size: var(--t-aire); line-height: 0.92; }
-.inicio :is(p, .linea) { font-size: var(--t-lg); text-align: right; }
-.lema { min-height: 110vh; display: grid; place-items: center; padding-inline: var(--e-borde); }
-.lema p { font-size: var(--t-aire); font-weight: var(--peso-titulo); line-height: 1; letter-spacing: var(--track-titulo); max-width: 9ch; text-align: center; }
-.trat { padding: 24vh var(--e-borde); }
-#lista { list-style: none; padding: 0; display: grid; gap: 12vh; }
-#lista li { font-size: var(--t-lista); font-weight: var(--peso-titulo); line-height: 1.02; letter-spacing: var(--track-titulo); max-width: 12ch; opacity: var(--o, 1); transform: translateX(calc((1 - var(--o, 1)) * var(--lado, 1) * 3vw)); }
-#lista li:nth-child(even) { justify-self: end; text-align: right; --lado: -1; }
-.charla { display: grid; justify-items: center; text-align: center; gap: var(--e-10); padding: 16vh var(--e-borde) var(--e-24); }
-.charla h2 { font-size: var(--t-lista); line-height: 1; }
+/* Un perfil dibujado con una sola línea. La gota va a la zona de cada tratamiento. */
+.rostro { height: 720vh; }
+.cuadro { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(var(--c-fondo), var(--c-fondo-alt)); }
+#gota { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#perfil { position: absolute; right: -14%; bottom: 0; height: 56%; width: auto; transform: translateY(calc(var(--sube, 0) * -40vh)); fill: none; stroke: var(--c-acento); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pelo { fill: var(--c-borde); stroke: none; opacity: 0.55; }
+.inicio { position: absolute; z-index: 1; left: var(--e-borde); right: var(--e-borde); top: var(--e-8); opacity: calc(1 - var(--sale, 0)); visibility: var(--ve, visible); }
+.rotulo { font-size: var(--t-aire); line-height: 0.98; max-width: 9ch; }
+.inicio .linea { font-size: var(--t-xl); margin-top: var(--e-4); font-weight: var(--peso-medio); }
+.inicio p { font-size: var(--t-lg); max-width: 19rem; margin-top: var(--e-1); }
+.agendar { display: inline-grid; place-items: center; min-height: 3.25rem; margin-top: var(--e-5); padding: 0 var(--e-6); font-size: var(--t-lg); text-decoration: none; background: var(--c-acento); color: var(--c-acento-texto); border-radius: 2rem; transition: transform var(--dur-rapida) var(--curva-salida); }
+.agendar:active { transform: scale(0.97); }
+#lista { list-style: none; padding: 0; margin: 0; }
+#lista li { position: absolute; left: var(--e-borde); right: var(--e-borde); bottom: var(--e-10); min-height: 11.5rem; opacity: 0; transition: opacity var(--dur-media) var(--curva-suave); }
+#lista li.activo { opacity: 1; }
+#lista h3 { font-size: var(--t-lista); font-weight: var(--peso-titulo); line-height: 1.02; letter-spacing: var(--track-titulo); text-wrap: balance; }
+#lista p { font-size: var(--t-lg); max-width: 26rem; margin-top: var(--e-3); }
+.charla { display: grid; justify-items: center; text-align: center; gap: var(--e-8); padding: var(--e-20) var(--e-borde); background: var(--c-superficie); }
+.charla h2 { font-size: var(--t-lista); line-height: 1.02; max-width: 14ch; text-wrap: balance; }
 .charla p { max-width: 36rem; font-size: var(--t-lg); }
-.charla .miembro { font-size: var(--t-md); color: var(--c-texto-suave); }
+.charla .pendiente { font-size: var(--t-md); }
+.doctora { display: grid; gap: var(--e-10); padding: var(--e-20) var(--e-borde); }
+.retrato { min-height: 24rem; display: grid; place-items: center; text-align: center; padding: var(--e-8); border: 1px dashed var(--c-acento); border-radius: var(--gota); color: var(--c-texto-suave); }
+.doctora h2 { font-size: var(--t-lista); line-height: 1; margin-bottom: var(--e-6); }
+.doctora p { font-size: var(--t-lg); max-width: 34rem; margin-top: var(--e-4); }
 .gota { width: 13rem; height: 15.5rem; padding-top: var(--e-8); display: grid; place-items: center; place-content: center; font-size: var(--t-xl); line-height: 1.15; text-decoration: none; color: var(--c-acento-texto); background: radial-gradient(circle at 34% 30%, var(--c-acento), var(--c-acento-hover)); clip-path: path("M104 0C112 34 208 92 208 150A104 98 0 0 1 0 150C0 92 96 34 104 0Z"); transition: transform var(--dur-media) var(--curva-salida); }
 .gota:active { transform: scale(0.97); }
 .gota:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 3px; }
@@ -28,6 +36,12 @@ main, footer { position: relative; }
 footer { background: var(--c-acento-hover); color: var(--c-acento-texto); padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); text-align: center; }
 footer :focus-visible { outline-color: var(--c-acento-texto); }
 
-@media (max-width: 47.9rem) { .mapa { height: 24rem; } .inicio :is(p, .linea) { max-width: 17rem; margin-left: auto; } .charla { padding-top: 12vh; } }
-
-#lista li { text-wrap: balance; }
+@media (max-width: 47.9rem) { .mapa { height: 24rem; } }
+@media (min-width: 60rem) {
+  #perfil { right: 8%; height: 94%; transform: none; }
+  .inicio { top: 50%; right: auto; max-width: 36rem; translate: 0 -50%; }
+  #lista li { bottom: auto; top: 50%; right: auto; width: 34rem; translate: 0 -50%; }
+  .doctora { grid-template-columns: 24rem 1fr; gap: var(--e-20); align-items: center; padding-inline: 10vw; } .retrato { min-height: 30rem; }
+}
+.sin3d .rostro { height: auto; } .sin3d .cuadro { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(.inicio, #lista li, #perfil) { position: static; opacity: 1; translate: none; transform: none; min-height: 0; visibility: visible; } .sin3d #gota { display: none; } .sin3d #perfil { height: 22rem; } .sin3d #lista { display: grid; gap: var(--e-8); }
+.sin3d #lista { margin-top: var(--e-12); }

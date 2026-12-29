@@ -13,9 +13,13 @@ const demos = [
 ];
 
 await cp(raiz + '_base', dist + '_base', { recursive: true, filter: s => !/(\.md|consulta\.js|escena3d\.js|movimiento\.(js|css))$/.test(s) });
+// Dirección pública. Al activar el dominio propio, basta con cambiar SITIO: aquí se corrigen enlaces y vistas previas.
+const ORIGEN = 'https://xsavier69.github.io/fsorbit-demos';
+const SITIO = process.env.SITIO || ORIGEN;
 const items = [];
 for (const d of demos) {
   await cp(raiz + d, dist + d, { recursive: true, filter: s => !/(\.md|[\\/]base\.css)$/.test(s) });
+  if (SITIO !== ORIGEN) await writeFile(`${dist}${d}/index.html`, (await readFile(`${dist}${d}/index.html`, 'utf8')).replaceAll(ORIGEN, SITIO));
   const t = (await readFile(raiz + d + '/index.html', 'utf8')).match(/<title>([^<]*)<\/title>/)?.[1] ?? d;
   items.push(`<li><a href="${d}/">${t}</a></li>`);
 }

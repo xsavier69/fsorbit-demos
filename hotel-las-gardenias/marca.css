@@ -4,9 +4,10 @@
   --c-fondo: #e6efe6; --c-fondo-alt: #1f4a36; --c-superficie: #ffffff;
   --c-texto: #15301f; --c-texto-suave: #46604f; --c-borde: #a9c2ae;
   --c-sobre-verde: #f4f9f1; --c-sobre-verde-suave: #bdd5c2;
+  --c-pared: #2f6349; --c-madera: #8a5a34; --c-sabana: #fbfaf5; --c-manta: #2c6a4a; --c-piso: #6d4a2e; --c-lampara: #ffe2ae;
   --c-petalo: #fdfcf4; --c-hoja: #3f8a52; --c-centro: #f0e3a6;
   --f-titulo: "Yeseva One", Georgia, serif; --f-cuerpo: "Alegreya Sans", ui-sans-serif, sans-serif;
   --peso-titulo: 400; --peso-medio: 700; --track-titulo: -0.02em;
   --t-md: 1.125rem; --t-lg: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
-  --t-hotel: clamp(2.9rem, 11.4vw, 11.5rem); --t-frase: clamp(1.9rem, 5vw, 4.6rem);
+  --t-hotel: clamp(2.9rem, 6vw, 6.6rem); --t-frase: clamp(2rem, 4vw, 3.8rem);
 }

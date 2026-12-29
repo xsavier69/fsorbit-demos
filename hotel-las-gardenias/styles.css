@@ -1,46 +1,57 @@
-/* Una flor que se abre: cada pétalo es algo incluido. Luego la reserva se escribe como una frase. */
-.jardin { height: 400vh; }
-.cuadro { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 70% 30%, var(--c-acento), var(--c-acento-hover)); color: var(--c-sobre-verde); }
+/* Una habitación abre la página. Después, lo que un huésped busca: fechas, cuarto, servicios, condiciones y cómo llegar. */
+.cuarto { height: 310vh; }
+.cuadro { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--c-acento); color: var(--c-sobre-verde); }
 .cuadro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.rotulo { position: absolute; left: var(--e-borde); bottom: var(--e-16); z-index: 1; font-size: var(--t-hotel); line-height: 0.94; opacity: calc(1 - var(--sale, 0)); translate: calc(var(--sale, 0) * -8vw) 0; }
-.pie-flor { position: absolute; z-index: 1; left: var(--e-borde); bottom: var(--e-6); font-size: var(--t-lg); line-height: var(--lh-compacto); max-width: calc(100% - var(--e-borde) * 2); opacity: calc(1 - var(--sale, 0)); }
-.incluye { position: absolute; left: 0; right: 0; top: var(--e-8); z-index: 1; font-size: var(--t-xl); text-align: center; padding-inline: var(--e-borde); opacity: var(--llega, 0); }
-.petalos { list-style: none; padding: 0; opacity: var(--llega, 0); }
-.petalos li { position: absolute; left: 0; top: 0; z-index: 1; width: 9.5rem; margin: -1.4rem 0 0 -4.75rem; text-align: center; color: var(--c-texto); font-weight: var(--peso-medio); font-size: var(--t-lg); line-height: 1.1; transform: translate(var(--px, 50vw), var(--py, 50vh)); }
-.reserva { padding: clamp(var(--e-20), 16vw, 12rem) var(--e-borde) var(--e-20); max-width: 84rem; margin-inline: auto; }
-.reserva > p:first-of-type { font-family: var(--f-titulo); font-size: var(--t-frase); line-height: 1.32; letter-spacing: var(--track-titulo); text-wrap: pretty; }
-.reserva input, .reserva select { font-family: var(--f-titulo); font-size: 0.86em; line-height: 1.2; color: var(--c-acento); background: var(--c-superficie); border: 0; border-bottom: 3px solid var(--c-hoja); border-radius: var(--r-sm) var(--r-sm) 0 0; padding: 0 var(--e-3); min-height: 44px; max-width: 100%; cursor: pointer; }
-.preguntar { display: inline-block; margin-top: var(--e-12); padding: var(--e-5) var(--e-12); background: var(--c-acento); color: var(--c-acento-texto); font-family: var(--f-titulo); font-size: var(--t-2xl); text-decoration: none; border-radius: 4rem 0.4rem 4rem 0.4rem; transition: background-color var(--dur-rapida) var(--curva-suave), transform var(--dur-rapida) var(--curva-salida), border-radius var(--dur-media) var(--curva-salida); }
+.encabezado { position: absolute; z-index: 1; left: var(--e-borde); right: var(--e-borde); top: var(--e-6); opacity: calc(1 - var(--sale, 0)); }
+.rotulo { font-size: var(--t-hotel); line-height: 0.96; }
+.rotulo svg { display: block; width: clamp(4.4rem, 6vw, 6.5rem); height: auto; margin-bottom: var(--e-2); }
+.pie-flor { font-size: var(--t-lg); line-height: var(--lh-compacto); max-width: 27rem; margin-top: var(--e-4); }
+.directo { position: absolute; z-index: 2; left: var(--e-borde); bottom: var(--e-8); min-height: 3.5rem; display: grid; place-items: center; padding: 0 var(--e-8); background: var(--c-petalo); color: var(--c-acento); font-weight: var(--peso-medio); font-size: var(--t-lg); text-decoration: none; border-radius: var(--r-sm); transition: transform var(--dur-rapida) var(--curva-salida); }
+.directo:active { transform: scale(0.97); }
+.bienvenida { position: absolute; z-index: 1; left: var(--e-borde); right: var(--e-borde); top: var(--e-12); font-family: var(--f-titulo); font-size: var(--t-frase); line-height: 1.08; max-width: 16ch; opacity: var(--llega, 0); }
+.reserva { background: var(--c-superficie); padding: var(--e-12) var(--e-borde); }
+.reserva h2 { font-size: var(--t-2xl); margin-bottom: var(--e-6); }
+.campos { display: grid; gap: var(--e-4); grid-template-columns: 1fr 1fr; align-items: end; }
+.campos label { display: grid; gap: var(--e-1); font-weight: var(--peso-medio); min-width: 0; }
+.campos :is(input, select) { width: 100%; min-width: 0; min-height: 3.25rem; padding: 0 var(--e-3); font: inherit; font-weight: var(--peso-cuerpo); color: var(--c-texto); background: var(--c-superficie); border: 1px solid var(--c-texto-suave); border-radius: var(--r-sm); }
+.campos label:nth-of-type(3), .preguntar { grid-column: 1 / -1; }
+.preguntar { min-height: 3.25rem; display: grid; place-items: center; padding: 0 var(--e-8); background: var(--c-acento); color: var(--c-acento-texto); font-weight: var(--peso-medio); font-size: var(--t-lg); text-decoration: none; border-radius: var(--r-sm); transition: background-color var(--dur-rapida) var(--curva-suave), transform var(--dur-rapida) var(--curva-salida); }
 .preguntar:active { transform: scale(0.97); }
-@media (hover: hover) { .preguntar:hover { background: var(--c-acento-hover); border-radius: 0.4rem 4rem 0.4rem 4rem; } }
-.letra { margin-top: var(--e-6); color: var(--c-texto-suave); max-width: 40rem; }
+@media (hover: hover) { .preguntar:hover { background: var(--c-acento-hover); } }
+.letra { margin-top: var(--e-4); color: var(--c-texto-suave); }
+:is(.fotos, .servicios, .estadia) h2 { font-size: var(--t-frase); line-height: 1.05; }
+.fotos { padding: var(--e-20) var(--e-borde); }
+.fotos p { margin-block: var(--e-4) var(--e-8); color: var(--c-texto-suave); font-size: var(--t-lg); }
+.fotos ul { list-style: none; padding: 0; display: grid; gap: var(--e-4); grid-template-columns: 1fr 1fr; }
+.fotos li { display: grid; place-items: center; text-align: center; min-height: 10rem; padding: var(--e-5); background: var(--c-superficie); border: 1px dashed var(--c-hoja); color: var(--c-texto-suave); line-height: 1.25; }
+.fotos li:first-child { grid-column: 1 / -1; min-height: 16rem; }
+.servicios { background: var(--c-acento); color: var(--c-sobre-verde); padding: var(--e-20) var(--e-borde); display: grid; gap: var(--e-10); }
+.servicios dl { display: grid; gap: var(--e-6) var(--e-8); }
+.servicios dt { font-family: var(--f-titulo); font-size: var(--t-2xl); line-height: 1.15; }
+.servicios dd { margin: 0; color: var(--c-sobre-verde-suave); font-size: var(--t-lg); }
+.estadia { padding: var(--e-20) var(--e-borde) var(--e-12); display: grid; gap: var(--e-8); }
+.estadia dl div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--e-4); padding-block: var(--e-3); border-bottom: 1px solid var(--c-borde); font-size: var(--t-lg); }
+.estadia dt { font-weight: var(--peso-medio); } .estadia dd { margin: 0; }
 .pendiente { border-bottom: 1px dashed currentColor; }
 .calle { display: grid; gap: var(--e-10); padding: var(--e-12) 0 0 var(--e-borde); }
 .texto-calle { display: grid; gap: var(--e-4); max-width: 32rem; padding-right: var(--e-borde); font-size: var(--t-lg); line-height: 1.4; align-content: start; }
 .texto-calle h2 { margin-bottom: var(--e-4); } .texto-calle .nota { font-size: var(--t-sm); color: var(--c-texto-suave); }
 .texto-calle a { display: inline-block; padding-block: var(--e-2); }
-.mapa { width: 100%; height: 34rem; border: 0; border-radius: 16rem 0 0 0; }
+.mapa { width: 100%; height: 34rem; border: 0;  }
 footer { padding: var(--e-8) var(--e-borde); font-size: var(--t-sm); color: var(--c-acento-texto); background: var(--c-acento); }
-@media (min-width: 60rem) { .calle { grid-template-columns: 1fr 1.4fr; align-items: end; } .petalos li { font-size: var(--t-xl); } .pie-flor { top: var(--e-8); bottom: auto; left: var(--e-borde); max-width: 26rem; } }
-@media (max-width: 59.9rem) { .rotulo { bottom: 6.5rem; } .petalos li { width: 5.8rem; margin: -1rem 0 0 -2.9rem; font-size: var(--t-sm); } }
-.sin3d .jardin { height: auto; } .sin3d .cuadro { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(.rotulo, .pie-flor, .incluye, .petalos li) { position: static; opacity: 1; margin: 0; width: auto; transform: none; text-align: left; color: inherit; } .sin3d .petalos { opacity: 1; }
-
-.preguntar { line-height: 1.1; } @media (max-width: 47.9rem) { .preguntar { display: block; text-align: center; padding-inline: var(--e-6); } .mapa { height: 24rem; } }
-
-/* Logo del negocio */
-.rotulo svg { display: block; width: clamp(5.6rem, 9vw, 9rem); height: auto; margin-bottom: var(--e-3); }
-
-/* Reserva directa en la primera pantalla: sale con el nombre cuando la flor se abre */
-.directo { position: absolute; z-index: 2; left: var(--e-borde); top: 7.5rem; min-height: 3.25rem; display: grid; place-items: center; padding: 0 var(--e-8); background: var(--c-petalo); color: var(--c-acento); font-family: var(--f-titulo); font-size: var(--t-lg); text-decoration: none; border-radius: 2rem 0.3rem 2rem 0.3rem; translate: 0 calc(var(--sale, 0) * -14rem); transition: transform var(--dur-rapida) var(--curva-salida); }
-.directo:active { transform: scale(0.97); }
-@media (max-width: 59.9rem) { .directo { top: auto; bottom: var(--e-6); translate: 0 calc(var(--sale, 0) * 14rem); } .pie-flor { bottom: 5.8rem; } .rotulo { bottom: 11.6rem; } }
-.sin3d .directo { position: static; display: inline-grid; margin-block: var(--e-5); }
-
-/* Espacio para las fotos del hotel, con forma de pétalo */
-.fotos { padding: 0 var(--e-borde) var(--e-16); max-width: 84rem; margin-inline: auto; }
-.fotos h2 { font-size: var(--t-2xl); margin-bottom: var(--e-6); }
-.fotos ul { list-style: none; padding: 0; display: grid; gap: var(--e-4); grid-template-columns: 1fr 1fr; }
-.fotos li { display: grid; place-items: end start; min-height: 11rem; padding: var(--e-5); border: 2px dashed var(--c-hoja); color: var(--c-texto-suave); font-size: var(--t-lg); line-height: 1.15; border-radius: 5rem 0.4rem 5rem 0.4rem; padding-left: var(--e-6); }
-.fotos li { place-items: center; text-align: center; padding: var(--e-5); }
-.fotos li:first-child { grid-column: 1 / -1; min-height: 15rem; }
-@media (min-width: 60rem) { .fotos ul { grid-template-columns: 1.6fr 1fr 1fr; } .fotos li:first-child { grid-column: auto; } .fotos li { min-height: 20rem; } }
+footer :focus-visible, .servicios :focus-visible, .cuadro :focus-visible { outline-color: var(--c-acento-texto); }
+@media (max-width: 59.9rem) { .mapa { height: 24rem; } .directo { right: var(--e-borde); } }
+@media (min-width: 60rem) {
+  .encabezado { top: var(--e-10); }
+  .campos { grid-template-columns: 1fr 1fr 1fr auto; } .campos label:nth-of-type(3), .preguntar { grid-column: auto; }
+  .fotos ul { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; } .fotos li:first-child { grid-column: 1; grid-row: 1 / 3; min-height: 32rem; }
+  .servicios, .estadia { grid-template-columns: 1fr 2fr; } .servicios dl { grid-template-columns: 1fr 1fr; gap: var(--e-10); }
+  .calle { grid-template-columns: 1fr 1.4fr; align-items: end; }
+}
+.sin3d .cuarto { height: auto; } .sin3d .cuadro { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(.encabezado, .bienvenida, .directo) { position: static; opacity: 1; } .sin3d .directo { display: inline-grid; margin-block: var(--e-6); }
+.cuadro .encabezado { display: block; }
+.cuadro .bienvenida { top: 0; left: 0; right: 0; max-width: none; padding: var(--e-6) var(--e-borde) var(--e-8); background: var(--c-acento); opacity: 1; translate: 0 calc((var(--llega, 0) - 1) * 102%); }
+.sin3d .cuadro .bienvenida { translate: none; padding-inline: 0; }
+.cuadro .directo { background: var(--c-acento); color: var(--c-acento-texto); }
+.cuadro .bienvenida { text-wrap: balance; }
+.sin3d .cuadro .directo { background: var(--c-petalo); color: var(--c-acento); }
