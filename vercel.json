@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "SITIO=https://fsorbit-propuestas.vercel.app node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}

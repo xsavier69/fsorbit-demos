@@ -3,6 +3,7 @@
 !/.github
 !/.gitignore
 !/package.json
+!/vercel.json
 !/scripts
 !/_base
 !/ad-hoc-abogados
