@@ -7,6 +7,6 @@
   --c-rodillo: #f7f7fb; --c-cuerpo: #1d2060; --c-metal: #c6cad9;
   --f-titulo: "Familjen Grotesk", ui-sans-serif, sans-serif; --f-cuerpo: "Familjen Grotesk", ui-sans-serif, sans-serif; --f-cifras: "Sometype Mono", ui-monospace, monospace;
   --peso-titulo: 700; --peso-medio: 600;
-  --t-pregunta: clamp(1.9rem, 4.6vw, 4rem); --t-tecla: clamp(1.3rem, 5vw, 2rem);
+  --t-pregunta: clamp(2.2rem, 4.6vw, 4rem); --t-tecla: clamp(1.3rem, 5vw, 2rem);
   --r-md: 10px;
 }

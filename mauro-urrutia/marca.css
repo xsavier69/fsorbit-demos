@@ -1,6 +1,6 @@
 /* SunDent: el dorado y el carbón de su marca. El cielo cambia con la hora de atención. */
 :root {
-  --c-acento: #2b2a2c; --c-acento-hover: #141315; --c-acento-texto: #ffffff;
+  --ancho-marca: min(88vw, 52vh); --c-acento: #2b2a2c; --c-acento-hover: #141315; --c-acento-texto: #ffffff;
   --c-fondo: #ffffff; --c-fondo-alt: #d5be8d; --c-superficie: #ffffff;
   --c-texto: #262527; --c-texto-suave: #4a474b; --c-borde: #b79b62;
   --c-oro: #d9b25c; --c-oro-hondo: #a87f2d; --c-luna: #dfe4ee;

@@ -434,7 +434,7 @@
   function mide(g) {
     var c = g.el.getBoundingClientRect(), H = innerHeight, a = g.op.desde === undefined ? 0 : g.op.desde, z = g.op.hasta === undefined ? 1 : g.op.hasta;
     /* desde/hasta: altura de la ventana (0 arriba, 1 abajo) donde empieza y termina */
-    return Math.max(0, Math.min(1, (a * H - c.top) / Math.max(1, c.height + (a - z) * H)));
+    return Math.max(0, Math.min(1, (a * H - c.top) / Math.max(1, c.height + (a - z - (g.cubre ? 1 : 0)) * H)));
   }
   function avanza(ahora) {
     pedidoG = 0; var dt = antesG ? Math.min(ahora - antesG, 60) : 16, sigue = false; antesG = ahora;
@@ -448,7 +448,7 @@
   }
   function pideG() { if (!pedidoG) pedidoG = requestAnimationFrame(avanza); }
   addEventListener('scroll', pideG, { passive: true }); addEventListener('resize', pideG);
-  function guion(el, fn, op) { var g = { el: el, fn: fn, op: op || {}, p: 0 }; g.p = mide(g); guiones.push(g); pideG(); return g; }
+  function guion(el, fn, op) { var g = { el: el, fn: fn, op: op || {}, p: 0, cubre: el.hasAttribute('data-escena') && !document.documentElement.classList.contains('sin3d') }; g.p = mide(g); guiones.push(g); pideG(); return g; }
 
   var U01 = function (x) { return Math.max(0, Math.min(1, x)); };
   window.M3 = {
@@ -459,4 +459,18 @@
     azar: function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; },
     copias: function (n) { return { m: new Float32Array(n * 16), c: new Float32Array(n * 4).fill(1), n: n, pon: function (i, m, c) { this.m.set(m, i * 16); if (c) this.c.set(c, i * 4); } }; }
   };
+
+  /* Botón fijo: siempre a mano en la escena; después se aparta al bajar y vuelve al subir.
+     También se aparta donde la sección ya trae su propia acción (data-propia). */
+  var accion = document.querySelector('[data-accion]');
+  if (accion) {
+    var portada = document.querySelector('[data-escena]') || document.querySelector('main > section'), propias = [].slice.call(document.querySelectorAll('[data-propia]')), yA = scrollY, baja = false;
+    var decide = function () {
+      var y = scrollY, H = innerHeight, d = y - yA; if (Math.abs(d) > 6) { baja = d > 0; yA = y; }
+      var fin = portada.offsetTop + portada.offsetHeight - H * (portada.hasAttribute('data-escena') ? 1.92 : 0.85);
+      var cerca = propias.some(function (s) { var c = s.getBoundingClientRect(); return c.top < H * 0.7 && c.bottom > H * 0.25; });
+      accion.classList.toggle('retirada', y > fin && (cerca || baja));
+    };
+    addEventListener('scroll', decide, { passive: true }); decide();
+  }
 })();

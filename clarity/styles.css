@@ -1,13 +1,13 @@
 /* Todo empieza torcido y se endereza con el scroll: letras, dientes y alambre. */
-.arcada { height: 380vh; }
+.arcada { height: 420vh; }
 .fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .fijo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-h1 { position: relative; z-index: 1; font-size: var(--t-gigante); line-height: 0.86; padding: clamp(var(--e-6), 4vh, var(--e-12)) var(--e-borde) 0; color: var(--c-acento); text-wrap: nowrap; }
+.titular { font-family: var(--f-titulo); font-weight: var(--peso-titulo); letter-spacing: var(--track-titulo); position: relative; z-index: 1; font-size: var(--t-gigante); line-height: 0.86; padding: clamp(var(--e-6), 4vh, var(--e-12)) var(--e-borde) 0; color: var(--c-acento); text-wrap: nowrap; }
 .renglon { display: block; }
-.renglon:nth-child(2) { text-align: right; }
+.renglon + .renglon { text-align: right; }
 .letra { display: inline-block; white-space: pre; transform: translate(calc(var(--x) * var(--k, 0) * 1em), calc(var(--y) * var(--k, 0) * 1em)) rotate(calc(var(--g) * var(--k, 0) * 1deg)); }
-.leyenda p { position: absolute; left: 50%; bottom: calc(var(--e-20) + var(--e-4)); translate: -50% 0; width: min(30rem, 88vw); text-align: center; font-size: var(--t-lg); line-height: var(--lh-compacto); font-weight: var(--peso-medio); color: var(--c-texto); opacity: 0; transition: opacity var(--dur-media) var(--curva-suave); }
-.arcada[data-paso="0"] p:nth-child(1), .arcada[data-paso="1"] p:nth-child(2), .arcada[data-paso="2"] p:nth-child(3) { opacity: 1; }
+.leyenda > * { position: absolute; left: 50%; bottom: calc(var(--e-20) + var(--e-4)); translate: -50% 0; width: min(30rem, 88vw); text-align: center; font-size: var(--t-lg); line-height: var(--lh-compacto); font-weight: var(--peso-medio); color: var(--c-texto); opacity: 0; transition: opacity var(--dur-media) var(--curva-suave); }
+.arcada[data-paso="0"] .leyenda > :nth-child(1), .arcada[data-paso="1"] .leyenda > :nth-child(2), .arcada[data-paso="2"] .leyenda > :nth-child(3) { opacity: 1; }
 .opciones { background: var(--c-rosa); padding: var(--e-seccion) var(--e-borde) var(--e-20); }
 .opciones h2 { font-size: var(--t-gigante); line-height: 0.9; max-width: 8ch; }
 .tipos { list-style: none; padding: 0; margin-top: var(--e-16); display: grid; gap: var(--e-10); }
@@ -45,4 +45,13 @@ footer { padding: var(--e-8) var(--e-borde) calc(var(--e-24) + var(--e-4)); font
   .lugar { grid-template-columns: 1.4fr 1fr; } .datos { align-content: end; } .mapa { height: 100%; min-height: 36rem; }
   .tipos { gap: var(--e-6); } .tipos li { display: grid; grid-template-columns: 1fr 16rem; column-gap: var(--e-10); align-items: center; } .tipos strong { grid-column: 1 / -1; }
 }
-@media (max-width: 47.9rem) { h1 { font-size: clamp(3rem, 17.2vw, 7rem); } .tipos li:nth-child(3) .nota-barra { padding-left: 24%; } .tipos li:nth-child(2) .nota-barra { font-size: var(--t-md); line-height: 1.2; white-space: normal; padding-left: 47%; text-align: right; } }
+@media (max-width: 47.9rem) { .titular { font-size: clamp(3rem, 17.2vw, 7rem); } .tipos li:nth-child(3) .nota-barra { padding-left: 24%; } .tipos li:nth-child(2) .nota-barra { font-size: var(--t-md); line-height: 1.2; white-space: normal; padding-left: 47%; text-align: right; } }
+
+.bracket { --fuera: translateY(200%); }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+/* Logo del negocio */
+.leyenda h1 { display: flex; align-items: center; justify-content: center; gap: var(--e-3); text-align: left; color: var(--c-acento); font-weight: var(--peso-cuerpo); font-size: var(--t-2xl); line-height: 0.95; letter-spacing: -0.01em; } .leyenda h1 svg { flex: none; width: 3.5rem; height: auto; } .leyenda h1 small { display: block; margin-top: var(--e-2); font-size: var(--t-md); line-height: 1.25; letter-spacing: 0; color: var(--c-texto); max-width: 15rem; }
+@media (min-width: 48rem) { .leyenda > * { bottom: var(--e-20); } }

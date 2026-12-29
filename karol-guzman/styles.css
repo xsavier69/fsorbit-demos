@@ -1,12 +1,12 @@
 /* Rojo pleno con un corazón de puntos, tres puertas de entrada y un electro que corre de lado. */
-.latido { height: 260vh; }
+.latido { height: 300vh; }
 .sala { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 58% 42%, var(--c-rojo), var(--c-rojo-hondo)); color: var(--c-acento-texto); }
 .sala canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 h1 { position: absolute; inset: var(--e-6) var(--e-borde) var(--e-8); display: flex; flex-direction: column; justify-content: space-between; font-size: var(--t-doctora); line-height: 0.86; font-weight: 300; pointer-events: none; }
 h1 span:last-child { text-align: right; }
 .oficio, .eco { position: absolute; font-size: var(--t-lg); line-height: var(--lh-compacto); max-width: 18rem; }
-.oficio { left: var(--e-borde); bottom: var(--e-10); opacity: calc(1 - var(--q, 0)); }
-.eco { right: var(--e-borde); top: var(--e-10); opacity: var(--q, 0); }
+.oficio { left: var(--e-borde); bottom: var(--e-10); opacity: calc(1 - var(--q, 0) * 2); }
+.eco { right: var(--e-borde); top: var(--e-10); opacity: calc(var(--q, 0) * 2 - 1); }
 .pedir { background: var(--c-fondo-alt); padding: var(--e-20) 0 var(--e-12); }
 .pedir h2 { font-size: var(--t-xl); padding-inline: var(--e-borde); margin-bottom: var(--e-5); }
 .pedir > a { display: grid; gap: var(--e-1) var(--e-10); padding: var(--e-6) var(--e-borde); text-decoration: none; border-top: 1px solid var(--c-borde); transition: background-color var(--dur-media) var(--curva-suave), color var(--dur-media) var(--curva-suave); }
@@ -14,7 +14,7 @@ h1 span:last-child { text-align: right; }
 .pedir > a:active { background: var(--c-acento-hover); color: var(--c-acento-texto); } .pedir > a:active b { color: inherit; }
 @media (hover: hover) { .pedir > a:hover { background: var(--c-acento); color: var(--c-acento-texto); } .pedir > a:hover b { color: inherit; } }
 .google { border-top: 1px solid var(--c-borde); padding: var(--e-8) var(--e-borde) 0; }
-.trazado { height: 420vh; }
+.trazado { height: 340vh; }
 .papel { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; background-color: var(--c-fondo); }
 .papel h2 { font-size: var(--t-fila); max-width: 22ch; padding: var(--e-10) var(--e-borde) 0; position: relative; z-index: 1; line-height: 1; }
 .rollo { position: absolute; inset: 0 auto 0 0; width: var(--largo); transform: translate3d(calc(var(--x, 0) * -1px), 0, 0); will-change: transform; background: linear-gradient(var(--c-cuadro-mayor) 1px, transparent 1px) 0 0 / 100% calc(var(--cuadro) * 5), linear-gradient(90deg, var(--c-cuadro-mayor) 1px, transparent 1px) 0 0 / calc(var(--cuadro) * 5) 100%, linear-gradient(var(--c-cuadro) 1px, transparent 1px) 0 0 / 100% var(--cuadro), linear-gradient(90deg, var(--c-cuadro) 1px, transparent 1px) 0 0 / var(--cuadro) 100%; }
@@ -34,7 +34,12 @@ h1 span:last-child { text-align: right; }
 footer { background: var(--c-rojo-hondo); color: var(--c-acento-texto); padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); }
 footer :focus-visible { outline-color: var(--c-acento-texto); }
 @media (min-width: 60rem) { .pedir > a { grid-template-columns: 1.3fr 1fr; align-items: center; } .donde { grid-template-columns: 1fr 1fr; } .mapa { height: 100%; min-height: 34rem; } }
-@media (max-width: 47.9rem) { .oficio { bottom: calc(var(--t-doctora) + var(--e-12)); } .eco { top: calc(var(--t-doctora) + var(--e-10)); left: var(--e-borde); right: auto; } .rollo li { top: 61%; } }
+@media (max-width: 47.9rem) { .oficio { bottom: calc(var(--t-doctora) + var(--e-12)); } .eco { top: auto; bottom: calc(var(--t-doctora) + var(--e-12)); left: var(--e-borde); right: var(--e-borde); max-width: none; } .rollo li { top: 64%; width: 76vw; text-align: center; font-size: var(--t-3xl); } }
 
 /* Área táctil de 44px */
 :where(main a[href^="tel:"], main a[href*="wa.me"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+@media (min-width: 60rem) { .donde { align-content: stretch; } }

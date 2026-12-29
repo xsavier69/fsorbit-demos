@@ -27,3 +27,7 @@ h1 { font-size: var(--t-aire); line-height: 0.92; }
 .mapa { width: calc(100% + var(--e-borde) * 2); margin-inline: calc(var(--e-borde) * -1); height: 68vh; border: 0; max-width: none; border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
 footer { background: var(--c-acento-hover); color: var(--c-acento-texto); padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); text-align: center; }
 footer :focus-visible { outline-color: var(--c-acento-texto); }
+
+@media (max-width: 47.9rem) { .mapa { height: 24rem; } .inicio p { max-width: 17rem; margin-left: auto; } .charla { padding-top: 12vh; } }
+
+#lista li { text-wrap: balance; }

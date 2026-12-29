@@ -59,7 +59,7 @@
     dibujar: function (r, t, dt) {
       var x = Math.min(P.length - 1, p), o = pose(x), movil = r.ancho < 768, W = r.ancho, H = r.lienzo ? r.lienzo.clientHeight : innerHeight, fin = tramo(x, 6.2, 7);
       var a = arma(o, t), raiz = a[1], yaw = M3.mezcla(M3.mezcla(0.55, 1.12, tramo(x, 0, 0.8)), 0.42, fin) + 0.1 * Math.sin(t * 0.4), d = 5.5, my = 0.98;
-      if (movil) d = M3.mezcla(6.6, 7.6, tramo(x, 0.2, 1));
+      if (movil) d = M3.mezcla(6.6, 8.2, tramo(x, 0.2, 1));
       r.camara([Math.sin(yaw) * d, 1.25, Math.cos(yaw) * d], [0, movil ? M3.mezcla(0.85, 0.62, tramo(x, 0.2, 1)) : my, 0], 0.46);
       r.luz({ sol: [0.45, 0.9, 0.55], solC: [1, 0.97, 0.92], tira: [-0.8, 0.3, 0.3], tiraC: [0.45, 0.6, 0.55], cielo: [0.62, 0.74, 0.7], suelo: [0.32, 0.55, 0.48], radio: 1.7, centro: [0, 0.85, 0], tam: 0.5 });
       a[0].forEach(function (q) {

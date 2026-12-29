@@ -1,5 +1,5 @@
 /* Un ocular enorme que se sale por la derecha. El texto se lee al costado. */
-.viaje { height: 620vh; }
+.viaje { height: 500vh; }
 .puesto { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .ocular { position: absolute; --lado: min(66vw, 124vh); width: var(--lado); height: var(--lado); right: calc(var(--lado) * -0.09); top: 50%; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, var(--c-ocular-luz), var(--c-ocular) 72%); }
 .ocular canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; clip-path: circle(calc(var(--iris, 1) * 50%)); }
@@ -7,8 +7,8 @@
 .aro, .aro-avance { fill: none; stroke: var(--c-borde); stroke-width: 0.5; }
 .aro-avance { stroke: var(--c-azul); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
 .relato { position: absolute; left: var(--e-borde); top: 0; bottom: 0; width: min(31vw, 27rem); display: grid; align-items: center; }
-.relato > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity var(--dur-media) var(--curva-suave), visibility var(--dur-media); }
-.relato > .activo { opacity: 1; visibility: visible; }
+.relato > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform 0s var(--dur-rapida); }
+.relato > .activo { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida), transform var(--dur-lenta) var(--curva-salida) var(--dur-rapida), visibility 0s var(--dur-rapida); }
 .relato h1 { font-size: var(--t-pregunta); line-height: 1.02; } .relato h2 { font-size: var(--t-paso); line-height: 1.05; }
 .relato p { margin-top: var(--e-5); font-size: var(--t-lg); line-height: 1.5; color: var(--c-texto-suave); }
 .consultar { background: var(--c-acento); color: var(--c-acento-texto); padding: var(--e-24) var(--e-borde); }
@@ -41,3 +41,16 @@ footer { padding: var(--e-6) var(--e-borde) var(--e-24); font-size: var(--t-xs);
 
 /* Área táctil de 44px */
 :where(a[href^="tel:"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.lente { --fuera: translateY(150%); }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+@media (max-width: 59.9rem) { .ocular { --lado: min(108vw, 68vh); top: 25%; } .relato p { font-size: var(--t-lg); } }
+
+/* Logo del negocio */
+.firma { position: absolute; left: var(--e-borde); top: var(--e-8); display: flex; align-items: center; gap: var(--e-3); font: var(--peso-medio) var(--t-lg)/1.15 var(--f-titulo); color: var(--c-acento); } .firma svg { width: 3.6rem; height: 3.6rem; } .firma small { display: block; margin-top: var(--e-1); font-weight: var(--peso-cuerpo); font-size: var(--t-md); color: var(--c-texto-suave); }
+@media (max-width: 59.9rem) { .firma { left: auto; right: var(--e-borde); top: auto; bottom: 2.1rem; } }
+.sin3d .firma { position: static; padding: var(--e-8) var(--e-borde) 0; }
+@media (max-width: 47.9rem) { .firma { bottom: 1.6rem; } .firma svg { width: 3.4rem; height: 3.4rem; } .firma small { max-width: 7rem; line-height: 1.2; } }

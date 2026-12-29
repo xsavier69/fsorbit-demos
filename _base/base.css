@@ -92,7 +92,7 @@
   --e-24:  6rem;
 
   --e-seccion: clamp(3rem, 7vw, 6rem);   /* padding vertical de sección */
-  --e-borde:   clamp(1rem, 5vw, 2rem);   /* margen lateral en móvil */
+  --e-borde:   clamp(1.5rem, 4vw, 3.5rem);   /* margen lateral en móvil */
 
   /* Medidas */
   --ancho-max:   1140px;
@@ -351,6 +351,20 @@ ul, ol { padding-inline-start: var(--e-5); }
    8. IMPRESIÓN
    Algunos dueños imprimen la propuesta para mostrarla a su socio.
    -------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------- flujo
+   data-escena: sección con un 3D fijo que avanza con el scroll. Lo que
+   sigue se desliza por encima, así no queda una pantalla vacía al soltarla. */
+[data-escena] + * { margin-top: -100svh; min-height: 100svh; align-content: center; }
+html.sin3d [data-escena] + * { margin-top: 0; min-height: 0; }
+[data-escena] ~ * { position: relative; z-index: 1; }
+:where([data-escena] ~ *) { background-color: var(--c-fondo); }
+/* data-accion: el botón fijo se aparta mientras se lee y vuelve al subir */
+a[data-accion] {
+  transition: transform var(--dur-media) var(--curva-salida), scale var(--dur-rapida) var(--curva-salida),
+              opacity var(--dur-media) var(--curva-suave), visibility var(--dur-media);
+}
+a[data-accion].retirada { opacity: 0; visibility: hidden; transform: var(--fuera, translateY(110%)); }
 
 @media print {
   .no-imprimir { display: none !important; }

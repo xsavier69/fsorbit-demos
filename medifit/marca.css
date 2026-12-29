@@ -1,11 +1,11 @@
 /* MEDIFIT: verde salvia y menta de su marca. El naranja aparece solo donde duele. */
 :root {
-  --c-acento: #2f6b5c; --c-acento-hover: #235246; --c-acento-texto: #ffffff;
+  --c-verde: #3f8a77; --c-hoja: #4d5a56; --c-acento: #2f6b5c; --c-acento-hover: #235246; --c-acento-texto: #ffffff;
   --c-fondo: #b0ecdb; --c-fondo-alt: #8fdcc6; --c-superficie: #ffffff;
   --c-texto: #0f3a30; --c-texto-suave: #1f5447; --c-borde: #5fb8a0;
   --c-cuerpo: #f4f7f5; --c-junta: #2f6b5c; --c-dolor: #ff6a3d; --c-dolor-hondo: #b23206;
   --f-titulo: "Big Shoulders Display", Impact, sans-serif; --f-cuerpo: "Big Shoulders Text", ui-sans-serif, sans-serif;
-  --peso-cuerpo: 500; --peso-titulo: 800; --peso-medio: 700; --track-titulo: -0.01em; --lh-titulo: 0.86;
+  --peso-cuerpo: 500; --peso-titulo: 800; --peso-medio: 700; --track-titulo: -0.01em; --lh-titulo: 0.98;
   --t-md: 1.25rem; --t-sm: 1.0625rem; --t-xs: 0.9375rem;
-  --t-grito: clamp(6.2rem, 24.5vw, 27rem); --t-meta: clamp(2.6rem, 6.4vw, 6.4rem); --t-grado: clamp(2rem, 4.4vw, 4.4rem);
+  --t-grito: min(clamp(5rem, 24.5vw, 27rem), 38vh); --t-meta: clamp(2.6rem, 6.4vw, 6.4rem); --t-grado: clamp(2rem, 4.4vw, 4.4rem);
 }

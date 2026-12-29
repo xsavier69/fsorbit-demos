@@ -1,13 +1,13 @@
 /* La página entera está partida en dos idiomas; el sol sube y baja por la costura. */
-.dia { height: 560vh; }
+.dia { height: 490vh; }
 .cielo { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(90deg, var(--cielo, var(--c-alba)) 50%, color-mix(in srgb, var(--cielo, var(--c-alba)) 91%, var(--c-texto)) 50%); }
 .cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-h1 { position: absolute; left: 0; right: 0; bottom: 5.2rem; display: grid; grid-template-columns: 1fr 1fr; font-size: var(--t-marca); line-height: 0.8; opacity: calc(1 - var(--q, 0)); }
-h1 span:first-child { text-align: right; }
+h1 { position: absolute; left: 0; right: 0; bottom: 5.2rem; display: grid; justify-items: center; opacity: calc(1 - var(--q, 0)); }
+h1 svg { width: var(--ancho-marca); height: auto; }
 .hora { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center; font: var(--peso-titulo) var(--t-hora)/1 var(--f-titulo); letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; opacity: var(--q, 0); translate: 0 calc(var(--sy, 0) * 1px - 50%); color: var(--c-texto); }
 .tramos { position: absolute; inset: 0 0 4.5rem; }
-.tramos > div { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; opacity: 0; visibility: hidden; transition: opacity var(--dur-media) var(--curva-suave), visibility var(--dur-media); }
-.tramos > .activo { opacity: 1; visibility: visible; }
+.tramos > div { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform 0s var(--dur-rapida); }
+.tramos > .activo { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida), transform var(--dur-lenta) var(--curva-salida) var(--dur-rapida), visibility 0s var(--dur-rapida); }
 .tramos p { font: var(--peso-titulo) var(--t-frase)/1.08 var(--f-titulo); letter-spacing: -0.02em; padding-inline: var(--e-borde); max-width: calc(50vw - min(23vw, 38vh)); }
 .tramos p + p { justify-self: end; text-align: right; }
 .tramos > div:first-child { align-items: start; padding-top: var(--e-10); }
@@ -39,7 +39,7 @@ footer { padding: var(--e-6) var(--e-borde) 6rem; font-size: var(--t-sm); backgr
   .tramos > div, .tramos > div:first-child { grid-template: 1fr 1fr / 1fr; padding-top: 0; }
   .tramos p { max-width: 17ch; align-self: start; padding-top: var(--e-8); }
   .tramos p + p { align-self: end; padding: 0 var(--e-borde) var(--e-6); }
-  .tramos > div:first-child p + p { padding-bottom: calc(var(--t-marca) + var(--e-8)); }
+  .tramos > div:first-child p + p { padding-bottom: calc(var(--ancho-marca) * 0.34 + var(--e-4)); }
   h1 { bottom: 5rem; }
   .equipo li { font-size: var(--t-lg); line-height: 1.7; } .quien { font-size: var(--t-md); }
 }
@@ -47,3 +47,14 @@ footer { padding: var(--e-6) var(--e-borde) 6rem; font-size: var(--t-sm); backgr
 
 /* Área táctil de 44px */
 :where(a[href^="tel:"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+@media (max-width: 47.9rem) {
+  .llegar { grid-template-columns: 1fr; background: none; } .llegar > div { padding-block: var(--e-12); font-size: var(--t-lg); } .llegar > div:nth-child(2) { background: var(--c-fondo-alt); }
+  .llegar [lang="es"]:first-child { justify-items: start; text-align: left; background: var(--c-fondo); } .quien { font-size: var(--t-lg); } .equipo li { padding-block: var(--e-1); line-height: 1.3; }
+}
+
+@media (max-width: 47.9rem) { .tramos p { max-width: 22ch; text-wrap: balance; } .equipo li { font-size: var(--t-md); } }
+@media (max-width: 47.9rem) { :root { --ancho-marca: 88vw; } }

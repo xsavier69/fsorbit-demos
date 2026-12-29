@@ -54,14 +54,14 @@
   M3.guion(sec, function (x) { p = x; sec.style.setProperty('--q', tramo(x, 0.3, 0.5).toFixed(3)); e.pedir(); });
 
   /* Electro: el papel corre de lado y la línea se dibuja bajo la aguja */
-  var tr = document.getElementById('trazado'), rollo = document.getElementById('rollo'), linea = document.getElementById('linea'), li = rollo.querySelectorAll('li'), W, H, paso, largoTrazo;
+  var tr = document.getElementById('trazado'), rollo = document.getElementById('rollo'), linea = document.getElementById('linea'), li = rollo.querySelectorAll('li'), W, H, paso, largoTrazo, ejes = [];
   function trazar() {
-    W = innerWidth; H = innerHeight; paso = Math.max(W * 0.78, 460); if (W < 700) paso = W * 0.98;
-    var ini = W * 0.5, tot = ini + paso * 5 + W * 0.25, y = H * (W < 700 ? 0.5 : 0.58), a = Math.min(H * 0.17, 200), d = 'M0 ' + y;
+    W = innerWidth; H = innerHeight; paso = Math.max(W * 0.78, 460); if (W < 700) paso = W;
+    var ini = W * 0.5, tot = ini + paso * 4 + W * (W < 700 ? 0.5 : 0.45), y = H * (W < 700 ? 0.5 : 0.58), a = Math.min(H * (W < 700 ? 0.2 : 0.17), 200), d = 'M0 ' + y;
     for (var i = 0; i < 5; i++) {
       var x = ini + i * paso, s = Math.min(1, paso / 620), q = function (dx, dy) { return 'L' + (x + dx * s).toFixed(1) + ' ' + (y - dy * a).toFixed(1); };
       d += q(-170, 0) + 'Q' + (x - 145 * s) + ' ' + (y - a * 0.28) + ' ' + (x - 118 * s) + ' ' + y + q(-62, 0) + q(-48, -0.12) + q(-22, 1) + q(6, -0.42) + q(24, 0) + q(80, 0) + 'Q' + (x + 128 * s) + ' ' + (y - a * 0.46) + ' ' + (x + 178 * s) + ' ' + y;
-      li[i].style.left = (x - 60 * s) + 'px';
+      ejes[i] = x; li[i].style.left = (W < 700 ? x - W * 0.38 : x - 60 * s) + 'px';
     }
     d += 'L' + tot + ' ' + y; linea.setAttribute('d', d); rollo.style.setProperty('--largo', tot + 'px');
     largoTrazo = linea.getTotalLength(); linea.style.strokeDasharray = largoTrazo; return tot;
@@ -70,6 +70,8 @@
   function corre(x) {
     var m = x * (tot - W), punta = m + W * M3.mezcla(0.62, 1, x), lo = 0, hi = largoTrazo;
     rollo.style.setProperty('--x', m.toFixed(1)); tr.style.setProperty('--fin', tramo(x, 0.82, 0.95).toFixed(3));
+    /* En el celular se lee un factor a la vez, justo bajo su latido */
+    li.forEach(function (o, k) { o.style.opacity = W < 700 ? (1 - tramo(Math.abs(ejes[k] - m - W / 2) / W, 0.3, 0.46)).toFixed(2) : 1; o.style.transform = W < 700 ? 'translateX(' + (0.85 * (m + W / 2 - ejes[k])).toFixed(1) + 'px)' : 'none'; });
     for (var i = 0; i < 14; i++) { var c = (lo + hi) / 2; if (linea.getPointAtLength(c).x < punta) lo = c; else hi = c; }
     linea.style.strokeDashoffset = largoTrazo - lo;
   }

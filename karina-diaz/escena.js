@@ -39,5 +39,7 @@
   M3.guion(document.querySelector('main'), function (x) { p = x; e.pedir(); });
   addEventListener('pointermove', function (ev) { mx = ev.clientX / innerWidth * 2 - 1; my = 1 - ev.clientY / innerHeight * 2; }, { passive: true });
   /* Los nombres se aclaran al llegar al centro */
-  document.querySelectorAll('#lista li').forEach(function (li) { M3.guion(li, function (x) { li.style.setProperty('--o', (0.55 + 0.45 * M3.tramo(x, 0.05, 0.6)).toFixed(3)); }, { desde: 1, hasta: 0.5 }); });
+  document.querySelectorAll('#lista li').forEach(function (li) { M3.guion(li, function (x) { li.style.setProperty('--o', (0.72 + 0.28 * M3.tramo(x, 0.05, 0.6)).toFixed(3)); }, { desde: 1, hasta: 0.5 }); });
+  /* La gota de fondo se disuelve cuando llega la gota que se toca */
+  M3.guion(document.querySelector('a.gota'), function (x) { document.getElementById('gota').style.opacity = (1 - x).toFixed(3); }, { desde: 1.05, hasta: 0.75 });
 })();

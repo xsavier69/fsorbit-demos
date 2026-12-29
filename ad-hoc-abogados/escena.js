@@ -40,8 +40,8 @@
       if (!tex) return r.camara([0, 0, 5], [0, 0, 0]);
       var movil = r.ancho < 960, abre = tramo(p, 0.04, 0.2);
       /* La cámara baja de tres cuartos a casi de lectura */
-      var ojo = movil ? [1.22, -2.4 + abre * 1.5, 9.4 - abre * 0.5] : [0.2 + abre * 0.1, -4.4 + abre * 2.9, 5.6 + abre * 1.3];
-      var mira = movil ? [1.22, -0.15 + abre * 0.1, 0] : [-0.15 - abre * 0.75, -0.05, 0.1];
+      var ojo = movil ? [1.12, -2.4 + abre * 1.5, 10.2 - abre * 0.6] : [0.2 + abre * 0.1, -4.4 + abre * 2.9, 5.6 + abre * 1.3];
+      var mira = movil ? [1.12, -0.15 + abre * 0.1, 0] : [-0.15 - abre * 0.75, -0.05, 0.1];
       r.camara(ojo, mira, movil ? 0.55 : 0.62, { arriba: [0, 1, 0.2] });
       r.luz({ sol: [-0.55, 0.65, 0.95], solC: [0.92, 0.9, 0.86], tira: [0.9, 0.3, 0.4], tiraC: [0.18, 0.2, 0.26], cielo: [0.42, 0.45, 0.52], suelo: [0.3, 0.32, 0.38], radio: 4.4, centro: [0, 0, 0], tam: 0.8 });
       var giro = M.x(M.rz(movil ? -0.04 + 0.04 * abre : -0.24 + 0.2 * abre));
