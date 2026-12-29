@@ -55,3 +55,5 @@ footer { padding: var(--e-6) var(--e-borde) var(--e-24); font-size: var(--t-xs);
 .sin3d .firma { position: static; padding: var(--e-8) var(--e-borde) 0; }
 @media (max-width: 47.9rem) { .firma { bottom: 1.6rem; } .firma svg { width: 3.4rem; height: 3.4rem; } .firma small { max-width: 7rem; line-height: 1.2; } }
 .firma { letter-spacing: 0; }
+/* Evita 1px de desborde a la derecha */
+.doctor .solo-lectores { justify-self: start; margin: 0; }

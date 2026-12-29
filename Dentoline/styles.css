@@ -1,0 +1,38 @@
+/* Una torre de alineadores de vidrio que se baja con el scroll, unida por hilos negros. */
+.torre { height: 500vh; }
+.luz { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(115deg, var(--c-claro), var(--c-fondo) 45%, var(--c-humo)); }
+.luz canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cabeza { position: absolute; left: var(--e-borde); top: var(--e-6); }
+.nombre { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-2xl); letter-spacing: -0.04em; line-height: 1; } .nombre svg { width: 2.6rem; height: 2.8rem; fill: none; stroke: currentColor; stroke-width: 17; } .nombre .grueso { stroke-width: 56; }
+h1 { font-size: var(--t-h1); max-width: 10ch; margin: var(--e-5) 0 0 -0.05em; opacity: calc(1 - var(--q, 0)); }
+.etapas > div { position: absolute; right: var(--e-borde); top: 50%; translate: 0 -50%; width: min(29vw, 25rem); opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform 0s var(--dur-rapida); }
+.etapas > .activo { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida), transform var(--dur-lenta) var(--curva-salida) var(--dur-rapida), visibility 0s var(--dur-rapida); }
+.etapas h2 { font-size: var(--t-paso); } .etapas p { font-size: var(--t-lg); line-height: 1.5; margin-top: var(--e-4); }
+.etapas .ini { top: auto; bottom: 5.5rem; translate: none; }
+.pendiente { border-bottom: 1px dashed currentColor; }
+.trat { background: var(--c-fondo-alt); padding: var(--e-24) var(--e-borde); }
+.trat h2 { font-size: var(--t-xl); letter-spacing: -0.02em; } .trat ul { list-style: none; padding: 0; margin-top: var(--e-6); }
+.trat li { display: grid; gap: 0 var(--e-10); padding-block: var(--e-5); border-top: 1px solid var(--c-oro); } .trat li:last-child { border-bottom: 1px solid var(--c-oro); }
+.trat li a { font-size: var(--t-paso); letter-spacing: -0.04em; line-height: 1.1; padding-block: var(--e-2); color: inherit; text-decoration: none; justify-self: start; background: linear-gradient(var(--c-oro), var(--c-oro)) 0 92% / 0 2px no-repeat; transition: background-size var(--dur-lenta, 280ms) var(--curva-salida); } .trat li a:active { color: var(--c-oro-hondo); }
+@media (hover: hover) { .trat li a:hover { background-size: 100% 2px; } }
+.trat li p { font-size: var(--t-lg); align-self: center; color: var(--c-texto-suave); }
+.dos { background: var(--c-acento); color: var(--c-acento-texto); padding: var(--e-24) var(--e-borde); display: grid; gap: var(--e-10); }
+.dos h2 { font-size: var(--t-h1); max-width: 9ch; } .dos div { display: grid; gap: var(--e-4); font-size: var(--t-xl); line-height: 1.4; max-width: 34rem; justify-self: end; align-self: end; } .dos a { color: var(--c-oro); }
+.dos :focus-visible { outline-color: var(--c-oro); }
+.sitio { display: grid; background: var(--c-fondo-alt); } .sitio > div { padding: var(--e-16) var(--e-borde); display: grid; gap: var(--e-5); align-content: center; font-size: var(--t-lg); line-height: 1.5; } .sitio h2 { font-size: var(--t-paso); max-width: 13ch; } .enl { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-8); font-size: var(--t-xl); } .enl a { color: inherit; padding-block: var(--e-2); }
+.mapa { width: 100%; height: 24rem; border: 0; }
+footer { padding: var(--e-6) var(--e-borde) 6rem; font-size: var(--t-sm); background: var(--c-fondo-alt); color: var(--c-texto-suave); }
+/* La acción es una línea: crece con la lectura, de lado a lado */
+.linea { position: fixed; z-index: var(--z-sticky); inset: auto 0 0; display: flex; align-items: center; min-height: 3.6rem; padding: 0 var(--e-borde); background: var(--c-superficie); color: var(--c-texto); font-size: var(--t-xl); letter-spacing: -0.02em; text-decoration: none; }
+.linea::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c-oro); transform-origin: 0 0; transform: scaleX(var(--av, 0.12)); }
+.linea::after { content: ""; flex: 1; height: 1px; margin-left: var(--e-5); background: var(--c-oro); }
+.linea span { transition: transform var(--dur-rapida) var(--curva-salida); } .linea:active span { transform: translateX(0.4rem); } .linea:focus-visible { outline-offset: -4px; }
+@media (min-width: 60rem) { .trat li { grid-template-columns: 1.5fr 1fr; } .dos { grid-template-columns: 1fr 1fr; } .sitio { grid-template-columns: 1.3fr 1fr; } .mapa { height: 100%; min-height: 32rem; } }
+@media (max-width: 47.9rem) { .etapas > div, .etapas .ini { width: auto; left: var(--e-borde); top: auto; bottom: 5.2rem; translate: none; } .etapas p { font-size: var(--t-md); margin-top: var(--e-2); line-height: 1.4; } .luz::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, var(--c-fondo) 55%); } .etapas { position: relative; z-index: 1; height: 100%; } }
+.sin3d .torre { height: auto; } .sin3d .luz { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(.cabeza, h1, .etapas > div) { position: static; opacity: 1; visibility: visible; width: auto; translate: none; margin-bottom: var(--e-6); }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+/* La torre se pierde arriba para que la marca siempre se lea */
+.luz canvas { -webkit-mask-image: linear-gradient(transparent 7%, black 24%); mask-image: linear-gradient(transparent 7%, black 24%); }

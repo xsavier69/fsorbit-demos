@@ -1,0 +1,51 @@
+/* Los dos arcos forman un óvalo y el texto vive dentro. Acostado en escritorio, de pie en el celular. */
+.boca { height: 500vh; }
+.mesa { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 50% 45%, var(--c-acento), var(--c-fondo-alt)); }
+.mesa canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.centro { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.centro > div { grid-area: 1 / 1; width: min(44vw, 34rem); opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform 0s var(--dur-rapida); }
+.centro > .activo { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida), transform var(--dur-lenta) var(--curva-salida) var(--dur-rapida), visibility 0s var(--dur-rapida); }
+.centro .rotulo, .centro h2 { font-size: var(--t-trat); font-style: italic; line-height: 1; }
+.centro :is(p, .linea) { margin-top: var(--e-4); font-size: var(--t-lg); line-height: 1.35; color: var(--c-texto-suave); text-wrap: balance; }
+.cita { background: var(--c-superficie); color: var(--c-tinta); padding: var(--e-20) var(--e-borde) var(--e-16); }
+.cita h2 { font-size: var(--t-trat); font-style: italic; }
+#ficha { display: grid; gap: var(--e-8); margin-top: var(--e-8); }
+fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; } legend { margin-bottom: var(--e-3); font-size: var(--t-lg); }
+/* Casillas pegadas, como las de una ficha dental */
+fieldset label { position: relative; margin: 0 -2px -2px 0; }
+fieldset input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+fieldset span { display: grid; place-items: center; min-height: 3.6rem; padding: 0 var(--e-5); border: 2px solid var(--c-acento); font-weight: var(--peso-medio); font-size: var(--t-lg); transition: background-color var(--dur-rapida) var(--curva-suave); }
+fieldset input:checked + span { background: var(--c-acento); color: var(--c-acento-texto); }
+fieldset input:focus-visible + span { outline: 3px solid var(--c-tinta); outline-offset: 3px; z-index: 1; position: relative; }
+.grande { display: block; margin-top: var(--e-12); text-decoration: none; color: var(--c-acento); transition: transform var(--dur-rapida) var(--curva-salida); }
+.grande span { display: block; font-size: var(--t-xl); font-weight: var(--peso-medio); color: var(--c-tinta); line-height: 1.3; }
+.grande b { display: block; font-size: var(--t-num); font-style: italic; letter-spacing: -0.055em; line-height: 0.95; white-space: nowrap; font-variant-numeric: lining-nums; margin-left: -0.04em; }
+.grande:active { transform: scale(0.985); }
+@media (hover: hover) { .grande:hover { color: var(--c-acento-hover); } }
+.fijo { font-size: var(--t-xl); margin-top: var(--e-3); }
+.cita a { color: var(--c-acento); }
+.donde { display: grid; }
+.donde > div { padding: var(--e-16) var(--e-borde); display: grid; gap: var(--e-5); align-content: center; }
+.donde h2 { font-size: var(--t-3xl); line-height: 1.1; max-width: 18ch; } .donde p { font-size: var(--t-lg); max-width: 30rem; }
+.donde a, footer a { color: inherit; } .lema { font-style: italic; font-weight: var(--peso-titulo); }
+.mapa { width: 100%; height: 24rem; border: 0; }
+footer { padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); background: var(--c-fondo-alt); color: var(--c-texto-suave); }
+.donde :focus-visible, footer :focus-visible { outline-color: var(--c-lila); }
+@media (min-width: 60rem) { .donde { grid-template-columns: 1fr 1fr; } .mapa { height: 100%; min-height: 32rem; } }
+@media (max-width: 47.9rem) { .centro > div { width: 52vw; } .centro :is(p, .linea) { font-size: var(--t-md); } .centro .rotulo, .centro h2 { font-size: clamp(1.3rem, 6.3vw, 2.1rem); } fieldset span { min-height: 3rem; padding: 0 var(--e-4); font-size: var(--t-md); } }
+.sin3d .boca { height: auto; } .sin3d .mesa { position: static; height: auto; padding: var(--e-10) 0; } .sin3d .centro { position: static; gap: var(--e-8); } .sin3d .centro > div { grid-area: auto; opacity: 1; visibility: visible; width: auto; padding: 0 var(--e-borde); }
+
+/* Área táctil de 44px */
+:where(main a[href*="maps"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+/* Una casilla de la ficha asoma ya en la portada */
+.pide { position: absolute; right: var(--e-borde); bottom: var(--e-8); display: grid; place-items: center; min-height: 3.4rem; padding: 0 var(--e-6); border: 2px solid currentColor; color: var(--c-texto); font-size: var(--t-lg); font-weight: var(--peso-medio); text-decoration: none; transition: transform var(--dur-rapida) var(--curva-salida); } .pide:active { transform: scale(0.97); }
+@media (max-width: 47.9rem) { .pide { left: 50%; right: auto; translate: -50% 0; bottom: var(--e-5); white-space: nowrap; } .centro .rotulo, .centro h2 { font-size: clamp(1.4rem, 6.8vw, 2.2rem); } }
+.sin3d .pide { position: static; }
+
+@media (max-width: 47.9rem) { .centro > div { width: 54vw; } .centro :is(p, .linea) { font-size: 1.0625rem; line-height: 1.3; } }
+
+.sin3d .pide { translate: none; margin-top: var(--e-6); justify-self: start; }

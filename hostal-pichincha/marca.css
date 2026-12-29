@@ -1,0 +1,11 @@
+/* Hostal Pichincha: su rojo oscuro, letras encendidas y una sola toma, de la calle al patio. */
+:root {
+  --c-acento: #a3161c; --c-acento-hover: #82090f; --c-acento-texto: #ffffff;
+  --c-fondo: #7c1116; --c-fondo-alt: #5e0a0e; --c-superficie: #f7efe6;
+  --c-texto: #ffffff; --c-texto-suave: #ffdcd2; --c-borde: #c26a63;
+  --c-noche: #101a35; --c-noche-baja: #2a3560; --c-alba: #7fa9cf; --c-alba-baja: #ffd3a1;
+  --c-neon: #ff3b2f; --c-tinta: #33090b; --c-cal: #e9dfd2; --c-zocalo: #8c1c20; --c-madera: #6d3a1e; --c-hoja: #3f7a3a; --c-tibio: #ffc777; --c-baldosa: #a2664e;
+  --f-titulo: "Antonio", Impact, sans-serif; --f-cuerpo: "Asap", ui-sans-serif, sans-serif;
+  --peso-cuerpo: 400; --peso-titulo: 600; --peso-medio: 600; --track-titulo: -0.01em;
+  --t-sub: clamp(1.7rem, 4vw, 3.6rem); --t-reg: clamp(1.4rem, 3vw, 2.4rem);
+}

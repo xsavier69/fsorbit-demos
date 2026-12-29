@@ -1,0 +1,42 @@
+/* Un planeta que gira al bajar. Todo lo que se lee lo dice el diente, en su globo de diálogo. */
+.paseo { height: 470vh; }
+.cielo { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(var(--c-fondo), var(--c-fondo-alt)); }
+.cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: absolute; left: var(--e-borde); top: var(--e-2); font-size: var(--t-nombre); line-height: 0.74; padding-top: 0.12em; color: var(--c-superficie); }
+.globo { position: absolute; left: 0; top: 0; width: min(27rem, 100vw - 2 * var(--e-borde)); padding: var(--e-5) var(--e-6); background: var(--c-superficie); border: 3px solid var(--c-borde); border-radius: var(--r-globo); will-change: transform; }
+.globo::after { content: ""; position: absolute; left: var(--pico, 2.4rem); top: calc(100% - 1px); width: 1.7rem; height: 1.6rem; background: var(--c-borde); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.globo::before { content: ""; position: absolute; z-index: 1; left: calc(var(--pico, 2.4rem) + 3px); top: calc(100% - 2px); width: 1.25rem; height: 1.15rem; background: var(--c-superficie); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.frases { display: grid; } .frases p { grid-area: 1 / 1; font-size: var(--t-globo); line-height: 1.25; font-weight: var(--peso-medio); visibility: hidden; opacity: 0; transition: none; align-self: center; }
+.frases .activo { visibility: visible; opacity: 1; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida); }
+.globo a { display: inline-grid; place-items: center; margin-top: var(--e-3); min-height: 2.9rem; padding: 0 var(--e-5); border-radius: 999px; background: var(--c-acento); color: var(--c-acento-texto); font-weight: var(--peso-medio); font-size: var(--t-lg); text-decoration: none; transition: transform var(--dur-rapida) var(--curva-salida); }
+.globo a:active { transform: scale(0.96); }
+.que { background: var(--c-acento); color: var(--c-acento-texto); padding: var(--e-20) var(--e-borde); }
+.que h2 { font-size: var(--t-que); } .que > p { font-size: var(--t-xl); margin-top: var(--e-3); }
+.que ul { list-style: none; padding: 0; margin-top: var(--e-10); display: grid; gap: var(--e-8); }
+.que li:nth-child(even) { justify-self: end; }
+.que li a { position: relative; display: block; padding: var(--e-5) var(--e-8); background: var(--c-superficie); color: var(--c-texto); border-radius: 2.2rem; font-size: var(--t-que); font-weight: var(--peso-titulo); line-height: 1.02; letter-spacing: -0.03em; text-decoration: none; transition: transform var(--dur-rapida) var(--curva-salida), background-color var(--dur-rapida) var(--curva-suave); }
+.que li a::after { content: ""; position: absolute; left: 3rem; top: calc(100% - 1px); width: 2rem; height: 1.5rem; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.que li:nth-child(even) a::after { left: auto; right: 3rem; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.que li a:active { transform: scale(0.98); } @media (hover: hover) { .que li a:hover { background: var(--c-amarillo); } }
+.que .pend { font-size: var(--t-md); margin-top: var(--e-12); } .pendiente { border-bottom: 1px dashed currentColor; }
+.que :focus-visible { outline-color: var(--c-amarillo); }
+.esquina { display: grid; background: var(--c-superficie); } .esquina > div { padding: var(--e-16) var(--e-borde); display: grid; gap: var(--e-4); align-content: center; font-size: var(--t-xl); line-height: 1.3; }
+.esquina h2 { font-size: var(--t-que); max-width: 13ch; } .tels { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-8); } .tels a { font-size: var(--t-3xl); font-weight: var(--peso-titulo); letter-spacing: -0.03em; }
+.mapa { width: 100%; height: 24rem; border: 0; }
+footer { background: var(--c-fondo-alt); padding: var(--e-6) var(--e-borde); font-size: var(--t-sm); }
+@media (min-width: 60rem) { .esquina { grid-template-columns: 1fr 1fr; } .mapa { height: 100%; min-height: 34rem; } }
+@media (max-width: 47.9rem) { .globo { padding: var(--e-4) var(--e-5); } .que li a { padding: var(--e-4) var(--e-5); font-size: var(--t-2xl); border-radius: 1.6rem; } }
+.sin3d .paseo { height: auto; } .sin3d .cielo { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(h1, .globo) { position: static; transform: none; } .sin3d .frases p { grid-area: auto; opacity: 1; visibility: visible; margin-bottom: var(--e-4); }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+@media (max-width: 47.9rem) { h1 { font-size: 11.6vw; white-space: nowrap; top: var(--e-4); } h1 br { display: none; } .globo { padding: var(--e-5) var(--e-5); } .que { border-radius: 50% 50% 0 0 / 2.4rem 2.4rem 0 0; } }
+
+.paseo h1 { z-index: 1; pointer-events: none; }
+
+/* Logo del negocio */
+h1 { display: flex; align-items: center; gap: 0.14em; } h1 svg { flex: none; width: 1.3em; height: 1.3em; margin-top: -0.14em; }
+@media (max-width: 47.9rem) { h1 { gap: 0.18em; padding-top: 0; } h1 svg { width: 1.35em; height: 1.35em; } }
+h1 small { display: block; margin-top: var(--e-3); font: var(--peso-medio) var(--t-lg)/1.2 var(--f-cuerpo); letter-spacing: 0; color: var(--c-texto); }
+@media (max-width: 47.9rem) { h1 small { margin-top: var(--e-2); font-size: var(--t-sm); } }

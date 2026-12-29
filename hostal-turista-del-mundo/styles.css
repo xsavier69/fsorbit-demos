@@ -1,0 +1,53 @@
+/* Naranja a sangre, una casa abierta que se visita piso por piso y una postal para reservar. */
+.visita { height: 500vh; }
+.vista { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.vista canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: absolute; left: var(--e-borde); top: var(--e-6); font: 400 var(--t-rotulo)/0.92 var(--f-rotulo); letter-spacing: -0.03em; color: var(--c-acento); rotate: -4deg; transform-origin: 0 50%; opacity: calc(1 - var(--q, 0)); transform: translate3d(calc(var(--q, 0) * -30vw), 0, 0); }
+.dice > * { position: absolute; left: var(--e-borde); bottom: 14vh; width: min(34vw, 26rem); opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform 0s var(--dur-rapida); }
+.dice > .activo { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida), transform var(--dur-lenta) var(--curva-salida) var(--dur-rapida), visibility 0s var(--dur-rapida); }
+.dice h2 { font-size: var(--t-sitio); line-height: 1; } .dice p { font-size: var(--t-xl); line-height: 1.3; } .dice h2 + p { margin-top: var(--e-4); }
+.dice > div { background: var(--c-fondo); box-shadow: 0 0 0 var(--e-4) var(--c-fondo); border-radius: var(--e-2); }
+.dice .entra { bottom: var(--e-10); }
+.pendiente { border-bottom: 1px dashed currentColor; }
+.escribir { background: var(--c-acento); color: var(--c-acento-texto); padding: var(--e-20) var(--e-borde); }
+.escribir > h2 { font-size: var(--t-sitio); max-width: 14ch; line-height: 1; }
+.postal { margin: var(--e-10) auto 0; max-width: 62rem; background: var(--c-superficie); color: var(--c-texto); display: grid; padding: var(--e-8); rotate: -1.5deg; box-shadow: 0 1.5rem 3rem -1.5rem var(--c-texto); }
+.letra { display: grid; gap: var(--e-3); font-size: var(--t-xl); align-content: center; }
+.letra label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--e-3); }
+.letra :is(input, select) { flex: 1 1 9rem; min-width: 0; min-height: 3rem; border: 0; border-bottom: 2px solid var(--c-borde); border-radius: 0; background: transparent; font: 400 var(--t-xl)/1.2 var(--f-cuerpo); color: var(--c-acento); padding: 0; }
+.direccion { display: grid; gap: var(--e-6); align-content: end; padding-top: var(--e-8); }
+.direccion p { font-size: var(--t-lg); line-height: 2.1; background: linear-gradient(transparent calc(100% - 1px), var(--c-borde) 0) 0 0 / 100% 2.1em; }
+.direccion a { display: grid; place-items: center; min-height: 3.6rem; background: var(--c-fondo); color: var(--c-texto); font-weight: var(--peso-titulo); font-size: var(--t-xl); text-decoration: none; border-radius: var(--r-sm, 4px); transition: transform var(--dur-rapida) var(--curva-salida); }
+.direccion a:active { transform: scale(0.97); }
+.antes { margin-top: var(--e-12); display: grid; gap: var(--e-3) var(--e-10); font-size: var(--t-xl); line-height: 1.3; }
+.lugar { display: grid; } .lugar > div { padding: var(--e-16) var(--e-borde); display: grid; gap: var(--e-4); align-content: center; font-size: var(--t-xl); }
+.lugar h2 { font-size: var(--t-sitio); line-height: 1; max-width: 12ch; } .lugar a, footer a { color: inherit; } .tels { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-8); } .tels a { font-weight: var(--peso-titulo); font-size: var(--t-2xl); }
+.mapa { width: 100%; height: 24rem; border: 0; }
+footer { padding: var(--e-6) var(--e-borde); font-size: var(--t-sm); background: var(--c-fondo-alt); }
+/* Estampilla dentada en la esquina, como en una postal */
+.estampilla { position: fixed; z-index: var(--z-sticky); top: var(--e-5); right: var(--e-5); width: 7.5rem; height: 9rem; display: grid; place-items: end center; padding: 1.1rem; text-align: center; font-weight: var(--peso-titulo); font-size: var(--t-lg); line-height: 1.1; color: var(--c-acento-texto); text-decoration: none; rotate: 5deg; background: radial-gradient(circle at 50% 36%, var(--c-amarillo) 1.35rem, transparent 1.4rem), linear-gradient(170deg, transparent 58%, var(--c-hoja) 58.5%) content-box, linear-gradient(var(--c-rio), var(--c-rio)) content-box, var(--c-superficie); padding: 0.7rem; mask: radial-gradient(circle, transparent 0.2rem, black 0.24rem) calc(0.375rem * -1) calc(0.375rem * -1) / 0.75rem 0.75rem; transition: scale var(--dur-rapida) var(--curva-salida); mask: conic-gradient(black 0 0) content-box, radial-gradient(circle at 50% 50%, transparent 0.19rem, black 0.22rem) -0.375rem -0.375rem / 0.75rem 0.75rem; text-shadow: 0 0 0.4rem var(--c-acento-hover); }
+.estampilla:active { scale: 0.96; } .estampilla:focus-visible { outline-offset: -10px; }
+.escribir :focus-visible { outline-color: var(--c-amarillo); } .postal :focus-visible { outline-color: var(--c-acento); }
+@media (min-width: 48rem) { .postal { grid-template-columns: 1.15fr 1fr; padding: var(--e-10); } .direccion { padding: 0 0 0 var(--e-8); margin-left: var(--e-8); border-left: 2px solid var(--c-borde); } .antes { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 60rem) { .lugar { grid-template-columns: 1fr 1.3fr; } .mapa { height: 100%; min-height: 32rem; } }
+@media (max-width: 47.9rem) {
+  .dice > * { width: auto; right: var(--e-borde); bottom: auto; top: 5.2rem; } .dice > div { padding-right: 7rem; top: var(--e-5); min-height: 0; } .dice > div p { font-size: var(--t-lg); margin-top: var(--e-2); }
+  .dice .entra { top: auto; bottom: var(--e-6); font-size: var(--t-lg); } h1 { top: 9rem; } .estampilla { width: 6.6rem; height: 7.9rem; font-size: var(--t-md); }
+  .postal { padding: var(--e-5); margin-inline: calc(var(--e-2) * -1); }
+}
+.sin3d .visita { height: auto; } .sin3d .vista { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(h1, .dice > *) { position: static; opacity: 1; visibility: visible; margin-bottom: var(--e-6); }
+
+/* Área táctil de 44px */
+:where(main a[href*="maps"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.estampilla { --fuera: translate(130%, -40%); }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+@media (max-width: 47.9rem) { .dice > div { left: 0; right: 0; top: 0; padding: var(--e-5) 8.6rem var(--e-8) var(--e-borde); border-radius: 0; box-shadow: none; background: linear-gradient(var(--c-fondo) 78%, transparent); min-height: 10.5rem; } }
+
+@media (max-width: 47.9rem) { h1 { top: 6rem; font-size: calc(var(--t-rotulo) * 0.86); } .postal { margin-inline: 0; } }
+
+.sin3d .vista { padding-top: 10.5rem; }
+h1 small { display: block; margin-top: var(--e-3); font: var(--peso-medio) var(--t-lg)/1.2 var(--f-cuerpo); letter-spacing: 0; color: var(--c-texto); }

@@ -1,0 +1,12 @@
+/* Mundo Dent: su globo azul y su diente con cara. El diente camina y habla. */
+:root {
+  --c-acento: #1757b8; --c-acento-hover: #114391; --c-acento-texto: #ffffff;
+  --c-fondo: #8fd0ff; --c-fondo-alt: #d8efff; --c-superficie: #ffffff;
+  --c-texto: #14246b; --c-texto-suave: #2f417f; --c-borde: #14246b;
+  --c-planeta: #1d63cc; --c-malla: #7db8ff; --c-diente: #ffffff; --c-trazo: #14246b;
+  --c-rojo: #ff5a4e; --c-amarillo: #ffd23f; --c-menta: #4fd1a5; --c-teja: #e0693f; --c-cal: #fff6e6; --c-metal: #c9d5e6; --c-calle: #0f3f8a;
+  --f-titulo: "Baloo 2", ui-rounded, sans-serif; --f-cuerpo: "Baloo 2", ui-rounded, sans-serif;
+  --peso-cuerpo: 500; --peso-titulo: 800; --peso-medio: 700; --track-titulo: -0.03em; --lh-titulo: 0.95;
+  --t-md: 1.125rem; --t-nombre: clamp(3.6rem, 9vw, 9.4rem); --t-globo: clamp(1.15rem, 2vw, 1.75rem); --t-que: clamp(2rem, 5vw, 4.4rem);
+  --r-globo: 1.8rem;
+}

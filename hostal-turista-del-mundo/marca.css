@@ -1,0 +1,11 @@
+/* Turista del Mundo: el verde y el naranja de su rótulo pintado. Casa de muñecas y tarjeta postal. */
+:root {
+  --c-acento: #1d6b39; --c-acento-hover: #15532c; --c-acento-texto: #ffffff;
+  --c-fondo: #ffb43f; --c-fondo-alt: #ffa21a; --c-superficie: #ffffff;
+  --c-texto: #11331c; --c-texto-suave: #1f4a2c; --c-borde: #1d6b39;
+  --c-rio: #2f9fb8; --c-pared-a: #ffe08a; --c-pared-b: #8fd3a5; --c-pared-c: #ff9d73; --c-pared-d: #9fd6ea;
+  --c-losa: #1d6b39; --c-madera: #b9763f; --c-madera-clara: #e0ab6d; --c-blanco: #fffaf0; --c-rojo: #e2452c; --c-azul: #2b6fc2; --c-gris: #8b949b; --c-oscuro: #26302b; --c-amarillo: #ffcf33; --c-hoja: #2f8a45; --c-teja: #cf5a34; --c-cesped: #86bf4f;
+  --f-titulo: "Signika", ui-sans-serif, sans-serif; --f-cuerpo: "Signika", ui-sans-serif, sans-serif; --f-rotulo: "Kaushan Script", cursive;
+  --peso-cuerpo: 400; --peso-titulo: 700; --peso-medio: 600; --track-titulo: -0.02em;
+  --t-md: 1.125rem; --t-rotulo: clamp(4rem, 13vw, 12.5rem); --t-sitio: clamp(2.2rem, 5vw, 4.6rem);
+}

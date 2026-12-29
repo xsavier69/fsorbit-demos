@@ -54,3 +54,11 @@ footer { padding: var(--e-8) var(--e-borde) var(--e-10); color: var(--c-noche-su
 /* Logo del negocio */
 .plato .rotulo svg { display: block; width: min(90vw, 76rem); height: auto; }
 .frase-1 { z-index: 1; }
+
+/* Reserva en la primera pantalla: se va cuando empieza la explicación */
+.pedir { position: absolute; z-index: 2; left: 50%; bottom: var(--e-6); translate: -50% 0; min-height: 3.25rem; display: grid; place-items: center; padding: 0 var(--e-8); background: var(--c-noche-texto); color: var(--c-noche); font-size: var(--t-lg); white-space: nowrap; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform var(--dur-rapida) var(--curva-salida); }
+.estudio[data-paso="0"] .pedir, .sin3d .pedir { opacity: 1; visibility: visible; }
+.pedir:active { transform: scale(0.97); } .pedir:focus-visible { outline-color: var(--c-lavanda); }
+@media (hover: hover) { .pedir:hover { background: var(--c-fondo-alt); } }
+.frase-1 { bottom: 6.5rem; }
+.sin3d .pedir { position: static; translate: none; }

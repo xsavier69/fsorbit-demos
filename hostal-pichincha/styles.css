@@ -1,0 +1,37 @@
+/* Una película de una sola toma, con sus subtítulos. Después, el libro de registro. */
+.toma { height: 510vh; }
+.cuadro { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(color-mix(in srgb, var(--c-alba) calc(var(--dia, 0) * 100%), var(--c-noche)), color-mix(in srgb, var(--c-alba-baja) calc(var(--dia, 0) * 100%), var(--c-noche-baja))); }
+.cuadro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sub { position: absolute; inset: auto 0 0; display: grid; justify-items: center; align-items: end; padding: var(--e-20) var(--e-borde) var(--e-8); background: linear-gradient(transparent, color-mix(in srgb, var(--c-tinta) 88%, transparent) 62%); pointer-events: none; }
+.sub > * { grid-area: 1 / 1; font: var(--peso-titulo) var(--t-sub)/1.12 var(--f-titulo); text-align: center; max-width: 24ch; color: var(--c-texto); opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--dur-rapida) var(--curva-suave), visibility var(--dur-rapida), transform 0s var(--dur-rapida); }
+.sub > .activo { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-media) var(--curva-salida) var(--dur-rapida), transform var(--dur-lenta) var(--curva-salida) var(--dur-rapida), visibility 0s var(--dur-rapida); }
+.registro { background: var(--c-superficie); color: var(--c-tinta); padding: var(--e-24) var(--e-borde) var(--e-20); }
+.registro h2 { font-size: var(--t-sub); max-width: 18ch; }
+#libro { margin-top: var(--e-10); border-top: 2px solid var(--c-acento); }
+#libro label { display: grid; grid-template-columns: minmax(7rem, 0.32fr) 1fr; align-items: center; border-bottom: 1px solid var(--c-borde); }
+#libro span { font-weight: var(--peso-medio); }
+#libro input, #libro select { width: 100%; min-height: 4.2rem; border: 0; border-left: 1px solid var(--c-borde); border-radius: 0; background: transparent; padding: 0 var(--e-5); font: var(--peso-titulo) var(--t-reg)/1 var(--f-titulo); color: var(--c-acento); }
+.firma { display: inline-grid; place-items: center; margin-top: var(--e-8); min-height: 4.2rem; padding: 0 var(--e-10); background: var(--c-acento); color: var(--c-acento-texto); font: var(--peso-titulo) var(--t-reg)/1 var(--f-titulo); text-decoration: none; transition: transform var(--dur-rapida) var(--curva-salida), background-color var(--dur-rapida) var(--curva-suave); }
+.firma:active { transform: scale(0.97); } @media (hover: hover) { .firma:hover { background: var(--c-acento-hover); } }
+.nota { margin-top: var(--e-4); max-width: 40rem; } .pendiente { border-bottom: 1px dashed currentColor; }
+.calle { display: grid; } .calle > div { padding: var(--e-12) var(--e-borde) var(--e-16); display: grid; gap: var(--e-3); align-content: center; font-size: var(--t-xl); }
+.calle h2 { font-size: var(--t-sub); } .calle a, footer a { color: inherit; } .calle a { display: inline-block; padding-block: var(--e-2); }
+.mapa { width: 100%; height: 24rem; border: 0; }
+footer { background: var(--c-fondo-alt); color: var(--c-texto-suave); padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); }
+/* Llavero de recepción que cuelga del borde */
+.llavero { position: fixed; z-index: var(--z-sticky); top: 1.6rem; right: 12vw; width: 6.2rem; height: 7.6rem; padding-top: 1.6rem; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 50% 1.15rem, transparent 0.4rem, var(--c-acento-texto) 0.44rem 0.62rem, var(--c-acento) 0.66rem); color: var(--c-acento-texto); font: var(--peso-titulo) var(--t-xl)/1.1 var(--f-titulo); text-decoration: none; border-radius: 3.1rem 3.1rem 0.7rem 0.7rem; transform-origin: 50% -1.6rem; }
+.llavero::before { content: ""; position: absolute; left: calc(50% - 1px); top: -1.6rem; height: 2.4rem; width: 2px; background: var(--c-acento-texto); }
+.llavero:active { scale: 0.97; }
+.toma :focus-visible, .calle :focus-visible, footer :focus-visible, .llavero:focus-visible { outline-color: var(--c-texto); }
+.registro :focus-visible { outline-color: var(--c-tinta); }
+@media (prefers-reduced-motion: no-preference) { .llavero { animation: pendulo 3.6s var(--curva-suave) infinite alternate; } @keyframes pendulo { from { rotate: -3.5deg; } to { rotate: 3.5deg; } } }
+@media (min-width: 60rem) { #libro { display: grid; grid-template-columns: 1fr 1fr; } #libro label:nth-child(even) { border-left: 1px solid var(--c-borde); padding-left: var(--e-5); } .calle { grid-template-columns: 1.4fr 1fr; } .mapa { height: 30rem; } }
+@media (max-width: 47.9rem) { .llavero { right: var(--e-5); width: 5.2rem; height: 6.6rem; font-size: var(--t-lg); } .firma { width: 100%; } }
+.sin3d .toma { height: auto; } .sin3d .cuadro { position: static; height: auto; background: var(--c-fondo); } .sin3d .sub { position: static; gap: var(--e-6); } .sin3d .sub > * { grid-area: auto; opacity: 1; visibility: visible; }
+
+.llavero { --fuera: translateY(-130%); }
+
+/* En el celular primero se lee la dirección y después el mapa */
+@media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
+
+.sin3d .sub { padding-top: 9rem; }

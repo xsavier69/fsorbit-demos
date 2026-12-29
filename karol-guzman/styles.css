@@ -43,3 +43,9 @@ footer :focus-visible { outline-color: var(--c-acento-texto); }
 @media (max-width: 59.9rem) { .mapa { order: 2; height: 19rem; } }
 
 @media (min-width: 60rem) { .donde { align-content: stretch; } }
+
+/* La agenda, en la primera pantalla */
+.agenda { position: absolute; z-index: 2; right: var(--e-borde); top: var(--e-8); min-height: 3.25rem; display: grid; place-items: center; padding: 0 var(--e-6); background: var(--c-superficie); color: var(--c-rojo-hondo); font-weight: var(--peso-medio); font-size: var(--t-lg); text-decoration: none; border-radius: 99rem; translate: 0 calc(var(--q, 0) * -9rem); transition: transform var(--dur-rapida) var(--curva-salida); }
+.agenda:active { transform: scale(0.97); } .agenda:focus-visible { outline-color: var(--c-superficie); }
+@media (max-width: 47.9rem) { .agenda { right: auto; left: var(--e-borde); top: calc(var(--e-6) + var(--t-doctora) + var(--e-3)); min-height: 2.9rem; font-size: var(--t-md); translate: 0 calc(var(--q, 0) * -14rem); } }
+.sin3d .agenda { translate: none; }

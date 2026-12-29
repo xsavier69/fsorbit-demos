@@ -8,13 +8,14 @@ await mkdir(dist, { recursive: true });
 
 // Lista explícita: el repo es público y esta carpeta también guarda demos de prospectos.
 const demos = [
-  'ad-hoc-abogados', 'atyco', 'clarity', 'dentology', 'hotel-las-gardenias', 'karina-diaz', 'karol-guzman', 'lenin-garate', 'mauro-urrutia', 'medifit',
+  'ad-hoc-abogados', 'atyco', 'clarity', 'dentology', 'hotel-las-gardenias', 'karina-diaz', 'karol-guzman', 'lenin-garate', 'medifit',
+  'Dentoline', 'cb-dental', 'hostal-pichincha', 'hostal-turista-del-mundo', 'mundo-dent',
 ];
 
 await cp(raiz + '_base', dist + '_base', { recursive: true, filter: s => !/(\.md|consulta\.js|escena3d\.js|movimiento\.(js|css))$/.test(s) });
 const items = [];
 for (const d of demos) {
-  await cp(raiz + d, dist + d, { recursive: true, filter: s => !/BRIEF\.md$/.test(s) });
+  await cp(raiz + d, dist + d, { recursive: true, filter: s => !/(\.md|[\\/]base\.css)$/.test(s) });
   const t = (await readFile(raiz + d + '/index.html', 'utf8')).match(/<title>([^<]*)<\/title>/)?.[1] ?? d;
   items.push(`<li><a href="${d}/">${t}</a></li>`);
 }

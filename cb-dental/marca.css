@@ -1,0 +1,11 @@
+/* CB. Dental: el violeta de su isotipo a página completa. El odontograma es la interfaz. */
+:root {
+  --c-acento: #4a3a9c; --c-acento-hover: #392c80; --c-acento-texto: #ffffff;
+  --c-fondo: #4a3a9c; --c-fondo-alt: #3a2c82; --c-superficie: #ffffff;
+  --c-texto: #ffffff; --c-texto-suave: #dcd6fb; --c-borde: #8c7fd6;
+  --c-tinta: #221952; --c-lila: #cfc6ff;
+  --c-diente: #f3eee2; --c-diente-claro: #ffffff; --c-diente-opaco: #e2cd9c; --c-encia: #c9708c; --c-metal: #dfe5ee; --c-caries: #2a1a16; --c-pulpa: #ff5d73;
+  --f-titulo: "Exo 2", ui-sans-serif, sans-serif; --f-cuerpo: "Exo 2", ui-sans-serif, sans-serif;
+  --peso-cuerpo: 400; --peso-titulo: 700; --peso-medio: 600; --track-titulo: -0.03em;
+  --t-trat: clamp(2.1rem, 4.6vw, 4.6rem); --t-num: clamp(2.6rem, 11.6vw, 11.5rem);
+}

@@ -29,3 +29,18 @@ footer { padding: var(--e-8) var(--e-borde); font-size: var(--t-sm); color: var(
 
 /* Logo del negocio */
 .rotulo svg { display: block; width: clamp(5.6rem, 9vw, 9rem); height: auto; margin-bottom: var(--e-3); }
+
+/* Reserva directa en la primera pantalla: sale con el nombre cuando la flor se abre */
+.directo { position: absolute; z-index: 2; left: var(--e-borde); top: 7.5rem; min-height: 3.25rem; display: grid; place-items: center; padding: 0 var(--e-8); background: var(--c-petalo); color: var(--c-acento); font-family: var(--f-titulo); font-size: var(--t-lg); text-decoration: none; border-radius: 2rem 0.3rem 2rem 0.3rem; translate: 0 calc(var(--sale, 0) * -14rem); transition: transform var(--dur-rapida) var(--curva-salida); }
+.directo:active { transform: scale(0.97); }
+@media (max-width: 59.9rem) { .directo { top: auto; bottom: var(--e-6); translate: 0 calc(var(--sale, 0) * 14rem); } .pie-flor { bottom: 5.8rem; } .rotulo { bottom: 11.6rem; } }
+.sin3d .directo { position: static; display: inline-grid; margin-block: var(--e-5); }
+
+/* Espacio para las fotos del hotel, con forma de pétalo */
+.fotos { padding: 0 var(--e-borde) var(--e-16); max-width: 84rem; margin-inline: auto; }
+.fotos h2 { font-size: var(--t-2xl); margin-bottom: var(--e-6); }
+.fotos ul { list-style: none; padding: 0; display: grid; gap: var(--e-4); grid-template-columns: 1fr 1fr; }
+.fotos li { display: grid; place-items: end start; min-height: 11rem; padding: var(--e-5); border: 2px dashed var(--c-hoja); color: var(--c-texto-suave); font-size: var(--t-lg); line-height: 1.15; border-radius: 5rem 0.4rem 5rem 0.4rem; padding-left: var(--e-6); }
+.fotos li { place-items: center; text-align: center; padding: var(--e-5); }
+.fotos li:first-child { grid-column: 1 / -1; min-height: 15rem; }
+@media (min-width: 60rem) { .fotos ul { grid-template-columns: 1.6fr 1fr 1fr; } .fotos li:first-child { grid-column: auto; } .fotos li { min-height: 20rem; } }

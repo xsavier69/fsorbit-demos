@@ -15,7 +15,7 @@
   var e = M3.escena({
     lienzo: document.getElementById('dientes'), siempre: true,
     dibujar: function (r, t) {
-      var movil = r.ancho < 768, orden = tramo(p, 0.3, 0.86), g = -0.5 + p * 0.85 + 0.05 * Math.sin(t * 0.4);
+      var movil = r.ancho < 768, orden = tramo(p, 0.22, 0.58), g = -0.5 + p * 0.85 + 0.05 * Math.sin(t * 0.4);
       var dist = movil ? 11.4 : 8.2;
       r.camara([Math.sin(g) * dist, -0.6 + p * 0.7, Math.cos(g) * dist + 0.6], [0, movil ? 0.1 : 0.75, 1.1], 0.6);
       r.luz({ sol: [0.35, 0.65, 0.9], solC: [0.95, 0.93, 0.9], tira: [-0.9, 0.2, 0.5], tiraC: [0.4, 0.45, 0.5], cielo: [0.72, 0.78, 0.82], suelo: [0.5, 0.42, 0.4], radio: 4.2, tam: 0.5 });
@@ -25,12 +25,12 @@
         var q = mal[i], k = 1 - tramo(orden, q.s * 0.35, 0.62 + q.s * 0.6);
         var m = M.x(M.mov(d.x, 0.55 + q.y * k, d.z), M.ry(d.ang + q.g * k), M.mov(0, 0, q.z * k * 0.7), M.rz(Math.PI + q.i * k));
         r.pinta(d.g, m, { color: M3.css('--c-esmalte'), rug: 0.3, barniz: 0.7, piel: '#6b4a38' });
-        var pone = tramo(p, 0.1 + i * 0.011, 0.16 + i * 0.011) - tramo(p, 0.88, 0.94), z = d.tipo === 'i' ? 0.27 : d.tipo === 'c' ? 0.42 : 0.52;
+        var pone = tramo(p, 0.04 + i * 0.008, 0.1 + i * 0.008) - tramo(p, 0.7, 0.78), z = d.tipo === 'i' ? 0.27 : d.tipo === 'c' ? 0.42 : 0.52;
         var b = M.x(m, M.mov(0, d.h * 0.5, z + (1 - pone) * 1.1));
         if (pone > 0.01) r.pinta(bracket, M.x(b, M.esc(0.6 + 0.4 * pone)), { color: M3.css('--c-metal'), met: 1, rug: 0.22, alfa: pone < 0.98 ? pone : 1 });
         pts.push(M.punto(b, [0, 0, 0.11]));
       });
-      var largo = tramo(p, 0.24, 0.36) * (1 - tramo(p, 0.86, 0.92));
+      var largo = tramo(p, 0.14, 0.24) * (1 - tramo(p, 0.66, 0.74));
       if (largo > 0.02) {
         var L = G.curva(pts, 100); var nueva = G.tubo(L.slice(0, Math.max(3, Math.round(100 * largo))), 0.026, 8);
         if (!hilo.pos) { hilo.pos = nueva.pos; hilo.nor = nueva.nor; hilo.n = nueva.n; } else r.mover(hilo, nueva);
@@ -38,7 +38,7 @@
       }
     }
   });
-  M3.guion(arc, function (x) { p = x; tit.style.setProperty('--k', (1 - tramo(x, 0.3, 0.86)).toFixed(3)); arc.dataset.paso = x < 0.12 ? 0 : x < 0.72 ? 1 : 2; e.pedir(); });
+  M3.guion(arc, function (x) { p = x; tit.style.setProperty('--k', (1 - tramo(x, 0.22, 0.58)).toFixed(3)); arc.dataset.paso = x < 0.1 ? 0 : x < 0.52 ? 1 : 2; e.pedir(); });
   /* Barras: cuánto se nota cada opción */
   document.querySelectorAll('.nota-barra').forEach(function (b) { b.style.setProperty('--n', b.dataset.n); M3.guion(b, function (x) { b.style.setProperty('--v', x.toFixed(3)); }, { desde: 1, hasta: 0.75 }); });
   /* El alambre de la cita se endereza mientras se lee */
