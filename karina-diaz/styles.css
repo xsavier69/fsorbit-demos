@@ -1,67 +1,29 @@
-/* Layout — Dra. Karina Díaz, Kadira
-   Concepto: un portal de arcos concéntricos que enmarca el nombre, todo
-   centrado y con mucho aire. El mapa repite el arco. Un solo gesto gráfico. */
-
-.portal { position: relative; display: grid; place-items: end center; min-height: min(92svh, 860px); padding: var(--e-16) var(--e-borde) var(--e-16); overflow: hidden; text-align: center; }
-.arcos { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; }
-.arcos path { fill: none; stroke: var(--c-borde); stroke-width: 1.5; }
-.arcos path:last-child { fill: var(--c-fondo-alt); stroke: var(--c-acento); stroke-width: 1; }
-.portal-texto { position: relative; display: grid; justify-items: center; gap: var(--e-3); max-width: 22rem; padding-bottom: var(--e-8); }
-.kadira { font-size: var(--t-sm); font-weight: var(--peso-medio); letter-spacing: 0.3em; color: var(--c-acento); padding-left: 0.3em; }
-.portal h1 { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.25rem); line-height: 1.02; letter-spacing: -0.02em; overflow-wrap: normal; }
-.rubro { color: var(--c-texto-suave); font-size: var(--t-lg); }
-.portal .boton { margin-top: var(--e-4); }
-
-/* Primera valoración: secuencia real, centrada */
-.primera { padding-block: var(--e-seccion); text-align: center; max-width: 760px; }
-.primera h2, .tratamientos h2, .visita h2 { font-size: var(--t-3xl); }
-.intro { margin: var(--e-4) auto 0; max-width: 40ch; font-size: var(--t-lg); color: var(--c-texto-suave); }
-.primera ol { list-style: none; padding: 0; margin-top: var(--e-10); display: grid; gap: var(--e-8); counter-reset: paso; }
-.primera li { counter-increment: paso; font-size: var(--t-lg); }
-.primera li::before { content: counter(paso); display: grid; place-items: center; width: 3rem; height: 4rem; margin: 0 auto var(--e-3); border: 1px solid var(--c-acento); border-radius: var(--r-full) var(--r-full) 0 0; color: var(--c-acento); font-size: var(--t-xl); font-weight: var(--peso-titulo); }
-.primera li span { display: block; font-weight: var(--peso-medio); }
-@media (min-width: 760px) { .primera ol { grid-template-columns: repeat(3, 1fr); } }
-
-.tratamientos { padding-block: var(--e-8) var(--e-seccion); text-align: center; }
-.tratamientos p { margin-top: var(--e-4); }
-
-/* Visita: el mapa enmarcado en un arco */
-.visita { background: var(--c-fondo-alt); padding-block: var(--e-seccion); }
-.visita-grilla { display: grid; gap: var(--e-10); align-items: center; }
-@media (min-width: 860px) { .visita-grilla { grid-template-columns: 1fr 1fr; } }
-.mapa { width: 100%; max-width: 440px; justify-self: center; aspect-ratio: 3 / 4; border: 0; border-radius: var(--r-full) var(--r-full) var(--r-md) var(--r-md); }
-.visita dl { margin-block: var(--e-6); }
-.visita dt { font-weight: var(--peso-medio); margin-top: var(--e-4); }
-.visita dd { margin: 0; color: var(--c-texto-suave); }
-.visita dd a { display: inline-flex; align-items: center; min-height: 44px; }
-
-
-.pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; }
-.pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); text-align: center; }
-.pie a { color: inherit; }
-
-.lema { font-size: var(--t-xl); font-weight: var(--peso-titulo); color: var(--c-acento); }
-.lista-trat { list-style: none; padding: 0; margin: var(--e-8) auto 0; max-width: 640px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); }
-.lista-trat li { padding: var(--e-3) var(--e-6); border: 1px solid var(--c-borde); border-radius: var(--r-full) var(--r-full) var(--r-sm) var(--r-sm); background: var(--c-superficie); font-size: var(--t-lg); }
-.credencial { margin-top: var(--e-6); color: var(--c-texto-suave); }
-
-@media (max-width: 759px) { .portal { min-height: 36rem; padding-top: var(--e-12); } }
-
-/* Botón propio: con la forma del arco del portal */
-.boton { border-radius: 0; background: transparent; color: var(--c-acento); border: 1px solid var(--c-acento); font-weight: var(--peso-cuerpo); letter-spacing: 0.04em; }
-.boton:hover { background: var(--c-fondo-alt); }
-.boton--arco { background: var(--c-acento); color: var(--c-acento-texto); border-radius: 999px 999px 0 0; padding: var(--e-8) var(--e-8) var(--e-4); }
-.boton--arco:hover { background: var(--c-acento-hover); }
-
-/* Acción siempre visible: un arquito centrado que asoma desde el borde inferior */
-.arco-fijo {
-  position: fixed; z-index: var(--z-sticky); left: 50%; bottom: 0; transform: translateX(-50%);
-  display: grid; place-items: end center; width: 124px; height: 62px; padding-bottom: var(--e-3);
-  background: var(--c-acento); color: var(--c-acento-texto); text-decoration: none; text-align: center;
-  border-radius: 999px 999px 0 0; font-size: var(--t-xs); line-height: 1.2; letter-spacing: 0.03em;
-  box-shadow: var(--sombra-lg); transition: height var(--dur-rapida) var(--curva-salida);
-}
-.arco-fijo:hover { height: 70px; }
-.arco-fijo:focus-visible { outline: 3px solid var(--c-texto); outline-offset: 3px; }
-body { padding-bottom: 6rem; }
-.tel, a[href^="tel:"] { white-space: nowrap; }
+/* Una sola gota acompaña toda la página. El texto respira a su alrededor. */
+body { background: linear-gradient(var(--c-fondo), var(--c-fondo-alt)) fixed; }
+#gota { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+main, footer { position: relative; }
+.inicio { min-height: 100svh; display: grid; align-content: space-between; padding: var(--e-8) var(--e-borde) var(--e-10); }
+h1 { font-size: var(--t-aire); line-height: 0.92; }
+.inicio p { font-size: var(--t-lg); text-align: right; }
+.lema { min-height: 110vh; display: grid; place-items: center; padding-inline: var(--e-borde); }
+.lema p { font-size: var(--t-aire); font-weight: var(--peso-titulo); line-height: 1; letter-spacing: var(--track-titulo); max-width: 9ch; text-align: center; }
+.trat { padding: 24vh var(--e-borde); }
+#lista { list-style: none; padding: 0; display: grid; gap: 12vh; }
+#lista li { font-size: var(--t-lista); font-weight: var(--peso-titulo); line-height: 1.02; letter-spacing: var(--track-titulo); max-width: 12ch; opacity: var(--o, 1); transform: translateX(calc((1 - var(--o, 1)) * var(--lado, 1) * 3vw)); }
+#lista li:nth-child(even) { justify-self: end; text-align: right; --lado: -1; }
+.charla { display: grid; justify-items: center; text-align: center; gap: var(--e-10); padding: 16vh var(--e-borde) var(--e-24); }
+.charla h2 { font-size: var(--t-lista); line-height: 1; }
+.charla p { max-width: 36rem; font-size: var(--t-lg); }
+.charla .miembro { font-size: var(--t-md); color: var(--c-texto-suave); }
+.gota { width: 13rem; height: 15.5rem; padding-top: var(--e-8); display: grid; place-items: center; place-content: center; font-size: var(--t-xl); line-height: 1.15; text-decoration: none; color: var(--c-acento-texto); background: radial-gradient(circle at 34% 30%, var(--c-acento), var(--c-acento-hover)); clip-path: path("M104 0C112 34 208 92 208 150A104 98 0 0 1 0 150C0 92 96 34 104 0Z"); transition: transform var(--dur-media) var(--curva-salida); }
+.gota:active { transform: scale(0.97); }
+.gota:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 3px; }
+@media (hover: hover) { .gota:hover { transform: translateY(8px); } }
+.sitio { background: var(--c-superficie); padding: var(--e-20) var(--e-borde) 0; text-align: center; }
+.sitio h2 { font-size: var(--t-frase); max-width: 20ch; margin-inline: auto; line-height: 1.1; }
+.sitio p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--e-2) var(--e-10); margin-block: var(--e-8) var(--e-16); font-size: var(--t-lg); }
+.sitio p a { min-height: 44px; display: inline-grid; align-items: center; }
+.pendiente { color: var(--c-texto-suave); }
+.mapa { width: calc(100% + var(--e-borde) * 2); margin-inline: calc(var(--e-borde) * -1); height: 68vh; border: 0; max-width: none; border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
+footer { background: var(--c-acento-hover); color: var(--c-acento-texto); padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); text-align: center; }
+footer :focus-visible { outline-color: var(--c-acento-texto); }

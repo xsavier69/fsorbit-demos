@@ -1,33 +1,12 @@
-/* MARCA — Dra. Karol Guzmán, Cardiología */
-
+/* Dra. Guzmán: rojo y rosa de su portada. El corazón se dibuja con puntos, como en un ecógrafo. */
 :root {
-  --c-traza: #fa031e;
-  --c-acento:        #c8102e;
-  --c-acento-hover:  #a50d26;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #fffafa;
-  --c-fondo-alt:     #fdeceb;
-  --c-superficie:    #ffffff;
-  --c-texto:         #17203a;
-  --c-texto-suave:   #4e5a70;
-  --c-borde:         #f1d3d0;
-
-  /* Papel de electrocardiograma: cuadrícula fina y gruesa */
-  --c-cuadricula:        rgb(250 3 30 / 0.07);
-  --c-cuadricula-mayor:  rgb(250 3 30 / 0.15);
-
-  --c-aviso:         #fff3c4;
-  --c-aviso-texto:   #5b4600;
-
-  --f-titulo: "Newsreader", Georgia, "Times New Roman", serif;
-  --f-cuerpo: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  500;
-  --peso-titulo: 500;
-
-  --r-sm: 3px;
-  --r-md: 6px;
-  --r-lg: 10px;
+  --c-acento: #c8102e; --c-acento-hover: #a50d26; --c-acento-texto: #ffffff;
+  --c-fondo: #ffffff; --c-fondo-alt: #ffe4e1; --c-superficie: #ffffff;
+  --c-texto: #3a0710; --c-texto-suave: #7a3a43; --c-borde: #f3b5b0;
+  --c-rojo: #c8102e; --c-rojo-hondo: #9d0a22; --c-punto: #ffd9d3;
+  --c-cuadro: rgb(200 16 46 / 0.13); --c-cuadro-mayor: rgb(200 16 46 / 0.3); --c-traza: #c8102e;
+  --f-titulo: "Petrona", Georgia, serif; --f-cuerpo: "Wix Madefor Text", ui-sans-serif, sans-serif;
+  --peso-titulo: 400; --peso-medio: 600; --track-titulo: -0.035em;
+  --t-doctora: clamp(3.6rem, 13vw, 13rem); --t-factor: clamp(1.8rem, 3.8vw, 3.4rem); --t-fila: clamp(1.7rem, 5vw, 4.2rem);
+  --cuadro: 1.25rem;
 }

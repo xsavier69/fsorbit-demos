@@ -1,28 +1,10 @@
-/* MARCA — Dra. Karina Díaz | Kadira | Medicina Estética */
-
+/* Kadira: violeta y lavanda de sus historias. Una gota de ácido hialurónico y mucho aire. */
 :root {
-  --c-acento:        #703e98;
-  --c-acento-hover:  #5c3180;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #fbf9fd;
-  --c-fondo-alt:     #efe7f4;
-  --c-superficie:    #ffffff;
-  --c-texto:         #2e2236;
-  --c-texto-suave:   #64566e;
-  --c-borde:         #e3d8ea;
-
-  --c-aviso:         #fff3c4;
-  --c-aviso-texto:   #5b4600;
-
-  --f-titulo: "Jost", ui-sans-serif, system-ui, sans-serif;
-  --f-cuerpo: "Jost", ui-sans-serif, system-ui, sans-serif;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  500;
-  --peso-titulo: 300;
-
-  --r-sm: 10px;
-  --r-md: 24px;
-  --r-lg: 48px;
+  --c-acento: #703e98; --c-acento-hover: #5c3180; --c-acento-texto: #ffffff;
+  --c-fondo: #ede4f6; --c-fondo-alt: #e2d3f0; --c-superficie: #ffffff;
+  --c-texto: #38204f; --c-texto-suave: #5d4673; --c-borde: #c9b2dd;
+  --f-titulo: "Kumbh Sans", ui-sans-serif, sans-serif; --f-cuerpo: "Kumbh Sans", ui-sans-serif, sans-serif;
+  --peso-cuerpo: 400; --peso-titulo: 200; --peso-medio: 500; --track-titulo: -0.05em;
+  --t-aire: clamp(3.2rem, 11vw, 10.5rem); --t-lista: clamp(2.1rem, 7vw, 6rem); --t-frase: clamp(1.7rem, 4vw, 3.4rem);
+  --gota: 50% 50% 50% 50% / 60% 60% 40% 40%;
 }

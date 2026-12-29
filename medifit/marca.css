@@ -1,31 +1,11 @@
-/* MARCA — MEDIFIT Fisioterapia y Salud Integral
-   Verde salvia de su logo (#5ba18f) en un tono más profundo para el contraste, con el menta del logo como acento; Barlow Condensed para titulares de gimnasio,
-   Barlow para leer. */
-
+/* MEDIFIT: verde salvia y menta de su marca. El naranja aparece solo donde duele. */
 :root {
-  --c-acento:        #2f6b5c;
-  --c-acento-hover:  #24564a;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #f4f8f6;
-  --c-fondo-alt:     #e3f0eb;
-  --c-superficie:    #ffffff;
-  --c-texto:         #10241f;
-  --c-texto-suave:   #46605a;
-  --c-borde:         #cfe2db;
-
-  --c-sobre-acento-suave: #d3ece3;   /* texto secundario sobre el verde */
-  --c-sector:        rgb(255 255 255 / 0.16);
-  --c-energia:       #b0ecdb;        /* solo el brazo del goniómetro y su lectura */
-
-  --f-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --f-cuerpo: "Barlow", ui-sans-serif, system-ui, sans-serif;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  600;
-  --peso-titulo: 800;
-
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 10px;
+  --c-acento: #2f6b5c; --c-acento-hover: #235246; --c-acento-texto: #ffffff;
+  --c-fondo: #b0ecdb; --c-fondo-alt: #8fdcc6; --c-superficie: #ffffff;
+  --c-texto: #0f3a30; --c-texto-suave: #1f5447; --c-borde: #5fb8a0;
+  --c-cuerpo: #f4f7f5; --c-junta: #2f6b5c; --c-dolor: #ff6a3d; --c-dolor-hondo: #b23206;
+  --f-titulo: "Big Shoulders Display", Impact, sans-serif; --f-cuerpo: "Big Shoulders Text", ui-sans-serif, sans-serif;
+  --peso-cuerpo: 500; --peso-titulo: 800; --peso-medio: 700; --track-titulo: -0.01em; --lh-titulo: 0.86;
+  --t-md: 1.25rem; --t-sm: 1.0625rem; --t-xs: 0.9375rem;
+  --t-grito: clamp(6.2rem, 24.5vw, 27rem); --t-meta: clamp(2.6rem, 6.4vw, 6.4rem); --t-grado: clamp(2rem, 4.4vw, 4.4rem);
 }

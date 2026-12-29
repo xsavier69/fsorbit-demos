@@ -1,16 +1,17 @@
 // Build estático: copia cada demo y _base a dist/ (sin BRIEF.md) y genera un índice privado.
-import { cp, mkdir, readdir, rm, writeFile, readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { cp, mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 
 const raiz = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const dist = raiz + 'dist/';
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
-const entradas = await readdir(raiz, { withFileTypes: true });
-const demos = entradas.filter(e => e.isDirectory() && existsSync(raiz + e.name + '/index.html') && !e.name.startsWith('_') && !['dist','node_modules','scripts'].includes(e.name)).map(e => e.name).sort();
+// Lista explícita: el repo es público y esta carpeta también guarda demos de prospectos.
+const demos = [
+  'ad-hoc-abogados', 'atyco', 'clarity', 'dentology', 'hotel-las-gardenias', 'karina-diaz', 'karol-guzman', 'lenin-garate', 'mauro-urrutia', 'medifit',
+];
 
-await cp(raiz + '_base', dist + '_base', { recursive: true, filter: s => !/\.md$/.test(s) });
+await cp(raiz + '_base', dist + '_base', { recursive: true, filter: s => !/(\.md|consulta\.js|escena3d\.js|movimiento\.(js|css))$/.test(s) });
 const items = [];
 for (const d of demos) {
   await cp(raiz + d, dist + d, { recursive: true, filter: s => !/BRIEF\.md$/.test(s) });

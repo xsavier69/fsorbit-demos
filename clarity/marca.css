@@ -1,29 +1,12 @@
-/* MARCA — Clarity Ortodoncia Estética y Salud Oral
-   Azul pizarra de su logo (#2d4551) con el rosa de su portada; Bricolage Grotesque da carácter sin perder legibilidad. */
-
+/* Clarity: pizarra de su logo, rosa encía de su portada. Letras redondas que se ordenan como dientes. */
 :root {
-  --c-acento:        #2d4551;
-  --c-acento-hover:  #1f323b;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #f4f7f8;
-  --c-fondo-alt:     #e3eaed;
-  --c-superficie:    #ffffff;
-  --c-texto:         #15242b;
-  --c-texto-suave:   #4b5d66;
-  --c-borde:         #cdd8dc;
-
-  --c-diente:        #ffffff;
-  --c-encia:         #d89988;
-
-  --f-titulo: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --f-cuerpo: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  600;
-  --peso-titulo: 700;
-
-  --r-sm:  8px;
-  --r-md: 14px;
-  --r-lg: 28px;
+  --c-acento: #2d4551; --c-acento-hover: #1f323b; --c-acento-texto: #ffffff;
+  --c-fondo: #dfe9ec; --c-fondo-alt: #cfdde2; --c-superficie: #ffffff;
+  --c-texto: #15242b; --c-texto-suave: #3f525b; --c-borde: #a9bcc4;
+  --c-rosa: #e9b3a5; --c-rosa-fuerte: #d89988;
+  --c-encia: #d98a7c; --c-esmalte: #fbf8f2; --c-metal: #d5dde2;
+  --f-titulo: "Gabarito", ui-rounded, sans-serif; --f-cuerpo: "Gabarito", ui-rounded, sans-serif;
+  --peso-titulo: 800; --peso-medio: 600; --track-titulo: -0.045em;
+  --t-gigante: clamp(3.4rem, 11.6vw, 12.5rem); --t-cita: clamp(1.7rem, 4vw, 3.4rem);
+  --r-pieza: 38% 38% 46% 46% / 26% 26% 60% 60%;
 }

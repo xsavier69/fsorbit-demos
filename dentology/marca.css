@@ -1,32 +1,12 @@
-/* MARCA — Dentology Odontología Premium */
-
+/* Dentology: negro, blanco y el gris lavanda de sus historias. Porcelana bajo luz de estudio. */
 :root {
-  --c-acento:        #000000;
-  --c-acento-hover:  #2a2a2a;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #ffffff;
-  --c-fondo-alt:     #f3f2f5;
-  --c-superficie:    #ffffff;
-  --c-texto:         #161616;
-  --c-texto-suave:   #5b5866;
-  --c-borde:         #e2e0e7;
-
-  --c-detalle:       #9a96aa;   /* solo filetes finos */
-  --c-borde-sobre-oscuro: #6f6b7e;   /* borde de botón sobre el azul */
-  --c-suave-sobre-oscuro: #bdbac8;   /* texto secundario sobre el azul */
-
-  --c-aviso:         #fff3c4;
-  --c-aviso-texto:   #5b4600;
-
-  --f-titulo: "Marcellus", Georgia, serif;
-  --f-cuerpo: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  500;
-  --peso-titulo: 400;
-
-  --r-sm: 2px;
-  --r-md: 4px;
-  --r-lg: 6px;
+  --c-acento: #000000; --c-acento-hover: #2b2833; --c-acento-texto: #ffffff;
+  --c-fondo: #ffffff; --c-fondo-alt: #f3f2f5; --c-superficie: #ffffff;
+  --c-texto: #161616; --c-texto-suave: #5b5866; --c-borde: #dcd9e3;
+  --c-noche: #000000; --c-noche-texto: #ffffff; --c-noche-suave: #b4b0c2; --c-lavanda: #827e93;
+  --c-porcelana: #f4efe6; --c-lamina: #ffffff;
+  --f-titulo: "Tenor Sans", Optima, Candara, sans-serif; --f-cuerpo: "Tenor Sans", Optima, Candara, sans-serif;
+  --peso-titulo: 400; --peso-medio: 400;
+  --t-nombre: clamp(4rem, 19.5vw, 20rem); --t-carta: clamp(2.4rem, 8.5vw, 8rem); --t-cifra: clamp(1.5rem, 3.4vw, 3rem);
+  --track-titulo: -0.035em;
 }

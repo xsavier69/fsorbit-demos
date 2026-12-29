@@ -4,100 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Dra. Karol Guzmán | Cardiología y Ecocardiografía en Cuenca</title>
-  <meta name="description" content="Propuesta de diseño para el Centro de Cardiología y Ecocardiografía de la Dra. Karol Guzmán, Cuenca.">
+  <title>Dra. Karol Guzmán, cardiología y ecocardiografía | Cuenca</title>
+  <meta name="description" content="Propuesta de diseño para la Dra. Karol Guzmán, Centro de Cardiología y Ecocardiografía, Cuenca.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:wght@300;400;600&family=Wix+Madefor+Text:wght@400;600&display=swap">
   <link rel="stylesheet" href="../_base/base.css">
   <link rel="stylesheet" href="marca.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <a class="saltar-contenido" href="#pedir">Saltar al contenido</a>
+  <main>
+    <section class="latido" id="latido" aria-label="Un corazón que late">
+      <div class="sala">
+        <canvas id="corazon" aria-hidden="true"></canvas>
+        <h1><span>Dra. Karol</span><span>Guzmán</span></h1>
+        <p class="oficio">Médica internista, cardióloga y ecocardiografista en Cuenca</p>
+        <p class="eco">La ecocardiografía usa ultrasonido para ver la forma del corazón, sus válvulas y cómo bombea.</p>
+      </div>
+    </section>
 
-  <main id="contenido">
-    <section class="papel">
-      <div class="contenedor papel-grilla">
-        <div class="presentacion">
-          <p class="centro">Médica internista, cardióloga y ecocardiografista</p>
-          <h1>Dra. Karol Guzmán</h1>
-          <p class="bajada">Diagnóstico, prevención y tratamiento de enfermedades cardiovasculares, en Cuenca.</p>
+    <section class="pedir" id="pedir" aria-labelledby="t-pedir">
+      <h2 id="t-pedir">Escríbale para</h2>
+      <a href="https://wa.me/593985001027?text=Hola%20Dra.%20Guzm%C3%A1n%2C%20quisiera%20agendar%20una%20consulta%20de%20cardiolog%C3%ADa." target="_blank" rel="noopener"><b>una consulta</b><small>Hipertensión, arritmias, insuficiencia cardiaca, válvulas, enfermedad coronaria y angina de pecho</small></a>
+      <a href="https://wa.me/593985001027?text=Hola%20Dra.%20Guzm%C3%A1n%2C%20quisiera%20agendar%20una%20ecocardiograf%C3%ADa." target="_blank" rel="noopener"><b>una ecocardiografía</b><small>De alta especialidad</small></a>
+      <a href="https://wa.me/593985001027?text=Hola%20Dra.%20Guzm%C3%A1n%2C%20quisiera%20agendar%20un%20control%20preventivo%20del%20coraz%C3%B3n." target="_blank" rel="noopener"><b>un control preventivo</b><small>Diagnóstico y prevención, también del corazón de la mujer</small></a>
+      <p class="google">Sus pacientes le dan <a href="https://www.google.com/maps/place/?q=place_id:ChIJx6_wuE0ZzZERKMyFpcwyCVw" target="_blank" rel="noopener">5,0 en Google, con 155 reseñas</a>. Tarifas: <span class="pendiente">[por confirmar con la doctora]</span></p>
+    </section>
+
+    <section class="trazado" id="trazado" aria-labelledby="t-mujer">
+      <div class="papel">
+        <h2 id="t-mujer">El corazón de la mujer tiene factores de riesgo propios</h2>
+        <div class="rollo" id="rollo">
+          <svg id="ecg" aria-hidden="true"><path id="linea" d=""/></svg>
+          <ul>
+            <li>Preeclampsia durante un embarazo</li><li>Partos pretérmino</li><li>Primera menstruación a edad temprana</li><li>Menopausia precoz</li><li>Haber recibido quimioterapia</li>
+          </ul>
         </div>
-
-        <form class="orden" onsubmit="return false" aria-labelledby="t-orden">
-          <h2 id="t-orden">Pedir una cita</h2>
-          <p class="valoracion">Sus pacientes le dan <a href="https://www.google.com/maps/place/?q=place_id:ChIJx6_wuE0ZzZERKMyFpcwyCVw" target="_blank" rel="noopener">5,0 en Google (155 reseñas)</a></p>
-          <label for="motivo">¿Qué necesitas?</label>
-          <select id="motivo">
-            <option value="una consulta de cardiología">Consulta de cardiología</option>
-            <option value="una ecocardiografía">Ecocardiografía</option>
-            <option value="un control preventivo del corazón">Control preventivo</option>
-          </select>
-          <a id="pedir" class="boton boton--principal" href="https://wa.me/593985001027?text=Hola%20Dra.%20Guzm%C3%A1n%2C%20quisiera%20agendar%20una%20consulta%20de%20cardiolog%C3%ADa." target="_blank" rel="noopener"><svg class="pulso" viewBox="0 0 40 16" aria-hidden="true"><path d="M0 9h11l3-6 4 12 4-9 2 3h16"/></svg>Escribir por WhatsApp</a>
-          <p class="o-llama">o llama al <a href="tel:+593985001027">098 500 1027</a></p>
-        </form>
-      </div>
-      <svg class="traza" viewBox="0 0 1600 170" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path pathLength="1" d="M0 100 H260 L290 100 L310 76 L330 100 H380 L400 112 L428 14 L462 158 L486 100 H560 L590 100 L624 62 L660 100 H1000 L1020 112 L1048 14 L1082 158 L1106 100 H1180 L1210 100 L1244 62 L1280 100 H1600" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      </svg>
-    </section>
-
-    <article class="articulo contenedor" aria-labelledby="t-mujer">
-      <h2 id="t-mujer">El corazón de la mujer tiene factores de riesgo propios.</h2>
-      <div class="cuerpo">
-        <p class="entrada">Hay antecedentes que solo vive una mujer y que aumentan la probabilidad de una enfermedad del corazón. Muchas no saben que cuentan.</p>
-        <ul class="factores">
-          <li>Preeclampsia durante un embarazo</li>
-          <li>Partos pretérmino</li>
-          <li>Primera menstruación a edad temprana</li>
-          <li>Menopausia precoz</li>
-          <li>Haber recibido quimioterapia</li>
-        </ul>
-        <p>Si te reconoces en alguno, una valoración cardiológica ayuda a saber cómo está tu corazón y qué cuidar.</p>
-        <p class="validar">Texto basado en las publicaciones de la doctora. <span class="pendiente">[validar con la Dra. Guzmán]</span></p>
-      </div>
-    </article>
-
-    <section class="servicios" aria-labelledby="t-servicios">
-      <div class="contenedor">
-        <h2 id="t-servicios">En el centro</h2>
-        <dl>
-          <div><dt>Consulta de cardiología</dt><dd>Hipertensión arterial, arritmias, insuficiencia cardiaca, enfermedades de las válvulas, enfermedad coronaria y angina de pecho.</dd></div>
-          <div><dt>Ecocardiografía de alta especialidad</dt><dd>Ultrasonido del corazón para ver su forma, sus válvulas y cómo bombea.</dd></div>
-          <div><dt>Corazón de la mujer</dt><dd>Prevención y diagnóstico de enfermedad cardiaca en la mujer.</dd></div>
-        </dl>
-        <p class="nota">Tarifas: <span class="pendiente">[por confirmar con la doctora]</span></p>
+        <p class="cierre">Si te reconoces en alguno, una valoración ayuda a saber cómo está tu corazón. <span class="pendiente">[texto por validar con la Dra. Guzmán]</span></p>
       </div>
     </section>
 
-    <section class="donde contenedor" aria-labelledby="t-donde">
+    <section class="donde" aria-labelledby="t-donde">
+      <iframe class="mapa" title="Mapa del consultorio de la Dra. Karol Guzmán" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-2.8926979,-78.9614994&z=16&output=embed"></iframe>
       <div>
-        <h2 id="t-donde">Hospital Universitario del Río</h2>
-        <p>Consultorio 305. Av. 24 de Mayo y Autopista, Cuenca</p>
-        <dl>
-          <dt>Horario</dt><dd><span class="pendiente">[horario por confirmar]</span></dd>
-          <dt>Teléfono y WhatsApp</dt><dd><a href="tel:+593985001027">098 500 1027</a></dd>
-          <dt>Otro teléfono</dt><dd><a href="tel:+593982976667">098 297 6667</a></dd>
-        </dl>
+        <h2 id="t-donde">Hospital Universitario del Río, consultorio 305</h2>
+        <p>Av. 24 de Mayo y Autopista, Cuenca. <span class="pendiente">[horario por confirmar]</span></p>
+        <p class="tel"><a href="tel:+593985001027">098 500 1027</a><a href="tel:+593982976667">098 297 6667</a></p>
       </div>
-      <iframe class="mapa" title="Mapa del consultorio de la Dra. Karol Guzmán" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=-2.8926979,-78.9614994&z=16&output=embed"></iframe>
     </section>
   </main>
-
-  <footer class="pie contenedor">
-    Propuesta de diseño preparada por <a href="https://fsorbit.com">FS Orbit</a> para la Dra. Karol Guzmán. No es el sitio oficial del consultorio.
-  </footer>
-
-  <script>
-    (function () {
-      var sel = document.getElementById('motivo'), a = document.getElementById('pedir');
-      sel.addEventListener('change', function () {
-        a.href = 'https://wa.me/593985001027?text=' + encodeURIComponent('Hola Dra. Guzmán, quisiera agendar ' + sel.value + '.');
-      });
-    })();
-  </script>
-  <a class="pestana" href="https://wa.me/593985001027?text=Hola%20Dra.%20Guzm%C3%A1n%2C%20quisiera%20agendar%20una%20consulta." target="_blank" rel="noopener"><svg class="pulso" viewBox="0 0 40 16" aria-hidden="true"><path d="M0 9h11l3-6 4 12 4-9 2 3h16"/></svg><span>Pedir cita</span></a>
+  <footer>Propuesta de diseño preparada por <a href="https://fsorbit.com">FS Orbit</a> para la Dra. Karol Guzmán. No es el sitio oficial del consultorio. El corazón es una ilustración.</footer>
+  <script src="../_base/motor3d.js"></script>
+  <script src="escena.js"></script>
 </body>
 </html>

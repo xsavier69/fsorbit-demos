@@ -1,95 +1,40 @@
-/* Layout — Dra. Karol Guzmán
-   Concepto: el hero es una tira de papel de electrocardiograma con una
-   "orden de cita" apoyada encima. Después, un artículo largo en serif. */
+/* Rojo pleno con un corazón de puntos, tres puertas de entrada y un electro que corre de lado. */
+.latido { height: 260vh; }
+.sala { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 58% 42%, var(--c-rojo), var(--c-rojo-hondo)); color: var(--c-acento-texto); }
+.sala canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: absolute; inset: var(--e-6) var(--e-borde) var(--e-8); display: flex; flex-direction: column; justify-content: space-between; font-size: var(--t-doctora); line-height: 0.86; font-weight: 300; pointer-events: none; }
+h1 span:last-child { text-align: right; }
+.oficio, .eco { position: absolute; font-size: var(--t-lg); line-height: var(--lh-compacto); max-width: 18rem; }
+.oficio { left: var(--e-borde); bottom: var(--e-10); opacity: calc(1 - var(--q, 0)); }
+.eco { right: var(--e-borde); top: var(--e-10); opacity: var(--q, 0); }
+.pedir { background: var(--c-fondo-alt); padding: var(--e-20) 0 var(--e-12); }
+.pedir h2 { font-size: var(--t-xl); padding-inline: var(--e-borde); margin-bottom: var(--e-5); }
+.pedir > a { display: grid; gap: var(--e-1) var(--e-10); padding: var(--e-6) var(--e-borde); text-decoration: none; border-top: 1px solid var(--c-borde); transition: background-color var(--dur-media) var(--curva-suave), color var(--dur-media) var(--curva-suave); }
+.pedir > a b { font: var(--peso-titulo) var(--t-fila)/1 var(--f-titulo); letter-spacing: var(--track-titulo); color: var(--c-acento); transition: color var(--dur-media) var(--curva-suave); }
+.pedir > a:active { background: var(--c-acento-hover); color: var(--c-acento-texto); } .pedir > a:active b { color: inherit; }
+@media (hover: hover) { .pedir > a:hover { background: var(--c-acento); color: var(--c-acento-texto); } .pedir > a:hover b { color: inherit; } }
+.google { border-top: 1px solid var(--c-borde); padding: var(--e-8) var(--e-borde) 0; }
+.trazado { height: 420vh; }
+.papel { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; background-color: var(--c-fondo); }
+.papel h2 { font-size: var(--t-fila); max-width: 22ch; padding: var(--e-10) var(--e-borde) 0; position: relative; z-index: 1; line-height: 1; }
+.rollo { position: absolute; inset: 0 auto 0 0; width: var(--largo); transform: translate3d(calc(var(--x, 0) * -1px), 0, 0); will-change: transform; background: linear-gradient(var(--c-cuadro-mayor) 1px, transparent 1px) 0 0 / 100% calc(var(--cuadro) * 5), linear-gradient(90deg, var(--c-cuadro-mayor) 1px, transparent 1px) 0 0 / calc(var(--cuadro) * 5) 100%, linear-gradient(var(--c-cuadro) 1px, transparent 1px) 0 0 / 100% var(--cuadro), linear-gradient(90deg, var(--c-cuadro) 1px, transparent 1px) 0 0 / var(--cuadro) 100%; }
+.rollo svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.rollo path { fill: none; stroke: var(--c-traza); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.rollo ul { list-style: none; padding: 0; }
+.rollo li { position: absolute; top: 69%; width: min(20rem, 66vw); font: var(--peso-titulo) var(--t-factor)/1.02 var(--f-titulo); letter-spacing: var(--track-titulo); color: var(--c-acento); }
+.cierre { position: relative; grid-row: 3; padding: 0 var(--e-borde) var(--e-6); font-size: var(--t-lg); max-width: 46rem; line-height: var(--lh-compacto); opacity: var(--fin, 1); }
+.pendiente { border-bottom: 1px dashed currentColor; }
+.donde { display: grid; background: var(--c-rojo); color: var(--c-acento-texto); }
+.donde > div { padding: var(--e-16) var(--e-borde) var(--e-20); display: grid; gap: var(--e-5); }
+.donde h2 { font-size: var(--t-fila); line-height: 1; max-width: 14ch; }
+.donde p { font-size: var(--t-lg); }
+.tel { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-8); } .tel a { font: var(--peso-titulo) var(--t-2xl)/1.3 var(--f-titulo); }
+.donde :focus-visible { outline-color: var(--c-acento-texto); }
+.mapa { width: 100%; height: 26rem; border: 0; }
+footer { background: var(--c-rojo-hondo); color: var(--c-acento-texto); padding: var(--e-6) var(--e-borde); font-size: var(--t-xs); }
+footer :focus-visible { outline-color: var(--c-acento-texto); }
+@media (min-width: 60rem) { .pedir > a { grid-template-columns: 1.3fr 1fr; align-items: center; } .donde { grid-template-columns: 1fr 1fr; } .mapa { height: 100%; min-height: 34rem; } }
+@media (max-width: 47.9rem) { .oficio { bottom: calc(var(--t-doctora) + var(--e-12)); } .eco { top: calc(var(--t-doctora) + var(--e-10)); left: var(--e-borde); right: auto; } .rollo li { top: 61%; } }
 
-/* Papel de ECG */
-.papel {
-  position: relative; overflow: hidden;
-  border-bottom: 1px solid var(--c-cuadricula-mayor);
-  background-color: var(--c-fondo);
-  background-image:
-    linear-gradient(var(--c-cuadricula-mayor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-cuadricula-mayor) 1px, transparent 1px),
-    linear-gradient(var(--c-cuadricula) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-cuadricula) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
-  background-position: -1px -1px;
-}
-.papel-grilla { display: grid; gap: var(--e-10); padding-block: var(--e-12) var(--e-6); align-items: end; }
-@media (min-width: 900px) { .papel-grilla { grid-template-columns: 1.5fr 1fr; padding-top: var(--e-20); } }
-
-.presentacion > * { background: var(--c-fondo); width: fit-content; }
-.centro { font-size: var(--t-sm); color: var(--c-texto-suave); padding-right: var(--e-2); }
-.presentacion h1 { margin-top: var(--e-3); font-size: clamp(2.75rem, 1rem + 6.4vw, 6.25rem); line-height: 0.98; letter-spacing: -0.03em; font-weight: 400; overflow-wrap: normal; padding-right: var(--e-2); }
-.bajada { margin-top: var(--e-5); max-width: 40ch; font-size: var(--t-lg); padding: var(--e-1) var(--e-2) var(--e-1) 0; }
-.valoracion { font-size: var(--t-sm); color: var(--c-texto-suave); margin-top: calc(var(--e-2) * -1); }
-.valoracion a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-texto); }
-
-/* La orden de cita: hoja blanca con el borde superior en rojo cardio */
-.orden { display: grid; gap: var(--e-3); padding: var(--e-6); background: var(--c-superficie); border: 1px solid var(--c-borde); border-top: 4px solid var(--c-acento); border-radius: var(--r-md); box-shadow: var(--sombra-md); }
-.orden h2 { font-size: var(--t-xl); }
-.orden label { font-weight: var(--peso-medio); margin-top: var(--e-2); }
-.orden select { width: 100%; min-height: 44px; padding: var(--e-3) var(--e-4); background: var(--c-superficie); border: 1px solid var(--c-texto); border-radius: var(--r-sm); }
-.orden .boton { width: 100%; margin-top: var(--e-2); }
-.o-llama { font-size: var(--t-sm); color: var(--c-texto-suave); text-align: center; }
-.o-llama a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-texto); }
-
-.traza { display: block; width: 100%; height: clamp(80px, 12vw, 150px); color: var(--c-traza); }
-
-/* Artículo */
-.articulo { display: grid; gap: var(--e-8); padding-block: var(--e-seccion); }
-.articulo h2 { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.75rem); line-height: 1.05; font-weight: 400; max-width: 16ch; }
-.cuerpo { max-width: 60ch; font-family: var(--f-titulo); font-size: var(--t-lg); line-height: 1.7; }
-.cuerpo > * + * { margin-top: var(--e-5); }
-.entrada { font-size: var(--t-xl); line-height: 1.5; }
-.factores { list-style: none; padding: 0; }
-.factores li { display: flex; gap: var(--e-4); align-items: baseline; padding-block: var(--e-3); border-bottom: 1px solid var(--c-borde); }
-.factores li::before { content: ""; flex: none; width: var(--e-5); height: 2px; background: var(--c-acento); transform: translateY(-0.3em); }
-.validar { font-family: var(--f-cuerpo); font-size: var(--t-sm); color: var(--c-texto-suave); }
-@media (min-width: 900px) { .articulo { grid-template-columns: 1fr 1.3fr; } .articulo h2 { position: sticky; top: var(--e-8); align-self: start; } }
-
-/* Servicios como definiciones */
-.servicios { background: var(--c-fondo-alt); padding-block: var(--e-seccion); }
-.servicios h2 { font-size: var(--t-2xl); font-weight: 400; }
-.servicios dl { margin-top: var(--e-6); }
-.servicios dl > div { display: grid; gap: var(--e-1); padding-block: var(--e-5); border-top: 1px solid var(--c-borde); }
-.servicios dt { font-family: var(--f-titulo); font-size: var(--t-xl); }
-.servicios dd { margin: 0; color: var(--c-texto-suave); max-width: 52ch; }
-@media (min-width: 760px) { .servicios dl > div { grid-template-columns: 1fr 1.4fr; align-items: baseline; } }
-.nota { margin-top: var(--e-4); font-size: var(--t-sm); color: var(--c-texto-suave); }
-
-/* Ubicación */
-.donde { display: grid; gap: var(--e-8); padding-block: var(--e-seccion); align-items: start; }
-.donde h2 { font-size: var(--t-3xl); font-weight: 400; max-width: 12ch; }
-.donde dl { margin-top: var(--e-6); }
-.donde dt { font-weight: var(--peso-medio); margin-top: var(--e-4); }
-.donde dd { margin: 0; color: var(--c-texto-suave); }
-.donde dd a { display: inline-flex; align-items: center; min-height: 44px; }
-.mapa { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--c-borde); border-radius: var(--r-md); }
-@media (min-width: 860px) { .donde { grid-template-columns: 1fr 1.4fr; } }
-
-.pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; }
-.pie { padding-block: var(--e-8); font-size: var(--t-xs); color: var(--c-texto-suave); border-top: 1px solid var(--c-borde); }
-.pie a { color: inherit; }
-
-/* Botón propio: rectangular, casi sin radio, con el trazo del pulso */
-.boton { border-radius: 2px; gap: var(--e-3); min-height: 52px; letter-spacing: 0.01em; }
-.pulso { width: 32px; height: 14px; flex: none; }
-.pulso path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-
-/* Acción siempre visible: una pestaña vertical pegada al borde derecho, como el
-   separador de una historia clínica. No tapa contenido en el celular. */
-.pestana {
-  position: fixed; z-index: var(--z-sticky); right: 0; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: var(--e-3);
-  padding: var(--e-4) var(--e-2); min-width: 44px;
-  background: var(--c-acento); color: var(--c-acento-texto); text-decoration: none;
-  border-radius: var(--r-sm) 0 0 var(--r-sm); box-shadow: var(--sombra-md);
-  font-weight: var(--peso-medio); font-size: var(--t-sm);
-  transition: background-color var(--dur-rapida) var(--curva-suave), padding var(--dur-rapida) var(--curva-salida);
-}
-.pestana span { writing-mode: vertical-rl; transform: rotate(180deg); }
-.pestana .pulso { width: 22px; transform: rotate(90deg); }
-.pestana:hover { background: var(--c-acento-hover); padding-right: var(--e-3); }
-.pestana:focus-visible { outline: 2px solid var(--c-texto); outline-offset: 2px; }
-.tel, a[href^="tel:"] { white-space: nowrap; }
+/* Área táctil de 44px */
+:where(main a[href^="tel:"], main a[href*="wa.me"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }

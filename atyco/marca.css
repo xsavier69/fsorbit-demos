@@ -1,35 +1,12 @@
-/* MARCA — atyco Asesores Tributarios y Contables */
-
+/* atyco: índigo y naranja de su logo. Fechador de rodillos y tira de sumadora. */
 :root {
-  --c-acento:        #2e3289;
-  --c-acento-hover:  #24276b;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #f8fafc;
-  --c-fondo-alt:     #eaf0f6;
-  --c-superficie:    #ffffff;
-  --c-texto:         #1b1d3a;
-  --c-texto-suave:   #4f5c6b;
-  --c-borde:         #c9d5e3;
-
-  /* Hoja de libro contable */
-  --c-linea:         #dde3f2;
-  --c-margen:        #f19135;
-  --c-postit:        #fcd9b1;
-  --c-postit-doblez: #eab27a;
-
-  --c-aviso:         #fff3c4;
-  --c-aviso-texto:   #5b4600;
-
-  --f-titulo: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --f-cuerpo: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --f-cifras: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  500;
-  --peso-titulo: 700;
-
-  --r-sm: 3px;
-  --r-md: 6px;
-  --r-lg: 10px;
+  --c-acento: #f19135; --c-acento-hover: #ffa652; --c-acento-texto: #191b4d;
+  --c-fondo: #2e3289; --c-fondo-alt: #24276b; --c-superficie: #ffffff;
+  --c-texto: #ffffff; --c-texto-suave: #cdd0f5; --c-borde: #6b70c9;
+  --c-tinta: #1b1d3a; --c-tinta-suave: #50557a; --c-papel: #ffffff; --c-linea: #c9cce6;
+  --c-rodillo: #f7f7fb; --c-cuerpo: #1d2060; --c-metal: #c6cad9;
+  --f-titulo: "Familjen Grotesk", ui-sans-serif, sans-serif; --f-cuerpo: "Familjen Grotesk", ui-sans-serif, sans-serif; --f-cifras: "Sometype Mono", ui-monospace, monospace;
+  --peso-titulo: 700; --peso-medio: 600;
+  --t-pregunta: clamp(1.9rem, 4.6vw, 4rem); --t-tecla: clamp(1.3rem, 5vw, 2rem);
+  --r-md: 10px;
 }

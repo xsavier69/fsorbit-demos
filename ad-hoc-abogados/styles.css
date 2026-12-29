@@ -1,84 +1,40 @@
-/* Layout — Ad Hoc Abogados
-   Concepto: la página es un escrito. Membrete, fecha, asunto, cláusulas
-   ordinales como en un documento legal, firma y un anexo con el mapa. */
-
-.escritorio { padding: var(--e-8) var(--e-3) var(--e-12); display: grid; gap: var(--e-6); justify-items: center; }
-
-.hoja {
-  width: 100%; max-width: 760px;
-  padding: clamp(1.5rem, 6vw, 4.5rem);
-  background: var(--c-superficie); color: var(--c-texto);
-  border-radius: var(--r-sm);
-  box-shadow: var(--sombra-lg);
+/* Un expediente cosido sobre la mesa. El scroll pasa las fojas; las últimas tres son la propia página. */
+.expediente { height: 560vh; }
+.mesa { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 62% 45%, var(--c-fondo), var(--c-fondo-alt)); }
+.mesa canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lomo { position: absolute; left: var(--e-borde); top: 0; bottom: 0; width: min(24rem, 30vw); display: flex; flex-direction: column; justify-content: space-between; padding-block: var(--e-10); pointer-events: none; }
+h1 { font-size: var(--t-xl); font-weight: var(--peso-medio); }
+h1 small { display: block; font-size: var(--t-md); font-weight: var(--peso-cuerpo); letter-spacing: 0; }
+.lema { font-size: var(--t-lema); line-height: 1.1; letter-spacing: var(--track-titulo); transition: opacity var(--dur-media) var(--curva-suave); }
+.materias { list-style: none; padding: 0; font-size: var(--t-lg); color: var(--c-texto-suave); }
+.materias li { padding-block: var(--e-1); padding-left: var(--e-5); position: relative; transition: color var(--dur-media) var(--curva-suave); }
+.materias li::before { content: ""; position: absolute; left: 0; top: 0.4em; bottom: 0.4em; width: 3px; background: var(--c-hilo); transform: scaleY(0); transition: transform var(--dur-media) var(--curva-salida); }
+.materias .leida { color: var(--c-texto); } .materias .leida::before { transform: none; }
+.fojas { position: relative; background: var(--c-superficie); width: min(100%, 62rem); margin-inline: auto; padding: 0 var(--e-borde) 0 clamp(var(--e-16), 14vw, 11rem); box-shadow: 0 2.5rem 5rem -2.5rem var(--c-borde); }
+.foja { position: relative; padding-block: var(--e-24); border-bottom: 1px solid var(--c-borde); }
+.foja:last-of-type { border: 0; }
+.numero { position: absolute; right: 0; top: var(--e-8); font-style: italic; font-size: var(--t-lg); color: var(--c-hilo); }
+.foja h2 { font-size: var(--t-foja); margin-bottom: var(--e-8); }
+.foja p { font-size: var(--t-lg); max-width: 36rem; margin-top: var(--e-5); line-height: 1.6; }
+.foja strong, .escribir { font-weight: var(--peso-medio); }
+.escribir { text-decoration-color: var(--c-hilo); text-decoration-thickness: 2px; }
+.vias { display: grid; justify-items: start; }
+.vias a { padding-block: var(--e-2); min-height: 44px; }
+.pendiente { font-style: italic; color: var(--c-texto-suave); }
+.mapa { width: 100%; height: 26rem; border: 0; margin-top: var(--e-8); }
+/* El hilo que cose el margen se va pasando al leer */
+.hilo { position: absolute; left: clamp(var(--e-5), 6vw, var(--e-16)); top: 0; width: 20px; height: 100%; -webkit-mask: repeating-linear-gradient(var(--c-texto) 0 2.6rem, transparent 2.6rem 3.4rem); mask: repeating-linear-gradient(var(--c-texto) 0 2.6rem, transparent 2.6rem 3.4rem); }
+.hilo path { stroke: var(--c-hilo); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--k, 1)); }
+footer { text-align: center; padding: var(--e-12) var(--e-borde) var(--e-20); font-size: var(--t-xs); color: var(--c-texto-suave); }
+/* Separador de carpeta: asoma por el borde derecho */
+.separador { position: fixed; right: 0; top: 50%; z-index: var(--z-sticky); translate: 0 -50%; writing-mode: vertical-rl; min-width: 48px; display: grid; place-items: center; padding: var(--e-6) var(--e-3); background: var(--c-hilo); color: var(--c-acento-texto); font-weight: var(--peso-medio); font-size: var(--t-lg); line-height: 1; text-decoration: none; border-radius: var(--e-3) 0 0 var(--e-3); transition: transform var(--dur-rapida) var(--curva-salida); }
+.separador:active { transform: scale(0.97); }
+@media (hover: hover) { .separador:hover { transform: translateX(-4px); } }
+@media (max-width: 59.9rem) {
+  .lomo { width: auto; right: var(--e-16); padding-block: var(--e-6); }
+  .lema { font-size: var(--t-xl); max-width: 17rem; position: absolute; bottom: var(--e-8); opacity: calc(1 - var(--abre, 0)); }
+  /* En el celular el área ya se lee en la foja: la lista queda para lectores de pantalla */
+  .materias { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fojas { padding-right: var(--e-12); }
 }
-
-/* Membrete */
-.membrete { text-align: center; padding-bottom: var(--e-5); border-bottom: 3px double var(--c-texto); }
-.membrete h1 { font-size: var(--t-3xl); font-weight: var(--peso-titulo); line-height: 1.1; letter-spacing: 0.01em; }
-.membrete .nombre { display: block; font-variant: small-caps; letter-spacing: 0.06em; }
-.membrete .tipo { display: block; margin-top: var(--e-1); font-size: var(--t-md); font-weight: var(--peso-cuerpo); font-style: italic; color: var(--c-texto-suave); letter-spacing: 0; }
-.membrete p { margin-top: var(--e-3); font-size: var(--t-xs); color: var(--c-texto-suave); }
-.membrete a { color: inherit; }
-
-.fecha { margin-top: var(--e-8); text-align: right; }
-.asunto { margin-top: var(--e-6); font-weight: var(--peso-titulo); }
-.asunto span { font-variant: small-caps; letter-spacing: 0.04em; }
-
-/* Cuerpo del escrito */
-.texto { margin-top: var(--e-6); font-size: var(--t-lg); line-height: 1.75; }
-.texto > * + * { margin-top: var(--e-4); }
-.texto p { text-align: justify; hyphens: auto; }
-.clausula { font-variant: small-caps; letter-spacing: 0.05em; }
-.clausula::after { content: ".-"; letter-spacing: 0; margin-right: 0.25em; }
-
-/* Contacto y notificaciones: la fórmula que cierra todo escrito */
-.notificaciones { margin-top: var(--e-10); padding-top: var(--e-5); border-top: 1px solid var(--c-borde); }
-.notificaciones h2 { font-size: var(--t-lg); font-variant: small-caps; letter-spacing: 0.05em; }
-.notificaciones dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--e-2) var(--e-5); margin-top: var(--e-4); }
-.notificaciones dt { font-weight: var(--peso-titulo); }
-.notificaciones dd { margin: 0; }
-.notificaciones a { display: inline-flex; align-items: center; min-height: 44px; margin-block: calc(var(--e-3) * -1); }
-@media (max-width: 520px) { .notificaciones dl { grid-template-columns: 1fr; gap: 0; } .notificaciones dd { margin-bottom: var(--e-3); } }
-
-/* Firma */
-.firma { margin-top: var(--e-12); }
-.rubrica { margin-top: var(--e-12); padding-top: var(--e-2); width: min(260px, 100%); border-top: 1px solid var(--c-texto); font-variant: small-caps; letter-spacing: 0.05em; }
-
-
-/* Anexo */
-.anexo h2 { font-size: var(--t-lg); font-variant: small-caps; letter-spacing: 0.05em; }
-.mapa { display: block; width: 100%; aspect-ratio: 4 / 3; margin-top: var(--e-4); border: 1px solid var(--c-borde); }
-
-.pendiente { color: var(--c-texto-suave); font-style: italic; border-bottom: 1px dashed currentColor; }
-.pie { padding: var(--e-8) var(--e-borde); text-align: center; font-size: var(--t-xs); color: var(--c-fondo-alt); }
-.pie a { color: inherit; }
-:focus-visible { outline-color: var(--c-acento); }
-.pie :focus-visible { outline-color: var(--c-fondo-alt); }
-@media (max-width: 600px) { .texto p { text-align: left; hyphens: manual; } }
-
-/* Llamado a la acción siempre a mano: barra fija en el celular, botón flotante en escritorio */
-/* Firma con sello: la acción principal es un sello circular junto a la rúbrica */
-.firma { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-8); }
-.sello {
-  flex-direction: column; gap: 0; width: 132px; height: 132px; padding: 0; border-radius: 50%;
-  background: var(--c-acento); color: var(--c-acento-texto);
-  box-shadow: 0 0 0 4px var(--c-superficie), 0 0 0 5px var(--c-acento);
-  font-variant: small-caps; letter-spacing: 0.06em; font-size: var(--t-lg); line-height: 1.1; transform: rotate(-6deg);
-  transition: transform var(--dur-rapida) var(--curva-salida), background-color var(--dur-rapida) var(--curva-suave);
-}
-.sello small { margin-top: var(--e-2); font-size: var(--t-xs); font-variant: normal; letter-spacing: 0.04em; opacity: .8; }
-.sello:hover { background: var(--c-acento-hover); transform: rotate(0deg); }
-.sello:active { transform: rotate(0deg) scale(0.97); }
-
-/* Acción siempre visible: una cinta de marcapáginas que cuelga del borde superior */
-.cinta {
-  position: fixed; z-index: var(--z-sticky); top: 0; right: var(--e-4);
-  display: grid; place-items: center; width: 92px; padding: var(--e-3) var(--e-2) var(--e-6);
-  background: var(--c-acento); color: var(--c-acento-texto); text-decoration: none; text-align: center;
-  font-size: var(--t-sm); line-height: 1.15; font-variant: small-caps; letter-spacing: 0.04em;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%);
-  box-shadow: var(--sombra-md); transition: padding var(--dur-rapida) var(--curva-salida);
-}
-.cinta:hover { padding-bottom: var(--e-8); }
-.cinta:focus-visible { outline: 3px solid var(--c-superficie); outline-offset: -6px; }
-.tel, a[href^="tel:"] { white-space: nowrap; }
+.sin3d .expediente { height: auto; } .sin3d .mesa { position: static; }

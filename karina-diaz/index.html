@@ -4,73 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Dra. Karina Díaz, Kadira | Medicina Estética en Cuenca</title>
-  <meta name="description" content="Propuesta de diseño para la Dra. Karina Díaz, Kadira Medicina Estética, Cuenca.">
+  <title>Dra. Karina Díaz, Kadira | Medicina estética en Cuenca</title>
+  <meta name="description" content="Propuesta de diseño para la Dra. Karina Díaz, medicina estética en Cuenca.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@200;400;500&display=swap">
   <link rel="stylesheet" href="../_base/base.css">
   <link rel="stylesheet" href="marca.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
-
+  <canvas id="gota" aria-hidden="true"></canvas>
   <main id="contenido">
-    <section class="portal">
-      <svg class="arcos" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <path d="M60 700 V300 A240 240 0 0 1 540 300 V700"/>
-        <path d="M110 700 V300 A190 190 0 0 1 490 300 V700"/>
-        <path d="M160 700 V300 A140 140 0 0 1 440 300 V700"/>
-      </svg>
-      <div class="portal-texto">
-        <p class="kadira">Kadira</p>
-        <h1>Dra. Karina Díaz</h1>
-        <p class="rubro">Medicina estética y oncológica en Cuenca</p>
-        <p class="lema">Buena cara, pero no artificial.</p>
-        <a class="boton boton--principal boton--arco" href="https://wa.me/593999983306?text=Hola%20Dra.%20D%C3%ADaz%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">Agendar una valoración</a>
-      </div>
+    <section class="inicio">
+      <h1>Dra. Karina<br>Díaz</h1>
+      <p>Kadira, medicina estética y oncológica en Cuenca</p>
     </section>
-
-    <section class="primera contenedor" aria-labelledby="t-primera">
-      <h2 id="t-primera">Tu primera valoración</h2>
-      <p class="intro">Antes de cualquier tratamiento hay una conversación. Sin apuro y sin compromiso de hacer nada ese día.</p>
-      <ol>
-        <li><span>Nos cuentas</span> qué te gustaría mejorar y por qué.</li>
-        <li><span>La doctora evalúa</span> tu piel y tu rostro con criterio médico.</li>
-        <li><span>Recibes un plan</span> con las opciones que tienen sentido para ti.</li>
-      </ol>
-    </section>
-
-    <section class="tratamientos contenedor" aria-labelledby="t-trat">
-      <h2 id="t-trat">Tratamientos</h2>
-      <ul class="lista-trat">
+    <section class="lema"><p>Buena cara, pero no artificial.</p></section>
+    <section class="trat" aria-labelledby="t-trat">
+      <h2 id="t-trat" class="solo-lectores">Tratamientos</h2>
+      <ul id="lista">
         <li>Bótox</li><li>Ácido hialurónico</li><li>Rinomodelación sin cirugía</li><li>Labios</li><li>Manchas en la piel</li><li>Acné y rosácea</li>
       </ul>
-      <p class="credencial">La Dra. Karina Díaz es miembro de GEMEON, grupo de medicina estética oncológica.</p>
     </section>
-
-    <section class="visita" aria-labelledby="t-visita">
-      <div class="contenedor visita-grilla">
-        <iframe class="mapa" title="Mapa del consultorio de la Dra. Karina Díaz" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=-2.9104135,-79.0001153&z=16&output=embed"></iframe>
-        <div>
-          <h2 id="t-visita">Dónde atiende</h2>
-          <dl>
-            <dt>Dirección</dt><dd>Carlos Veintimilla y Luis Moreno Mora, Cuenca</dd>
-            <dt>Horario</dt><dd><span class="pendiente">[horario por confirmar]</span></dd>
-            <dt>Teléfono y WhatsApp</dt><dd><a href="tel:+593999983306">099 998 3306</a></dd>
-            <dt>Instagram</dt><dd><a href="https://www.instagram.com/dra.karina_diaz/" target="_blank" rel="noopener">@dra.karina_diaz</a></dd>
-          </dl>
-          <a class="boton boton--principal" href="https://wa.me/593999983306?text=Hola%20Dra.%20D%C3%ADaz%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        </div>
-      </div>
+    <section class="charla" aria-labelledby="t-charla">
+      <h2 id="t-charla">Primero, una conversación</h2>
+      <p>Nos cuentas qué te gustaría mejorar y por qué. La doctora evalúa tu piel y tu rostro con criterio médico, y recibes un plan con las opciones que tienen sentido para ti. Sin apuro y sin compromiso de hacer nada ese día.</p>
+      <a class="gota" href="https://wa.me/593999983306?text=Hola%20Dra.%20D%C3%ADaz%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">Agendar<br>valoración</a>
+      <p class="miembro">La Dra. Díaz es miembro de GEMEON, grupo de medicina estética oncológica.</p>
+    </section>
+    <section class="sitio" aria-labelledby="t-sitio">
+      <h2 id="t-sitio">Carlos Veintimilla y Luis Moreno Mora, Cuenca</h2>
+      <p><a href="tel:+593999983306">099 998 3306</a><a href="https://www.instagram.com/dra.karina_diaz/" target="_blank" rel="noopener">@dra.karina_diaz</a><span class="pendiente">[horario por confirmar]</span></p>
+      <iframe class="mapa" title="Mapa del consultorio de la Dra. Karina Díaz" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-2.9104135,-79.0001153&z=16&output=embed"></iframe>
     </section>
   </main>
-
-  <footer class="pie contenedor">
-    Propuesta de diseño preparada por <a href="https://fsorbit.com">FS Orbit</a> para la Dra. Karina Díaz. No es el sitio oficial del consultorio.
-  </footer>
-  <a class="arco-fijo" href="https://wa.me/593999983306?text=Hola%20Dra.%20D%C3%ADaz%2C%20quisiera%20agendar%20una%20valoraci%C3%B3n." target="_blank" rel="noopener">Agendar<br>valoración</a>
+  <footer>Propuesta de diseño preparada por <a href="https://fsorbit.com">FS Orbit</a> para la Dra. Karina Díaz. No es el sitio oficial del consultorio.</footer>
+  <script src="../_base/motor3d.js"></script>
+  <script src="escena.js"></script>
 </body>
 </html>

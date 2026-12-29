@@ -1,57 +1,49 @@
-/* Layout — Dr. Mauro Urrutia
-   Concepto: texto paralelo, como un libro bilingüe. Cada fila tiene la misma
-   frase en español (redonda) y en inglés (cursiva petróleo), alineadas.
-   En móvil la traducción queda justo debajo de su original. */
-
-.portada { padding-block: var(--e-16) var(--e-10); text-align: center; border-bottom: 1px solid var(--c-texto); }
-.portada h1 { font-size: clamp(2.5rem, 0.8rem + 6.4vw, 6rem); font-weight: var(--peso-cuerpo); letter-spacing: -0.03em; line-height: 1; overflow-wrap: normal; }
-.sub { margin-top: var(--e-4); font-size: var(--t-lg); }
-.sub [lang="en"] { font-style: italic; color: var(--c-segunda-lengua); }
-.separa { color: var(--c-texto-suave); margin-inline: var(--e-2); }
-
-.paralelo { position: relative; padding-block: var(--e-6) var(--e-12); }
-.fila { display: grid; gap: var(--e-1); padding-block: var(--e-2); }
-.fila > [lang="en"] { font-style: italic; color: var(--c-segunda-lengua); }
-.fila h2 { font-size: var(--t-3xl); font-weight: var(--peso-cuerpo); line-height: 1.1; margin-top: var(--e-6); }
-.fila h3 { font-size: var(--t-xl); margin-top: var(--e-8); padding-top: var(--e-4); border-top: 1px solid var(--c-borde); }
-.fila h3[lang="en"] { font-weight: var(--peso-cuerpo); }
-.fila p { font-size: var(--t-lg); line-height: 1.6; max-width: 40ch; }
-.fila a:not(.boton) { display: inline-flex; align-items: center; min-height: 44px; }
-.cabecera { display: none; }
-
-@media (min-width: 760px) {
-  .fila { grid-template-columns: 1fr 1fr; column-gap: var(--e-16); }
-  .fila h3[lang="en"] { margin-top: var(--e-8); }
-  .cabecera { display: grid; font-size: var(--t-sm); color: var(--c-texto-suave); padding-bottom: var(--e-2); }
-  .cabecera [lang="en"] { font-style: italic; }
-  /* El filete central que separa las dos lenguas */
-  .paralelo::before { content: ""; position: absolute; top: var(--e-6); bottom: var(--e-12); left: 50%; width: 1px; background: var(--c-borde); }
+/* La página entera está partida en dos idiomas; el sol sube y baja por la costura. */
+.dia { height: 560vh; }
+.cielo { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(90deg, var(--cielo, var(--c-alba)) 50%, color-mix(in srgb, var(--cielo, var(--c-alba)) 91%, var(--c-texto)) 50%); }
+.cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+h1 { position: absolute; left: 0; right: 0; bottom: 5.2rem; display: grid; grid-template-columns: 1fr 1fr; font-size: var(--t-marca); line-height: 0.8; opacity: calc(1 - var(--q, 0)); }
+h1 span:first-child { text-align: right; }
+.hora { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center; font: var(--peso-titulo) var(--t-hora)/1 var(--f-titulo); letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; opacity: var(--q, 0); translate: 0 calc(var(--sy, 0) * 1px - 50%); color: var(--c-texto); }
+.tramos { position: absolute; inset: 0 0 4.5rem; }
+.tramos > div { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; opacity: 0; visibility: hidden; transition: opacity var(--dur-media) var(--curva-suave), visibility var(--dur-media); }
+.tramos > .activo { opacity: 1; visibility: visible; }
+.tramos p { font: var(--peso-titulo) var(--t-frase)/1.08 var(--f-titulo); letter-spacing: -0.02em; padding-inline: var(--e-borde); max-width: calc(50vw - min(23vw, 38vh)); }
+.tramos p + p { justify-self: end; text-align: right; }
+.tramos > div:first-child { align-items: start; padding-top: var(--e-10); }
+.dia.noche .tramos p { color: var(--c-luna); }
+.equipo { display: grid; grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, var(--c-fondo) 50%, var(--c-fondo-alt) 50%); padding-block: var(--e-20); }
+.quien { padding-inline: var(--e-borde); font-size: var(--t-lg); line-height: var(--lh-compacto); max-width: 24rem; }
+.equipo ul { grid-column: 1 / -1; list-style: none; padding: 0; margin-top: var(--e-10); }
+.equipo li { display: grid; grid-template-columns: 1fr 1fr; font-size: var(--t-frase); line-height: 1.3; letter-spacing: -0.02em; }
+.equipo li span { padding-inline: var(--e-borde); }
+.quien[lang="es"], .equipo li [lang="es"] { text-align: right; justify-self: end; }
+.frances { background: var(--c-acento); color: var(--c-acento-texto); text-align: center; padding: var(--e-12) var(--e-borde); font-size: var(--t-frase); line-height: 1.25; }
+.frances a { color: var(--c-fondo-alt); }
+.frances :focus-visible { outline-color: var(--c-acento-texto); }
+.llegar { display: grid; grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, var(--c-fondo) 50%, var(--c-fondo-alt) 50%); }
+.llegar > div { padding: var(--e-16) var(--e-borde); display: grid; gap: var(--e-4); align-content: start; }
+.llegar h2 { font-size: var(--t-frase); }
+.llegar [lang="es"]:first-child { justify-items: end; text-align: right; } .llegar p { max-width: 28rem; }
+.pendiente { border-bottom: 1px dashed currentColor; }
+.mapa { grid-column: 1 / -1; width: 100%; height: 26rem; border: 0; }
+footer { padding: var(--e-6) var(--e-borde) 6rem; font-size: var(--t-sm); background: var(--c-fondo); }
+/* Una acción por idioma: la barra también está partida */
+.dos { position: fixed; z-index: var(--z-sticky); inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; }
+.dos a { display: grid; place-items: center; min-height: 4.2rem; font-size: var(--t-xl); font-weight: var(--peso-medio); text-decoration: none; transition: background-color var(--dur-rapida) var(--curva-suave); }
+.dos a:first-child { background: var(--c-acento); color: var(--c-acento-texto); } .dos a:last-child { background: var(--c-fondo-alt); color: var(--c-texto); }
+.dos a:active { background: var(--c-acento-hover); color: var(--c-acento-texto); }
+.dos :focus-visible { outline-offset: -6px; } .dos a:first-child:focus-visible { outline-color: var(--c-acento-texto); }
+@media (max-width: 47.9rem) {
+  .cielo { background: linear-gradient(var(--cielo, var(--c-alba)) 50%, color-mix(in srgb, var(--cielo, var(--c-alba)) 91%, var(--c-texto)) 50%); }
+  .tramos > div, .tramos > div:first-child { grid-template: 1fr 1fr / 1fr; padding-top: 0; }
+  .tramos p { max-width: 17ch; align-self: start; padding-top: var(--e-8); }
+  .tramos p + p { align-self: end; padding: 0 var(--e-borde) var(--e-6); }
+  .tramos > div:first-child p + p { padding-bottom: calc(var(--t-marca) + var(--e-8)); }
+  h1 { bottom: 5rem; }
+  .equipo li { font-size: var(--t-lg); line-height: 1.7; } .quien { font-size: var(--t-md); }
 }
+.sin3d .dia { height: auto; } .sin3d .cielo { position: static; height: auto; } .sin3d .hora { display: none; } .sin3d h1, .sin3d .tramos, .sin3d .tramos > div { position: static; opacity: 1; visibility: visible; } .sin3d .tramos > div { padding: var(--e-6) 0; }
 
-.mapa { display: block; width: 100%; aspect-ratio: 16 / 7; min-height: 280px; border: 1px solid var(--c-borde); border-radius: var(--r-md); }
-
-.pendiente { color: var(--c-texto-suave); border-bottom: 1px dashed currentColor; font-size: var(--t-md); }
-.pie { padding-block: var(--e-10); font-size: var(--t-xs); color: var(--c-texto-suave); }
-.pie a { color: inherit; }
-
-/* SunDent: el sol del logo sobre el nombre */
-.sol { width: 160px; margin: 0 auto var(--e-4); }
-.sol path { fill: none; stroke: var(--c-oro); stroke-width: 3; stroke-linecap: round; }
-.portada { border-bottom-color: var(--c-oro); }
-.destacado p { font-weight: var(--peso-medio); }
-
-/* Botón propio: una sola pieza partida en dos idiomas, como el texto paralelo */
-.doble { display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; margin: var(--e-6) auto var(--e-2); border: 1px solid var(--c-acento); border-radius: var(--r-sm); overflow: hidden; }
-.doble a { display: grid; place-items: center; min-height: 56px; padding: var(--e-3); text-decoration: none; font-size: var(--t-lg); transition: background-color var(--dur-rapida) var(--curva-suave); }
-.doble a[lang="es"] { background: var(--c-acento); color: var(--c-acento-texto); }
-.doble a[lang="en"] { background: var(--c-fondo); color: var(--c-segunda-lengua); font-style: italic; border-left: 1px solid var(--c-oro); }
-.doble a[lang="es"]:hover { background: var(--c-acento-hover); }
-.doble a[lang="en"]:hover { background: var(--c-fondo-alt); }
-.doble a:focus-visible { outline: 2px solid var(--c-oro); outline-offset: -4px; }
-
-/* Acción siempre visible: una franja fija arriba, también bilingüe */
-.franja { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; justify-content: center; gap: var(--e-6); padding-inline: var(--e-4); background: var(--c-acento); border-bottom: 2px solid var(--c-oro); }
-.franja a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-acento-texto); font-size: var(--t-sm); text-decoration: none; }
-.franja a[lang="en"] { font-style: italic; color: var(--c-oro); }
-.franja a:hover { text-decoration: underline; }
-.tel, a[href^="tel:"] { white-space: nowrap; }
+/* Área táctil de 44px */
+:where(a[href^="tel:"]) { display: inline-flex; align-items: center; min-height: 2.75rem; }

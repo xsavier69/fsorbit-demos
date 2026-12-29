@@ -1,28 +1,11 @@
-/* MARCA — Ad Hoc Abogados Estudio Jurídico */
-
+/* Ad Hoc: el azul marino de su web, papel de oficio e hilo de coser expedientes. */
 :root {
-  --c-acento:        #283151;
-  --c-acento-hover:  #1c223b;
-  --c-acento-texto:  #ffffff;
-
-  --c-fondo:         #1c223b;   /* el "escritorio" donde se apoya la hoja */
-  --c-fondo-alt:     #eef0f4;
-  --c-superficie:    #fdfdfb;   /* la hoja */
-  --c-texto:         #151b2b;
-  --c-texto-suave:   #4f5668;
-  --c-borde:         #cfd4df;
-
-  --c-aviso:         #fff3c4;
-  --c-aviso-texto:   #5b4600;
-
-  --f-titulo: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-cuerpo: "Source Serif 4", Georgia, "Times New Roman", serif;
-
-  --peso-cuerpo: 400;
-  --peso-medio:  600;
-  --peso-titulo: 600;
-
+  --c-acento: #283151; --c-acento-hover: #1c223b; --c-acento-texto: #ffffff;
+  --c-fondo: #c3cad9; --c-fondo-alt: #b3bccf; --c-superficie: #fdfdfb;
+  --c-texto: #151b2b; --c-texto-suave: #3e465a; --c-borde: #98a3bb;
+  --c-carpeta: #2c375f; --c-papel: #fbfaf5; --c-hilo: #b3262e;
+  --f-titulo: "Spectral", Georgia, serif; --f-cuerpo: "Spectral", Georgia, serif;
+  --peso-titulo: 500; --peso-medio: 600; --track-titulo: -0.02em;
+  --t-lema: clamp(2rem, 3.6vw, 3.4rem); --t-foja: clamp(1.6rem, 3vw, 2.6rem);
   --r-sm: 2px;
-  --r-md: 2px;
-  --r-lg: 4px;
 }
