@@ -2,7 +2,7 @@
 .jardin { height: 400vh; }
 .cuadro { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(circle at 70% 30%, var(--c-acento), var(--c-acento-hover)); color: var(--c-sobre-verde); }
 .cuadro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-h1 { position: absolute; left: var(--e-borde); bottom: var(--e-16); z-index: 1; font-size: var(--t-hotel); line-height: 0.94; opacity: calc(1 - var(--sale, 0)); translate: calc(var(--sale, 0) * -8vw) 0; }
+.rotulo { position: absolute; left: var(--e-borde); bottom: var(--e-16); z-index: 1; font-size: var(--t-hotel); line-height: 0.94; opacity: calc(1 - var(--sale, 0)); translate: calc(var(--sale, 0) * -8vw) 0; }
 .pie-flor { position: absolute; z-index: 1; left: var(--e-borde); bottom: var(--e-6); font-size: var(--t-lg); line-height: var(--lh-compacto); max-width: calc(100% - var(--e-borde) * 2); opacity: calc(1 - var(--sale, 0)); }
 .incluye { position: absolute; left: 0; right: 0; top: var(--e-8); z-index: 1; font-size: var(--t-xl); text-align: center; padding-inline: var(--e-borde); opacity: var(--llega, 0); }
 .petalos { list-style: none; padding: 0; opacity: var(--llega, 0); }
@@ -22,10 +22,10 @@ h1 { position: absolute; left: var(--e-borde); bottom: var(--e-16); z-index: 1; 
 .mapa { width: 100%; height: 34rem; border: 0; border-radius: 16rem 0 0 0; }
 footer { padding: var(--e-8) var(--e-borde); font-size: var(--t-sm); color: var(--c-acento-texto); background: var(--c-acento); }
 @media (min-width: 60rem) { .calle { grid-template-columns: 1fr 1.4fr; align-items: end; } .petalos li { font-size: var(--t-xl); } .pie-flor { top: var(--e-8); bottom: auto; left: var(--e-borde); max-width: 26rem; } }
-@media (max-width: 59.9rem) { h1 { bottom: 6.5rem; } .petalos li { width: 5.8rem; margin: -1rem 0 0 -2.9rem; font-size: var(--t-sm); } }
-.sin3d .jardin { height: auto; } .sin3d .cuadro { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(h1, .pie-flor, .incluye, .petalos li) { position: static; opacity: 1; margin: 0; width: auto; transform: none; text-align: left; color: inherit; } .sin3d .petalos { opacity: 1; }
+@media (max-width: 59.9rem) { .rotulo { bottom: 6.5rem; } .petalos li { width: 5.8rem; margin: -1rem 0 0 -2.9rem; font-size: var(--t-sm); } }
+.sin3d .jardin { height: auto; } .sin3d .cuadro { position: static; height: auto; padding: var(--e-10) var(--e-borde); } .sin3d :is(.rotulo, .pie-flor, .incluye, .petalos li) { position: static; opacity: 1; margin: 0; width: auto; transform: none; text-align: left; color: inherit; } .sin3d .petalos { opacity: 1; }
 
 .preguntar { line-height: 1.1; } @media (max-width: 47.9rem) { .preguntar { display: block; text-align: center; padding-inline: var(--e-6); } .mapa { height: 24rem; } }
 
 /* Logo del negocio */
-h1 svg { display: block; width: clamp(5.6rem, 9vw, 9rem); height: auto; margin-bottom: var(--e-3); }
+.rotulo svg { display: block; width: clamp(5.6rem, 9vw, 9rem); height: auto; margin-bottom: var(--e-3); }

@@ -371,3 +371,8 @@ a[data-accion].retirada { opacity: 0; visibility: hidden; transform: var(--fuera
   body { background: #fff; color: #000; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
 }
+
+/* El h1 dice el nombre y qué hace el negocio; cada parte se ubica por separado */
+:where(.encabezado) { display: contents; }
+:where(.encabezado > span) { display: block; letter-spacing: var(--track-titulo); }
+:where(.encabezado > .linea) { font-family: var(--f-cuerpo); font-weight: var(--peso-cuerpo); font-size: var(--t-md); line-height: var(--lh-cuerpo); letter-spacing: 0; text-wrap: pretty; }
